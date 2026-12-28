@@ -12,7 +12,7 @@ ACADEMY_BOOKS_CATALOG: list[dict[str, Any]] = [
         "language": "uz",
         "url": "https://energy-academy-lemon.vercel.app/modules/thermal",
         "license": "Energy Academy UZ — Rasmiy o‘quv bazasi",
-        "copyright_mode": "academy_owned",
+        "copyright_mode": "full_translation_permitted",
         "local_path": "storage/academy_books/Issiqlik_Energetikasi_10_Dars_Qollanma.pdf",
         "summary_uz": (
             "Issiqlik energetikasi bo‘yicha 10 ta yaxlit darsdan iborat rasmiy o‘quv qo‘llanma: "
@@ -32,7 +32,7 @@ ACADEMY_BOOKS_CATALOG: list[dict[str, Any]] = [
         "language": "uz",
         "url": "https://energy-academy-lemon.vercel.app/modules/solar",
         "license": "Energy Academy UZ — Rasmiy o‘quv bazasi",
-        "copyright_mode": "academy_owned",
+        "copyright_mode": "full_translation_permitted",
         "local_path": "storage/academy_books/Quyosh_Energetikasi_10_Dars_Qollanma.pdf",
         "summary_uz": (
             "Quyosh energetikasi bo‘yicha 10 ta yaxlit darsdan iborat rasmiy o‘quv qo‘llanma: "
@@ -53,7 +53,7 @@ ACADEMY_BOOKS_CATALOG: list[dict[str, Any]] = [
         "language": "uz",
         "url": "https://energy-academy-lemon.vercel.app/modules/electrical",
         "license": "Energy Academy UZ — Rasmiy o‘quv bazasi",
-        "copyright_mode": "academy_owned",
+        "copyright_mode": "full_translation_permitted",
         "local_path": "storage/academy_books/Elektr_Energetikasi_10_Dars_Qollanma.pdf",
         "summary_uz": (
             "Elektr energetikasi bo‘yicha 10 ta yaxlit darsdan iborat rasmiy o‘quv qo‘llanma: "
@@ -73,7 +73,7 @@ ACADEMY_BOOKS_CATALOG: list[dict[str, Any]] = [
         "language": "uz",
         "url": "https://energy-academy-lemon.vercel.app/modules/audit",
         "license": "Energy Academy UZ — Rasmiy o‘quv bazasi",
-        "copyright_mode": "academy_owned",
+        "copyright_mode": "full_translation_permitted",
         "local_path": "storage/academy_books/Energiya_Auditi_10_Dars_Qollanma.pdf",
         "summary_uz": (
             "Energiya auditi bo‘yicha 10 ta yaxlit darsdan iborat rasmiy o‘quv qo‘llanma: "
