@@ -10,7 +10,7 @@ from datetime import UTC, datetime, timedelta
 from typing import Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, status
-from fastapi.responses import Response
+from fastapi.responses import HTMLResponse, Response
 from sqlalchemy import func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
@@ -80,7 +80,7 @@ _DEMO_PREVIEW_CERTIFICATES: dict[str, dict[str, Any]] = {
     "EA-2027-M001": {"recipient_name": "Alijonov Alijon", "course_title_uz": "Energetika muhandisligi — To‘liq Akademik Dastur", "module_type": "master", "score_pct": 84.0, "is_distinction": False, "is_master": True},
     "EA-2027-M002": {"recipient_name": "Alijonov Alijon", "course_title_uz": "Energetika muhandisligi — To‘liq Akademik Dastur", "module_type": "master", "score_pct": 96.0, "is_distinction": True, "is_master": True},
 }
-_DEMO_ISSUED_AT = datetime(2027, 2, 10, 12, 0, 0, tzinfo=timezone.utc)
+_DEMO_ISSUED_AT = datetime(2027, 2, 10, 12, 0, 0, tzinfo=UTC)
 
 
 def _render_cert_error_html(title: str, message: str, serial: str) -> HTMLResponse:
