@@ -1,4 +1,4 @@
-"""Core SQLAlchemy 2.0 ORM models for ENERGY ENGINEERING ACADEMY."""
+"""Core SQLAlchemy 2.0 ORM models for ENERGY ACADEMY UZ."""
 
 from datetime import datetime
 from typing import Any
@@ -78,6 +78,12 @@ class User(Base):
     ai_conversations: Mapped[list["AIConversation"]] = relationship(
         back_populates="user", cascade="all, delete-orphan"
     )
+    exam_attempts: Mapped[list["ExamAttempt"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
+    certificates: Mapped[list["Certificate"]] = relationship(
+        back_populates="user", cascade="all, delete-orphan"
+    )
 
 
 class RevokedToken(Base):
@@ -126,12 +132,18 @@ class Course(Base):
     order_index: Mapped[int] = mapped_column(
         Integer, nullable=False, default=0, server_default=text("0")
     )
+    final_exam_data: Mapped[list[Any]] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), nullable=False, server_default=func.now()
     )
 
     lessons: Mapped[list["Lesson"]] = relationship(
         back_populates="course", cascade="all, delete-orphan", order_by="Lesson.order_index"
+    )
+    exam_attempts: Mapped[list["ExamAttempt"]] = relationship(
+        back_populates="course", cascade="all, delete-orphan"
     )
 
 
@@ -201,6 +213,124 @@ class UserProgress(Base):
 
     user: Mapped["User"] = relationship(back_populates="progress_records")
     lesson: Mapped["Lesson"] = relationship(back_populates="progress_records")
+
+
+class ExamAttempt(Base):
+    """Final 15-question module exam attempt with 24h retake cooldown and AI weak-topic report."""
+
+    __tablename__ = "exam_attempts"
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    course_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("courses.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    score_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    correct_count: Mapped[int] = mapped_column(Integer, nullable=False)
+    total_questions: Mapped[int] = mapped_column(Integer, nullable=False)
+    passed: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    is_distinction: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False)
+    weak_topics: Mapped[list[Any]] = mapped_column(
+        JSONB, nullable=False, default=list, server_default=text("'[]'::jsonb")
+    )
+    attempted_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+    next_retake_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    user: Mapped["User"] = relationship(back_populates="exam_attempts")
+    course: Mapped["Course"] = relationship(back_populates="exam_attempts")
+
+
+class Certificate(Base):
+    """Official Energy Academy UZ certificate (4 domain modules + 5th Master Academic Certificate)."""
+
+    __tablename__ = "certificates"
+    __table_args__ = (
+        CheckConstraint(
+            "module_type IN ('thermal', 'solar', 'electrical', 'audit', 'master')",
+            name="ck_certificates_module_type",
+        ),
+        CheckConstraint("status IN ('valid', 'revoked')", name="ck_certificates_status"),
+        UniqueConstraint("user_id", "module_type", name="uq_certificates_user_module"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    serial_number: Mapped[str] = mapped_column(String(40), unique=True, nullable=False, index=True)
+    user_id: Mapped[UUID] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="CASCADE"),
+        nullable=False,
+        index=True,
+    )
+    course_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("courses.id", ondelete="SET NULL"),
+        nullable=True,
+    )
+    module_type: Mapped[str] = mapped_column(String(30), nullable=False, index=True)
+    recipient_name: Mapped[str] = mapped_column(String(150), nullable=False)
+    course_title_uz: Mapped[str] = mapped_column(String(200), nullable=False)
+    score_pct: Mapped[float] = mapped_column(Float, nullable=False)
+    is_distinction: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    is_master: Mapped[bool] = mapped_column(
+        Boolean, nullable=False, default=False, server_default=text("false")
+    )
+    status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="valid", server_default=text("'valid'")
+    )
+    revoked_reason: Mapped[str | None] = mapped_column(Text, nullable=True)
+    issued_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+    revoked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+
+    user: Mapped["User"] = relationship(back_populates="certificates")
+
+
+class SupportTicket(Base):
+    """User support requests (password reset, name fix, bug reports) reviewed in /admin."""
+
+    __tablename__ = "support_tickets"
+    __table_args__ = (
+        CheckConstraint(
+            "category IN ('password_reset', 'name_fix', 'bug', 'other')",
+            name="ck_support_tickets_category",
+        ),
+        CheckConstraint("status IN ('open', 'resolved')", name="ck_support_tickets_status"),
+    )
+
+    id: Mapped[UUID] = mapped_column(PG_UUID(as_uuid=True), primary_key=True, default=uuid4)
+    user_id: Mapped[UUID | None] = mapped_column(
+        PG_UUID(as_uuid=True),
+        ForeignKey("users.id", ondelete="SET NULL"),
+        nullable=True,
+        index=True,
+    )
+    username: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    contact_info: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    category: Mapped[str] = mapped_column(
+        String(30), nullable=False, default="other", server_default=text("'other'")
+    )
+    message: Mapped[str] = mapped_column(Text, nullable=False)
+    status: Mapped[str] = mapped_column(
+        String(20), nullable=False, default="open", server_default=text("'open'")
+    )
+    admin_note: Mapped[str | None] = mapped_column(Text, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(
+        DateTime(timezone=True), nullable=False, server_default=func.now(), index=True
+    )
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
 
 
 class CalculationHistory(Base):

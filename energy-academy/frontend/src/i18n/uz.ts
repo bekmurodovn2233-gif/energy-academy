@@ -187,7 +187,7 @@ export const uz: TranslationDictionary = {
       title: 'Energiya auditi',
       shortTitle: 'Audit',
       description: 'ISO 50002 bino issiqlik yo‘qotishlari, SEC energiya sinfi va ECM tadbirlarining ROI iqtisodiy tahlili.',
-      badge: 'ISO 50002',
+      badge: '10 dars',
       comingSoonHint: 'Energiya auditi moduli to‘liq faol: ISO 50002 bino balansi, SEC sinfi va ECM ROI hisobi tayyor.',
     },
     lab3d: {

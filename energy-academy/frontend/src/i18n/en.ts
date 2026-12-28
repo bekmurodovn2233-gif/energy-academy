@@ -187,7 +187,7 @@ export const en: TranslationDictionary = {
       title: 'Energy Audit',
       shortTitle: 'Audit',
       description: 'ISO 50002 building envelope heat loss, SEC energy classification, and ECM payback / ROI analysis.',
-      badge: 'ISO 50002',
+      badge: '10 lessons',
       comingSoonHint: 'Full Energy Audit module will be connected in Milestone 2.',
     },
     lab3d: {

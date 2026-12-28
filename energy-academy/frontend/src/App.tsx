@@ -20,6 +20,8 @@ const Lab3DPage = lazy(() => import('./modules/lab3d'));
 const AiTutorPage = lazy(() => import('./modules/ai_tutor'));
 const ResearchCenterPage = lazy(() => import('./modules/research_center'));
 const AdminDashboardPage = lazy(() => import('./pages/AdminDashboardPage'));
+const VerifyCertificatePage = lazy(() => import('./pages/VerifyCertificatePage'));
+const LeaderboardPage = lazy(() => import('./pages/LeaderboardPage'));
 
 const RouteLoader: React.FC = () => (
   <div className="flex min-h-[40vh] items-center justify-center">
@@ -71,6 +73,9 @@ export const AppRoutes: React.FC = () => {
           <Route path="/lab3d" element={<Lab3DPage />} />
           <Route path="/ai-tutor" element={<AiTutorPage />} />
           <Route path="/research-center" element={<ResearchCenterPage />} />
+          <Route path="/verify" element={<VerifyCertificatePage />} />
+          <Route path="/verify/:serial" element={<VerifyCertificatePage />} />
+          <Route path="/leaderboard" element={<LeaderboardPage />} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>

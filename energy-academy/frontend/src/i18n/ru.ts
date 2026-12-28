@@ -187,7 +187,7 @@ export const ru: TranslationDictionary = {
       title: 'Энергоаудит',
       shortTitle: 'Аудит',
       description: 'Теплопотери зданий по ISO 50002, класс энергоэффективности SEC и расчёт ROI энергосберегающих мер.',
-      badge: 'ISO 50002',
+      badge: '10 уроков',
       comingSoonHint: 'Модуль энергоаудита будет полностью подключён на этапе M2.',
     },
     lab3d: {

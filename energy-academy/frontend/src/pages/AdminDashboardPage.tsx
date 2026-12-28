@@ -1,7 +1,10 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import {
   Activity,
+  Award,
   BookOpen,
+  Edit3,
+  MessageSquare,
   CheckCircle2,
   Download,
   KeyRound,
@@ -17,8 +20,11 @@ import {
   adminApi,
   type AdminOverviewResponse,
   type AdminUserRow,
+  type AdminCertificateRow,
+  type AdminSupportTicketRow,
   type OpenBookEntry,
 } from '../api/admin';
+import { resolveCertificatePdfUrl } from '../api/certificates';
 import { useAuth } from '../context/AuthContext';
 
 export const AdminDashboardPage: React.FC = () => {
@@ -26,6 +32,10 @@ export const AdminDashboardPage: React.FC = () => {
   const [overview, setOverview] = useState<AdminOverviewResponse | null>(null);
   const [users, setUsers] = useState<AdminUserRow[]>([]);
   const [books, setBooks] = useState<OpenBookEntry[]>([]);
+  const [certs, setCerts] = useState<AdminCertificateRow[]>([]);
+  const [tickets, setTickets] = useState<AdminSupportTicketRow[]>([]);
+  const [editNameTarget, setEditNameTarget] = useState<AdminUserRow | null>(null);
+  const [editedFullName, setEditedFullName] = useState('');
   const [search, setSearch] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'online' | 'active' | 'inactive'>('all');
   const [loading, setLoading] = useState(true);
@@ -39,14 +49,18 @@ export const AdminDashboardPage: React.FC = () => {
     setLoading(true);
     setError(null);
     try {
-      const [ov, usr, bk] = await Promise.allSettled([
+      const [ov, usr, bk, crt, tkt] = await Promise.allSettled([
         adminApi.getOverview(),
         adminApi.listUsers({ q: search, status_filter: statusFilter }),
         adminApi.getOpenBooks(),
+        adminApi.listCertificates(),
+        adminApi.listSupportTickets(),
       ]);
       if (ov.status === 'fulfilled') setOverview(ov.value);
       if (usr.status === 'fulfilled') setUsers(usr.value.items);
       if (bk.status === 'fulfilled') setBooks(bk.value.items);
+      if (crt.status === 'fulfilled') setCerts(crt.value.items);
+      if (tkt.status === 'fulfilled') setTickets(tkt.value.items);
       if (ov.status === 'rejected' && usr.status === 'rejected') {
         setError("Analitika ma'lumotlarini yuklashda xatolik yuz berdi.");
       }
@@ -99,6 +113,61 @@ export const AdminDashboardPage: React.FC = () => {
     }
   };
 
+
+  const handleSaveFullName = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editNameTarget || editedFullName.trim().length < 2) return;
+    try {
+      const res = await adminApi.updateUserFullName(editNameTarget.id, editedFullName.trim());
+      setActionMsg(res.detail);
+      setEditNameTarget(null);
+      setEditedFullName('');
+      await loadAll();
+    } catch {
+      setError('Ism-familiyani yangilashda xatolik yuz berdi.');
+    }
+  };
+
+  const handleToggleCertStatus = async (cert: AdminCertificateRow) => {
+    const nextStatus = cert.status === 'valid' ? 'revoked' : 'valid';
+    try {
+      await adminApi.updateCertificateStatus(cert.id, nextStatus);
+      setActionMsg(
+        nextStatus === 'revoked'
+          ? `${cert.serial_number} sertifikati bekor qilindi`
+          : `${cert.serial_number} sertifikati tiklandi`
+      );
+      await loadAll();
+    } catch {
+      setError('Sertifikat holatini o‘zgartirib bo‘lmadi.');
+    }
+  };
+
+  const handleExportCertsCsv = async () => {
+    try {
+      const blob = await adminApi.downloadCertificatesCsv();
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'energy-academy-certificates.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    } catch {
+      setError('Sertifikatlar CSV eksportida xatolik yuz berdi.');
+    }
+  };
+
+  const handleToggleTicket = async (t: AdminSupportTicketRow) => {
+    const nextStatus = t.status === 'open' ? 'resolved' : 'open';
+    try {
+      await adminApi.updateSupportTicket(t.id, nextStatus);
+      setActionMsg(nextStatus === 'resolved' ? 'Murojaat yopildi' : 'Murojaat qayta ochildi');
+      await loadAll();
+    } catch {
+      setError('Murojaat holatini yangilab bo‘lmadi.');
+    }
+  };
+
   const handleExportCsv = async () => {
     try {
       const blob = await adminApi.downloadUsersCsv();
@@ -126,7 +195,7 @@ export const AdminDashboardPage: React.FC = () => {
             Energy Academy — Jonli Foydalanuvchilar va Baza Analitikasi
           </h1>
           <p className="text-sm text-slate-400">
-            Faqat asoschi uchun yopiq nazorat: faol/nofaol foydalanuvchilar, kurs natijalari va 12 ta ochiq kitob bazasi.
+            Faqat asoschi uchun yopiq nazorat: faol/nofaol foydalanuvchilar, kurs natijalari va sertifikatlar, murojaatlar va akademiya qo‘llanmalari bazasi.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -329,6 +398,17 @@ export const AdminDashboardPage: React.FC = () => {
                     <div className="inline-flex items-center gap-2">
                       <button
                         type="button"
+                        onClick={() => {
+                          setEditNameTarget(u);
+                          setEditedFullName(u.full_name);
+                        }}
+                        title="Rasmiy ism-familiyani tahrirlash"
+                        className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:border-sky-500 hover:text-sky-400"
+                      >
+                        <Edit3 className="h-3.5 w-3.5" />
+                      </button>
+                      <button
+                        type="button"
                         onClick={() => setResetTarget(u)}
                         title="Parolni yangilash"
                         className="rounded-lg border border-slate-700 p-1.5 text-slate-300 hover:border-amber-500 hover:text-amber-400"
@@ -368,10 +448,10 @@ export const AdminDashboardPage: React.FC = () => {
         <div className="mb-3 flex items-center justify-between">
           <h2 className="inline-flex items-center gap-2 text-base font-bold">
             <BookOpen className="h-4 w-4 text-amber-400" />
-            Rasmiy Ochiq Ilmiy Kitoblar Bazasi ({books.length} ta)
+            Akademiya Rasmiy O‘quv Qo‘llanmalari Bazasi ({books.length} ta)
           </h2>
           <span className="text-xs text-slate-400">
-            Yuklangan: {overview?.open_books_downloaded ?? 0} / {overview?.open_books_total ?? 12}
+            Yuklangan: {overview?.open_books_downloaded ?? 0} / {overview?.open_books_total ?? books.length}
           </span>
         </div>
         <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
@@ -399,6 +479,190 @@ export const AdminDashboardPage: React.FC = () => {
           ))}
         </div>
       </div>
+
+
+      {/* Issued Certificates Registry */}
+      <div className="eea-glass-card rounded-2xl p-5">
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="inline-flex items-center gap-2 text-base font-bold">
+            <Award className="h-4 w-4 text-amber-400" />
+            Berilgan Sertifikatlar Reyestri ({certs.length} ta)
+          </h2>
+          <button
+            type="button"
+            onClick={() => void handleExportCertsCsv()}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-amber-500/40 bg-amber-500/10 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-500/20"
+          >
+            <Download className="h-3.5 w-3.5" />
+            Sertifikatlar CSV
+          </button>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="w-full text-left text-xs">
+            <thead className="border-b border-slate-800 text-slate-400">
+              <tr>
+                <th className="py-2 pr-3">Seriya</th>
+                <th className="py-2 pr-3">Ishtirokchi</th>
+                <th className="py-2 pr-3">Kurs</th>
+                <th className="py-2 pr-3">Natija</th>
+                <th className="py-2 pr-3">Holat</th>
+                <th className="py-2 text-right">Amal</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-slate-800/70">
+              {certs.map((c) => (
+                <tr key={c.id}>
+                  <td className="py-2.5 pr-3 font-mono font-semibold text-sky-300">
+                    {c.serial_number}
+                  </td>
+                  <td className="py-2.5 pr-3">
+                    <div className="font-semibold">{c.recipient_name}</div>
+                    <div className="text-[11px] text-slate-400">@{c.username}</div>
+                  </td>
+                  <td className="py-2.5 pr-3">{c.course_title_uz}</td>
+                  <td className="py-2.5 pr-3 font-semibold text-emerald-400">
+                    {Math.round(c.score_pct)}% {c.is_distinction ? '(Imtiyozli)' : ''}
+                  </td>
+                  <td className="py-2.5 pr-3">
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[11px] font-semibold ${
+                        c.status === 'valid'
+                          ? 'bg-emerald-500/15 text-emerald-300'
+                          : 'bg-rose-500/15 text-rose-300'
+                      }`}
+                    >
+                      {c.status === 'valid' ? 'Haqiqiy' : 'Bekor qilingan'}
+                    </span>
+                  </td>
+                  <td className="py-2.5 text-right">
+                    <div className="inline-flex items-center gap-2">
+                      <a
+                        href={resolveCertificatePdfUrl(c.serial_number)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="rounded-lg border border-sky-500/40 px-2.5 py-1 text-[11px] font-semibold text-sky-300 hover:bg-sky-500/15"
+                      >
+                        PDF
+                      </a>
+                      <button
+                        type="button"
+                        onClick={() => void handleToggleCertStatus(c)}
+                        className={`rounded-lg border px-2.5 py-1 text-[11px] font-semibold ${
+                          c.status === 'valid'
+                            ? 'border-rose-500/40 text-rose-300 hover:bg-rose-500/15'
+                            : 'border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/15'
+                        }`}
+                      >
+                        {c.status === 'valid' ? 'Bekor qilish' : 'Tiklash'}
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+              {certs.length === 0 && (
+                <tr>
+                  <td colSpan={6} className="py-6 text-center text-slate-400">
+                    Hozircha berilgan sertifikatlar yo‘q.
+                  </td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Support Tickets */}
+      <div className="eea-glass-card rounded-2xl p-5">
+        <div className="mb-3 flex items-center justify-between">
+          <h2 className="inline-flex items-center gap-2 text-base font-bold">
+            <MessageSquare className="h-4 w-4 text-sky-400" />
+            Foydalanuvchi Murojaatlari ({tickets.length} ta)
+          </h2>
+        </div>
+        <div className="space-y-2.5">
+          {tickets.map((t) => (
+            <div
+              key={t.id}
+              className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-slate-800 bg-slate-900/50 p-3.5 text-xs"
+            >
+              <div>
+                <div className="flex items-center gap-2">
+                  <span className="font-mono font-semibold text-amber-300">
+                    {t.username ? `@${t.username}` : 'Mehmon'}
+                  </span>
+                  <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] uppercase text-slate-300">
+                    {t.category}
+                  </span>
+                  {t.contact_info && (
+                    <span className="text-slate-400">Aloqa: {t.contact_info}</span>
+                  )}
+                </div>
+                <p className="mt-1.5 text-slate-200">{t.message}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => void handleToggleTicket(t)}
+                className={`rounded-lg border px-3 py-1.5 text-xs font-semibold ${
+                  t.status === 'open'
+                    ? 'border-emerald-500/40 text-emerald-300 hover:bg-emerald-500/15'
+                    : 'border-slate-700 text-slate-400 hover:bg-slate-800'
+                }`}
+              >
+                {t.status === 'open' ? 'Hal qilindi deb belgilash' : 'Qayta ochish'}
+              </button>
+            </div>
+          ))}
+          {tickets.length === 0 && (
+            <p className="py-4 text-center text-xs text-slate-400">
+              Yangi murojaatlar yo‘q.
+            </p>
+          )}
+        </div>
+      </div>
+
+      {/* Edit Official Full Name Modal */}
+      {editNameTarget && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+          <form
+            onSubmit={(e) => void handleSaveFullName(e)}
+            className="eea-glass-card w-full max-w-md rounded-2xl p-6"
+          >
+            <h3 className="text-lg font-bold">
+              Rasmiy ism-familiyani tuzatish: @{editNameTarget.username}
+            </h3>
+            <p className="mt-1 text-xs text-slate-400">
+              O‘zgarish foydalanuvchining barcha mavjud sertifikatlariga avtomatik sinxronlanadi.
+            </p>
+            <input
+              type="text"
+              required
+              minLength={2}
+              value={editedFullName}
+              onChange={(e) => setEditedFullName(e.target.value)}
+              placeholder="Ism Familiya"
+              className="mt-4 w-full rounded-xl border border-slate-700 bg-slate-900 px-3.5 py-2.5 text-sm outline-none focus:border-sky-500"
+            />
+            <div className="mt-4 flex justify-end gap-2">
+              <button
+                type="button"
+                onClick={() => {
+                  setEditNameTarget(null);
+                  setEditedFullName('');
+                }}
+                className="rounded-xl border border-slate-700 px-4 py-2 text-sm text-slate-300"
+              >
+                Bekor qilish
+              </button>
+              <button
+                type="submit"
+                className="rounded-xl bg-sky-500 px-4 py-2 text-sm font-semibold text-slate-950"
+              >
+                Saqlash
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
 
       {/* Password Reset Modal */}
       {resetTarget && (

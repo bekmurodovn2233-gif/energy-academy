@@ -12,6 +12,8 @@ import {
   Microscope,
   ShieldCheck,
   Sun,
+  Trophy,
+  BadgeCheck,
   UserCircle,
   UserPlus,
   X,
@@ -41,6 +43,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, onO
   const coreLinks: NavItem[] = [
     { to: '/', label: t.nav.home, icon: <Home className="h-4 w-4" />, end: true },
     { to: '/dashboard', label: t.nav.dashboard, icon: <LayoutDashboard className="h-4 w-4" /> },
+    { to: '/leaderboard', label: lang === 'ru' ? 'Рейтинг' : lang === 'en' ? 'Leaderboard' : 'Reyting', icon: <Trophy className="h-4 w-4 text-amber-500" /> },
+    { to: '/verify', label: lang === 'ru' ? 'Проверка сертификата' : lang === 'en' ? 'Verify Certificate' : 'Sertifikat tekshirish', icon: <BadgeCheck className="h-4 w-4 text-emerald-500" /> },
   ];
 
   const moduleLinks: NavItem[] = [

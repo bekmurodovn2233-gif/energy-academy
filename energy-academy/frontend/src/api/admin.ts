@@ -66,6 +66,33 @@ export interface OpenBookEntry {
   size_bytes: number;
 }
 
+export interface AdminCertificateRow {
+  id: string;
+  serial_number: string;
+  username: string;
+  recipient_name: string;
+  module_type: string;
+  course_title_uz: string;
+  score_pct: number;
+  is_distinction: boolean;
+  is_master: boolean;
+  status: 'valid' | 'revoked';
+  revoked_reason?: string | null;
+  issued_at: string;
+}
+
+export interface AdminSupportTicketRow {
+  id: string;
+  username?: string | null;
+  contact_info?: string | null;
+  category: string;
+  message: string;
+  status: 'open' | 'resolved';
+  admin_note?: string | null;
+  created_at: string;
+  resolved_at?: string | null;
+}
+
 export const adminApi = {
   async getOverview(): Promise<AdminOverviewResponse> {
     const { data } = await apiClient.get<AdminOverviewResponse>('/admin/overview');
@@ -89,6 +116,14 @@ export const adminApi = {
     return data;
   },
 
+  async updateUserFullName(userId: string, full_name: string): Promise<{ status: string; detail: string }> {
+    const { data } = await apiClient.patch<{ status: string; detail: string }>(
+      `/admin/users/${userId}/full-name`,
+      { full_name }
+    );
+    return data;
+  },
+
   async resetUserPassword(userId: string, new_password: string): Promise<{ status: string; detail: string }> {
     const { data } = await apiClient.post<{ status: string; detail: string }>(
       `/admin/users/${userId}/reset-password`,
@@ -106,6 +141,56 @@ export const adminApi = {
     const { data } = await apiClient.get<Blob>('/admin/users/export.csv', {
       responseType: 'blob',
     });
+    return data;
+  },
+
+  async listCertificates(params?: {
+    module_type?: string;
+    cert_status?: string;
+    q?: string;
+  }): Promise<{ total: number; items: AdminCertificateRow[] }> {
+    const { data } = await apiClient.get<{ total: number; items: AdminCertificateRow[] }>(
+      '/admin/certificates',
+      { params }
+    );
+    return data;
+  },
+
+  async downloadCertificatesCsv(): Promise<Blob> {
+    const { data } = await apiClient.get<Blob>('/admin/certificates/export.csv', {
+      responseType: 'blob',
+    });
+    return data;
+  },
+
+  async updateCertificateStatus(
+    certId: string,
+    status: 'valid' | 'revoked',
+    reason?: string
+  ): Promise<{ status: string; serial_number: string }> {
+    const { data } = await apiClient.patch<{ status: string; serial_number: string }>(
+      `/admin/certificates/${certId}/status`,
+      { status, reason }
+    );
+    return data;
+  },
+
+  async listSupportTickets(): Promise<{ total: number; items: AdminSupportTicketRow[] }> {
+    const { data } = await apiClient.get<{ total: number; items: AdminSupportTicketRow[] }>(
+      '/admin/support-tickets'
+    );
+    return data;
+  },
+
+  async updateSupportTicket(
+    ticketId: string,
+    status: 'open' | 'resolved',
+    admin_note?: string
+  ): Promise<{ id: string; status: string }> {
+    const { data } = await apiClient.patch<{ id: string; status: string }>(
+      `/admin/support-tickets/${ticketId}`,
+      { status, admin_note }
+    );
     return data;
   },
 };

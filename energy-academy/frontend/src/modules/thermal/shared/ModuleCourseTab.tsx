@@ -33,6 +33,7 @@ import { LoadingSkeleton } from '../../../components/ui/LoadingSkeleton';
 import { useToast } from '../../../components/ui/ToastProvider';
 import { useAuth } from '../../../context/AuthContext';
 import { useI18n } from '../../../i18n/I18nContext';
+import { FinalExamSection } from './FinalExamSection';
 import type { Language } from '../../../i18n/types';
 import { SHARED_I18N } from './sharedI18n';
 
@@ -638,6 +639,11 @@ export const ModuleCourseTab: React.FC<ModuleCourseTabProps> = ({
           )}
         </div>
       </div>
+      <FinalExamSection
+        courseSlug={course.slug}
+        completedLessonsCount={completedLessons}
+        totalLessonsCount={totalLessons}
+      />
     </div>
   );
 };

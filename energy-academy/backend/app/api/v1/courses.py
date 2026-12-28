@@ -30,7 +30,7 @@ from app.schemas.courses import (
 
 router = APIRouter(tags=["courses"])
 
-PASSING_QUIZ_SCORE_PCT = 66.0
+PASSING_QUIZ_SCORE_PCT = 60.0
 
 
 def _sanitize_quiz_questions(quiz_data: list[dict[str, Any]]) -> list[QuizQuestionPublic]:

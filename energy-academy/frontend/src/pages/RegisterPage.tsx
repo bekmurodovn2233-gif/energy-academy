@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { ShieldCheck, UserPlus, Zap } from 'lucide-react';
+import { AlertTriangle, ShieldCheck, UserPlus, Zap } from 'lucide-react';
 import { extractApiError } from '../api/client';
 import { AlertBanner } from '../components/ui/AlertBanner';
 import { useToast } from '../components/ui/ToastProvider';
@@ -103,6 +103,13 @@ export const RegisterPage: React.FC = () => {
               placeholder={t.auth.fullNamePlaceholder}
               className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-amber-500 focus:outline-none focus:ring-1 focus:ring-amber-500 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
             />
+            <div className="mt-2 flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-800 dark:text-amber-300">
+              <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+              <span>
+                <strong>Diqqat:</strong> Ism va familiyangiz rasmiy sertifikatlarga aynan shu
+                shaklda yoziladi va keyin o‘zingiz o‘zgartira olmaysiz. Imlo xatosiz kiriting!
+              </span>
+            </div>
           </div>
 
           <div>

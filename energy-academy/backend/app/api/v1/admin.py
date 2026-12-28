@@ -14,6 +14,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, HTTPException, Query, status
 from fastapi.responses import StreamingResponse
+from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
@@ -23,7 +24,9 @@ from app.db.open_books_catalog import OPEN_ACCESS_BOOKS_CATALOG
 from app.models.core import (
     AIConversation,
     CalculationHistory,
+    Certificate,
     Course,
+    SupportTicket,
     LabSession,
     Lesson,
     User,
@@ -355,3 +358,204 @@ async def get_open_books_status() -> dict:
             }
         )
     return {"total": len(books), "items": books}
+
+
+class AdminCertificateStatusUpdate(BaseModel):
+    status: Literal["valid", "revoked"]
+    reason: str | None = Field(default=None, max_length=500)
+
+
+class AdminUserFullNameUpdate(BaseModel):
+    full_name: str = Field(..., min_length=2, max_length=150)
+
+
+class AdminSupportTicketUpdate(BaseModel):
+    status: Literal["open", "resolved"]
+    admin_note: str | None = Field(default=None, max_length=500)
+
+
+@router.get("/certificates")
+async def admin_list_certificates(
+    module_type: str | None = Query(default=None),
+    cert_status: str | None = Query(default=None),
+    q: str | None = Query(default=None),
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """List all issued certificates with optional module, status, and search filters."""
+    stmt = (
+        select(Certificate, User.username)
+        .join(User, User.id == Certificate.user_id)
+        .order_by(Certificate.issued_at.desc())
+    )
+    if module_type:
+        stmt = stmt.where(Certificate.module_type == module_type)
+    if cert_status:
+        stmt = stmt.where(Certificate.status == cert_status)
+    if q:
+        like = f"%{q.strip()}%"
+        stmt = stmt.where(
+            or_(
+                Certificate.serial_number.ilike(like),
+                Certificate.recipient_name.ilike(like),
+                User.username.ilike(like),
+            )
+        )
+    rows = (await db.execute(stmt)).all()
+    items = [
+        {
+            "id": str(cert.id),
+            "serial_number": cert.serial_number,
+            "username": username,
+            "recipient_name": cert.recipient_name,
+            "module_type": cert.module_type,
+            "course_title_uz": cert.course_title_uz,
+            "score_pct": cert.score_pct,
+            "is_distinction": cert.is_distinction,
+            "is_master": cert.is_master,
+            "status": cert.status,
+            "revoked_reason": cert.revoked_reason,
+            "issued_at": cert.issued_at.isoformat(),
+        }
+        for cert, username in rows
+    ]
+    return {"total": len(items), "items": items}
+
+
+@router.get("/certificates/export.csv")
+async def admin_export_certificates_csv(
+    db: AsyncSession = Depends(get_db),
+) -> StreamingResponse:
+    """Export all issued certificates as UTF-8 CSV for Excel."""
+    rows = (
+        await db.execute(
+            select(Certificate, User.username)
+            .join(User, User.id == Certificate.user_id)
+            .order_by(Certificate.issued_at.desc())
+        )
+    ).all()
+    buf = io.StringIO()
+    buf.write("\ufeff")
+    writer = csv.writer(buf)
+    writer.writerow(
+        [
+            "Seriya raqami",
+            "Ism Familiya",
+            "Login",
+            "Kurs",
+            "Modul",
+            "Natija (%)",
+            "Daraja",
+            "Holat",
+            "Berilgan sana",
+        ]
+    )
+    for cert, username in rows:
+        writer.writerow(
+            [
+                cert.serial_number,
+                cert.recipient_name,
+                username,
+                cert.course_title_uz,
+                cert.module_type,
+                cert.score_pct,
+                "Imtiyozli" if cert.is_distinction else "Standart",
+                "Haqiqiy" if cert.status == "valid" else "Bekor qilingan",
+                cert.issued_at.strftime("%d.%m.%Y"),
+            ]
+        )
+    buf.seek(0)
+    return StreamingResponse(
+        iter([buf.getvalue()]),
+        media_type="text/csv; charset=utf-8",
+        headers={"Content-Disposition": 'attachment; filename="energy-academy-certificates.csv"'},
+    )
+
+
+@router.patch("/certificates/{cert_id}/status")
+async def admin_update_certificate_status(
+    cert_id: UUID,
+    payload: AdminCertificateStatusUpdate,
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Revoke or restore an issued certificate."""
+    cert = (await db.execute(select(Certificate).where(Certificate.id == cert_id))).scalar_one_or_none()
+    if cert is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Sertifikat topilmadi")
+    cert.status = payload.status
+    if payload.status == "revoked":
+        cert.revoked_reason = payload.reason or "Ma’muriyat qarori bilan bekor qilingan"
+        cert.revoked_at = datetime.now(timezone.utc)
+    else:
+        cert.revoked_reason = None
+        cert.revoked_at = None
+    await db.commit()
+    return {"status": cert.status, "serial_number": cert.serial_number}
+
+
+@router.patch("/users/{user_id}/full-name", response_model=AdminActionResponse)
+async def admin_update_user_full_name(
+    user_id: UUID,
+    payload: AdminUserFullNameUpdate,
+    db: AsyncSession = Depends(get_db),
+) -> AdminActionResponse:
+    """Allow Founder to correct a user's official full name (and sync to their valid certificates)."""
+    user = (await db.execute(select(User).where(User.id == user_id))).scalar_one_or_none()
+    if user is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Foydalanuvchi topilmadi")
+    clean_name = payload.full_name.strip()
+    user.full_name = clean_name
+    user_certs = (
+        await db.execute(select(Certificate).where(Certificate.user_id == user.id))
+    ).scalars().all()
+    for c in user_certs:
+        c.recipient_name = clean_name
+    await db.commit()
+    return AdminActionResponse(
+        status="updated",
+        user_id=user.id,
+        detail=f"Rasmiy ism-familiya «{clean_name}» ga yangilandi",
+    )
+
+
+@router.get("/support-tickets")
+async def admin_list_support_tickets(db: AsyncSession = Depends(get_db)) -> dict:
+    """List user support requests (password resets, name fixes, bug reports)."""
+    tickets = (
+        await db.execute(select(SupportTicket).order_by(SupportTicket.created_at.desc()).limit(100))
+    ).scalars().all()
+    return {
+        "total": len(tickets),
+        "items": [
+            {
+                "id": str(t.id),
+                "username": t.username,
+                "contact_info": t.contact_info,
+                "category": t.category,
+                "message": t.message,
+                "status": t.status,
+                "admin_note": t.admin_note,
+                "created_at": t.created_at.isoformat(),
+                "resolved_at": t.resolved_at.isoformat() if t.resolved_at else None,
+            }
+            for t in tickets
+        ],
+    }
+
+
+@router.patch("/support-tickets/{ticket_id}")
+async def admin_update_support_ticket(
+    ticket_id: UUID,
+    payload: AdminSupportTicketUpdate,
+    db: AsyncSession = Depends(get_db),
+) -> dict:
+    """Mark a support ticket as resolved or reopen it."""
+    ticket = (
+        await db.execute(select(SupportTicket).where(SupportTicket.id == ticket_id))
+    ).scalar_one_or_none()
+    if ticket is None:
+        raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Murojaat topilmadi")
+    ticket.status = payload.status
+    ticket.admin_note = payload.admin_note
+    ticket.resolved_at = datetime.now(timezone.utc) if payload.status == "resolved" else None
+    await db.commit()
+    return {"id": str(ticket.id), "status": ticket.status}

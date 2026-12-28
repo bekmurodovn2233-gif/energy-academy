@@ -15,6 +15,8 @@ pgvector
 pymupdf
 pdfplumber
 pypdf
+reportlab==4.2.5
+qrcode[pil]==8.0
 numpy
 tenacity
 pytest==8.3.4

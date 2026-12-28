@@ -1,5 +1,5 @@
 """Database utilities and idempotent seeding package."""
 
-from app.db.seed import COURSES_SEED_DATA, seed_all, seed_courses
+from app.db.seed import OFFICIAL_COURSES, seed_database
 
-__all__ = ["COURSES_SEED_DATA", "seed_all", "seed_courses"]
+__all__ = ["OFFICIAL_COURSES", "seed_database"]

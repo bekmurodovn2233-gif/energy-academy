@@ -165,11 +165,11 @@ export const AuthorModal: React.FC<AuthorModalProps> = ({ open, onClose }) => {
 
         {/* Portrait & Identity */}
         <div className="flex flex-col items-center text-center">
-          <div className="mb-4 h-44 w-44 overflow-hidden rounded-2xl border-2 border-sky-400/70 bg-slate-900 shadow-lg shadow-sky-500/20">
+          <div className="mb-4 h-48 w-36 overflow-hidden rounded-2xl border-2 border-sky-400/70 bg-slate-900 shadow-lg shadow-sky-500/20">
             <img
               src="/author-nurmuhammad.jpg"
               alt={c.name}
-              className="h-full w-full object-cover object-center"
+              className="h-full w-full object-cover object-top"
             />
           </div>
 
