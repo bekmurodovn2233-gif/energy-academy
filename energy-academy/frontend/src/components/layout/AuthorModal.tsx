@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Instagram, Mail, Phone, Send, X } from 'lucide-react';
+import { Camera, Mail, Phone, Send, X } from 'lucide-react';
 import { useI18n } from '../../i18n/I18nContext';
 import type { Language } from '../../i18n/types';
 
@@ -269,7 +269,7 @@ export const AuthorModal: React.FC<AuthorModalProps> = ({ open, onClose }) => {
                 rel="noopener noreferrer"
                 className="flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-pink-500 to-orange-500 px-3 py-2.5 text-xs font-semibold text-white transition hover:opacity-90"
               >
-                <Instagram className="h-4 w-4 shrink-0" />
+                <Camera className="h-4 w-4 shrink-0" />
                 <span>Instagram: @bekmurodovv.n</span>
               </a>
               <a
