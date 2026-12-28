@@ -1,0 +1,71 @@
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    container_name: eea_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-eea_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-eea_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-eea_db}
+    ports:
+      - "5432:5432"
+    volumes:
+      - eea_pgdata:/var/lib/postgresql/data
+      - ./postgres-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-eea_user} -d ${POSTGRES_DB:-eea_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 15
+      start_period: 5s
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: eea_backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - ./open_books:/app/open_books
+      - ./backend/storage:/app/storage
+      - ./scripts:/app/scripts:ro
+    environment:
+      ENVIRONMENT: ${ENVIRONMENT:-development}
+      DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-eea_user}:${POSTGRES_PASSWORD:-eea_pass}@db:5432/${POSTGRES_DB:-eea_db}
+      TEST_DATABASE_URL: postgresql+asyncpg://${POSTGRES_USER:-eea_user}:${POSTGRES_PASSWORD:-eea_pass}@db:5432/eea_test
+      JWT_SECRET_KEY: ${JWT_SECRET_KEY:-change-me-in-production-use-64-char-random-secret}
+      JWT_ALGORITHM: ${JWT_ALGORITHM:-HS256}
+      ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-60}
+      REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-7}
+      CORS_ORIGINS: ${CORS_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      FOUNDER_USERNAME: ${FOUNDER_USERNAME:-founder}
+      FOUNDER_FULL_NAME: ${FOUNDER_FULL_NAME:-Energy Academy Founder}
+      FOUNDER_PASSWORD: ${FOUNDER_PASSWORD:-ChangeMeFounder2026!}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-2.5-flash}
+      OPENALEX_EMAIL: ${OPENALEX_EMAIL:-}
+      CORE_API_KEY: ${CORE_API_KEY:-}
+      SEMANTIC_SCHOLAR_API_KEY: ${SEMANTIC_SCHOLAR_API_KEY:-}
+      SERPAPI_API_KEY: ${SERPAPI_API_KEY:-}
+    ports:
+      - "8000:8000"
+
+  frontend:
+    image: node:22-alpine
+    container_name: eea_frontend
+    working_dir: /app
+    depends_on:
+      - backend
+    volumes:
+      - ./frontend:/app
+    environment:
+      VITE_API_BASE_URL: http://localhost:8000/api/v1
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0 --port 5173"
+    ports:
+      - "5173:5173"
+
+volumes:
+  eea_pgdata:

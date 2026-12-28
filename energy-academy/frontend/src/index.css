@@ -1,0 +1,73 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *, [data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  --eea-bg: #f8fafc;
+  --eea-surface: #ffffff;
+  --eea-surface-elevated: #f1f5f9;
+  --eea-border: #e2e8f0;
+  --eea-text: #0f172a;
+  --eea-text-muted: #475569;
+  --eea-grid-dot: rgba(15, 23, 42, 0.06);
+  --eea-accent: #f59e0b;
+  --eea-accent-cyan: #06b6d4;
+}
+
+[data-theme="dark"] {
+  --eea-bg: #020617;
+  --eea-surface: rgba(15, 23, 42, 0.88);
+  --eea-surface-elevated: rgba(30, 41, 59, 0.82);
+  --eea-border: rgba(51, 65, 85, 0.72);
+  --eea-text: #f8fafc;
+  --eea-text-muted: #94a3b8;
+  --eea-grid-dot: rgba(148, 163, 184, 0.075);
+}
+
+html,
+body {
+  background-color: var(--eea-bg);
+  color: var(--eea-text);
+  font-family: "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  min-height: 100vh;
+  scroll-behavior: smooth;
+}
+
+code,
+pre,
+.font-mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+.scada-grid-bg {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -15%, rgba(245, 158, 11, 0.08), transparent 60%),
+    radial-gradient(var(--eea-grid-dot) 1px, transparent 1px);
+  background-size: 100% 100%, 24px 24px;
+}
+
+.eea-glass-card {
+  background: var(--eea-surface);
+  border: 1px solid var(--eea-border);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px -12px rgba(2, 6, 23, 0.35);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom range slider styling for industrial telemetry controls */
+input[type="range"].eea-slider {
+  accent-color: #f59e0b;
+}
