@@ -12,15 +12,15 @@ export interface AppLayoutProps {
 
 const FOOTER_LABELS = {
   uz: {
-    copyright: '© 2026–2027 Bekmurodov Nurmuhammad Abdurahim o‘g‘li • Energy Engineering Academy. Barcha huquqlar himoyalangan.',
+    copyright: '© 2027 Bekmurodov Nurmuhammad Abdurahim o‘g‘li • Energy Engineering Academy. Barcha huquqlar himoyalangan.',
     button: 'Loyiha muallifi haqida',
   },
   ru: {
-    copyright: '© 2026–2027 Бекмуродов Нурмухаммад Абдурахим угли • Energy Engineering Academy. Все права защищены.',
+    copyright: '© 2027 Бекмуродов Нурмухаммад Абдурахим угли • Energy Engineering Academy. Все права защищены.',
     button: 'Об авторе проекта',
   },
   en: {
-    copyright: '© 2026–2027 Bekmurodov Nurmuhammad Abdurahim o‘g‘li • Energy Engineering Academy. All rights reserved.',
+    copyright: '© 2027 Bekmurodov Nurmuhammad Abdurahim o‘g‘li • Energy Engineering Academy. All rights reserved.',
     button: 'About the Author',
   },
 } as const;

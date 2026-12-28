@@ -29,7 +29,7 @@ const AUTHOR_CONTENT: Record<Language, AuthorContent> = {
   uz: {
     name: 'Bekmurodov Nurmuhammad Abdurahim o‘g‘li',
     roles: 'Energetika muhandisi • Energiya auditori • Quyosh energetikasi muhandisi • AI integratsiyasi',
-    copyright: '© 2026–2027 • Energy Engineering Academy platformasi',
+    copyright: '© 2027 • Energy Engineering Academy platformasi',
     stats: [
       { value: '85+', label: 'Energiya auditi' },
       { value: '30 kVt', label: 'Quyosh FES tajribasi' },
@@ -62,7 +62,7 @@ const AUTHOR_CONTENT: Record<Language, AuthorContent> = {
   ru: {
     name: 'Бекмуродов Нурмухаммад Абдурахим угли',
     roles: 'Инженер-энергетик • Энергоаудитор • Инженер солнечной энергетики • Интеграция ИИ',
-    copyright: '© 2026–2027 • Платформа Energy Engineering Academy',
+    copyright: '© 2027 • Платформа Energy Engineering Academy',
     stats: [
       { value: '85+', label: 'Энергоаудитов' },
       { value: '30 кВт', label: 'Опыт по СЭС' },
@@ -95,7 +95,7 @@ const AUTHOR_CONTENT: Record<Language, AuthorContent> = {
   en: {
     name: 'Bekmurodov Nurmuhammad Abdurahim o‘g‘li',
     roles: 'Energy Engineer • Certified Energy Auditor • Solar PV Engineer • AI Integration',
-    copyright: '© 2026–2027 • Energy Engineering Academy Platform',
+    copyright: '© 2027 • Energy Engineering Academy Platform',
     stats: [
       { value: '85+', label: 'Energy Audits' },
       { value: '30 kW', label: 'Solar PV Experience' },
