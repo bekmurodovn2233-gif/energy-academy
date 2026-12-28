@@ -5,7 +5,7 @@ import {
   Crown,
   Download,
   ExternalLink,
-  Linkedin,
+  Globe2,
   Lock,
   LogOut,
   Save,
@@ -216,7 +216,7 @@ export const ProfilePage: React.FC = () => {
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-1.5 rounded-lg bg-[#0A66C2] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                   >
-                    <Linkedin className="h-3.5 w-3.5" />
+                    <Globe2 className="h-3.5 w-3.5" />
                     LinkedIn
                   </a>
                   <a

@@ -8,7 +8,7 @@ import {
   Crown,
   Download,
   ExternalLink,
-  Linkedin,
+  Globe2,
   Lock,
   Play,
   Send,
@@ -129,7 +129,7 @@ const EarnedCertificateCard: React.FC<{ cert: CertificateResponse; isMasterBanne
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2 rounded-xl bg-[#0A66C2] px-4 py-2 text-xs font-semibold text-white transition hover:opacity-90"
         >
-          <Linkedin className="h-4 w-4" />
+          <Globe2 className="h-4 w-4" />
           LinkedIn profilga qo‘shish
         </a>
         <a
