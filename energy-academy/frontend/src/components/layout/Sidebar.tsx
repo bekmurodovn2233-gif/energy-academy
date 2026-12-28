@@ -23,6 +23,7 @@ import { useI18n } from '../../i18n/I18nContext';
 interface SidebarProps {
   mobileOpen: boolean;
   onCloseMobile: () => void;
+  onOpenAuthor?: () => void;
 }
 
 interface NavItem {
@@ -33,8 +34,8 @@ interface NavItem {
   end?: boolean;
 }
 
-export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) => {
-  const { t } = useI18n();
+export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, onOpenAuthor }) => {
+  const { lang, t } = useI18n();
   const { isAuthenticated, user, logout } = useAuth();
 
   const coreLinks: NavItem[] = [
@@ -227,6 +228,32 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile }) =
             </>
           )}
         </div>
+
+        {/* Dedicated Author & Copyright Section */}
+        {onOpenAuthor && (
+          <div className="space-y-1">
+            <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+              {lang === 'ru' ? 'АВТОР' : lang === 'en' ? 'AUTHOR' : 'MUALLIF'}
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                onCloseMobile();
+                onOpenAuthor();
+              }}
+              className="flex w-full items-center gap-3 rounded-lg border border-sky-500/25 bg-sky-500/10 px-3 py-2 text-left text-sm font-semibold text-sky-700 transition-colors hover:bg-sky-500/20 dark:text-sky-300"
+            >
+              <img
+                src="/author-nurmuhammad.jpg"
+                alt="Bekmurodov Nurmuhammad"
+                className="h-6 w-6 shrink-0 rounded-full border border-sky-400/60 object-cover object-top"
+              />
+              <span className="truncate">
+                {lang === 'ru' ? 'Об авторе' : lang === 'en' ? 'About Author' : 'Muallif haqida'}
+              </span>
+            </button>
+          </div>
+        )}
       </nav>
 
       {/* Footer status strip */}
