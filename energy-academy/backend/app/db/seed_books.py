@@ -23,121 +23,1112 @@ _DOMAIN_TO_CATEGORY = {
     "audit": "energy_audit",
 }
 
-THERMAL_HANDBOOK_CHUNKS: list[dict[str, object]] = [
-    {
-        "chapter": "1-dars. Issiqlik energetikasi, holat parametrlari va SI birliklar tizimi",
-        "pages": (3, 6),
-        "text": (
-            "Issiqlik energetikasi yoqilg‘i (tabiiy gaz, ko‘mir, mazut) energiyasini IES, IEM va qozonxonalarda elektr hamda issiqlik energiyasiga aylantiradi. "
-            "Ishchi jismning holatini uchta parametr belgilaydi: absolyut bosim p (Pa), absolyut harorat T (K) va solishtirma hajm v = V/m = 1/ρ (m³/kg). "
-            "Absolyut bosim: p_abs = p_bar + p_ort (manometr ortiqcha bosimni ko‘rsatadi) yoki p_abs = p_bar - p_vak (kondensatorda vakuum). "
-            "Harorat: T = t + 273,15 K, haroratlar farqi ΔT = Δt. Ideal gaz holat tenglamasi (Klapeyron–Mendeleyev): p·V = m·R·T, R = R_μ/M (R_μ = 8314 J/(kmol·K), havo uchun R ≈ 287 J/(kg·K)). "
-            "SI konvertatsiyasi: 1 kkal = 4,1868 kJ; 1 Gkal = 4,1868 GJ = 1163 kVt·soat; 1 Gkal/soat = 1,163 MW; 1 MPa = 10 bar ≈ 10,197 at; 1 t/soat = 0,2778 kg/s."
-        ),
-        "formulas": ["v = V/m = 1/ρ", "p_abs = p_bar + p_ort", "p·V = m·R·T", "1 Gkal/soat = 1,163 MW"],
-    },
-    {
-        "chapter": "2-dars. Termodinamikaning 1- va 2-qonunlari hamda asosiy gaz jarayonlari",
-        "pages": (7, 10),
-        "text": (
-            "Suvning solishtirma issiqlik sig‘imi c ≈ 4,19 kJ/(kg·K), havoniki c_p ≈ 1,005 kJ/(kg·K) (suv havodan ~4 marta ko‘p issiqlik tashiydi). "
-            "Mayer tenglamasi: c_p - c_v = R; adiabata ko‘rsatkichi k = c_p/c_v (havo uchun k ≈ 1,4). Entalpiya h = u + p·v (kJ/kg). "
-            "Termodinamikaning 1-qonuni: yopiq tizimda q = Δu + l, oqimda q = Δh + l_tex. Izolyatsiyalangan bug‘ turbinasida (q = 0) texnik ish l_tex = h1 - h2, quvvat N_i = D·(h1 - h2). "
-            "4 ta asosiy jarayon: izoxorik (v = const, l = 0), izobarik (p = const, q = Δh), izotermik (T = const, p1v1 = p2v2), adiabatik (q = 0, p1v1^k = p2v2^k). "
-            "2-qonun (Klauzius va Kelvin–Plank): issiqlikni 100% ishga aylantirib bo‘lmaydi; real qaytmas jarayonlarda entropiya (s) ortadi va foydali ish qobiliyati (eksergiya) kamayadi; real turbina nisbiy ichki FIK η_oi = 82–88%."
-        ),
-        "formulas": ["q = Δu + l", "q = Δh + l_tex", "c_p - c_v = R", "Δs = q/T"],
-    },
-    {
-        "chapter": "3-dars. Issiqlik dvigatellari sikllari: Karno, Renkin, Brayton va BGQ",
-        "pages": (11, 14),
-        "text": (
-            "Issiqlik siklining termik FIK: η_t = (q1 - q2)/q1 = 1 - q2/q1. Ideal Karno sikli maksimal nazariy chegara beradi: η_K = 1 - T2/T1 (faqat Kelvin haroratlariga bog‘liq). "
-            "Renkin sikli (bug‘ IES): 4 ta asosiy qurilma — ta’minlash nasosi, bug‘ qozoni, bug‘ turbinasi, kondensator; elektr FIK 35–42% (500–565 °C). "
-            "Brayton sikli (gaz turbinasi, GTQ): kompressor, yonish kamerasi (1000–1300 °C), gaz turbinasi; elektr FIK 32–38%, chiqish gazlari 500–600 °C. "
-            "Kombinatsiyalangan bug‘-gaz qurilmasi (BGQ / CCGT — Toshkent, Navoiy, To‘raqo‘rg‘on, Talimarjon, Sirdaryo BGQ): gaz turbinasidan chiqayotgan 550 °C gazlar qozon-utilizatorda bug‘ hosil qilib bug‘ turbinasini aylantiradi; elektr FIK 55–60%, tabiiy gazni 30–38% tejaydi. "
-            "Kogeneratsiya (IEM): elektr + shahar isitish issiqligi, umumiy yoqilg‘i samaradorligi 75–85%."
-        ),
-        "formulas": ["η_t = 1 - q2/q1", "η_K = 1 - T2/T1"],
-    },
-    {
-        "chapter": "4-dars. Suv va suv bug‘i, S. L. Rivkin jadvallari va deaeratsiya",
-        "pages": (15, 18),
-        "text": (
-            "O‘zgarmas bosimda suvning bug‘lanishi 4 bosqichdan o‘tadi: qaynashgacha qizish, qaynash va nam to‘yingan bug‘ (0 < x < 1, t = t_s = const), quruq to‘yingan bug‘ (x = 1, h'' = h' + r) va o‘ta qizdirilgan bug‘ (t > t_s). "
-            "Nam bug‘ entalpiyasi: h_x = h' + x·r. Rivkin jadvallari: 0,1 MPa (1 bar) da t_s = 99,6 °C, h' = 417,5, r = 2257,9, h'' = 2675,4 kJ/kg; 1,0 MPa (10 bar) da t_s = 179,9 °C, h' = 762,6, r = 2014,8, h'' = 2777,4 kJ/kg; 10 MPa da t_s = 311,0 °C. Kritik nuqta: p_kr = 22,06 MPa, t_kr = 374,0 °C (r = 0). "
-            "X. A. Alimov (ToshDTU, 2022) bo‘yicha suv tayyorlash: kalsiy/magniy quyqasiga qarshi kimyoviy suv tozalash (KST, 25–30 °C) va erigan O2/CO2 korroziyasiga qarshi atmosfera deaeratori (~0,12 MPa, 104 °C)."
-        ),
-        "formulas": ["h_x = h' + x·r", "r = h'' - h'", "D_d·(h'' - h_d) = G_suv·(h_d - h_suv)"],
-    },
-    {
-        "chapter": "5-dars. Issiqlik o‘tkazuvchanlik (Furye qonuni) va ko‘p qatlamli devorlar",
-        "pages": (19, 22),
-        "text": (
-            "M. A. Mixeyev bo‘yicha issiqlik 3 usulda uzatiladi: issiqlik o‘tkazuvchanlik (konduksiya), konveksiya va nurlanish (radiatsiya). "
-            "Furye qonuni (tekis devor): q = (λ/δ)·(t1 - t2) = (t1 - t2)/R; ko‘p qatlamli devorda R_um = Σ(δ_i / λ_i). "
-            "Materiallarning λ (W/(m·K)) qiymatlari: mis 380–400, po‘lat 45–50, temir-beton 1,69–2,04, pishgan g‘isht 0,56–0,70, suv 0,60, harakatsiz havo 0,026, mineral paxta 0,038–0,048, penopolistirol (EPS/XPS) 0,032–0,040. "
-            "Silindrik quvur va izolyatsiya orqali chiziqli issiqlik oqimi: q_l = 2πλ(t1 - t2) / ln(d2/d1) (W/m). 80 mm mineral paxta 380 mm g‘isht devor issiqlik yo‘qotishini ~4 barobar kamaytiradi."
-        ),
-        "formulas": ["q = (t1 - t2) / R_um", "R_um = Σ(δ_i / λ_i)", "q_l = 2πλ(t1 - t2) / ln(d2/d1)"],
-    },
-    {
-        "chapter": "6-dars. Konveksiya, nurlanish va umumiy issiqlik uzatish (k)",
-        "pages": (23, 26),
-        "text": (
-            "Nyuton–Rixman qonuni: q = α·(t_dev - t_suy), Q = α·F·Δt. ShNQ/Malyavina qiymatlari: ichki devor α_ich = 8,7 W/(m²·K), tashqi devor α_tash = 23,0 W/(m²·K); majburiy havo 15–150, majburiy suv 1000–10000, qaynash/kondensatsiya 4000–20000 W/(m²·K). "
-            "O‘xshashlik sonlari: Reynolds Re = w·d/ν (laminar Re < 2300, turbulent Re > 10000), Prandtl Pr, Nusselt Nu = α·d/λ. "
-            "Stefan–Bolsman nurlanish qonuni: q = ε·σ0·T⁴ = ε·5,67·(T/100)⁴ (qozon o‘txonasida 80–90% issiqlik nurlanish orqali o‘tadi; yaltiroq alyuminiy folga ε ≈ 0,05–0,10 nurlanishni 9 barobar kamaytiradi). "
-            "Umumiy issiqlik uzatish: R0 = 1/α1 + Σ(δ_i/λ_i) + 1/α2, k = 1/R0, Q = k·F·(t_f1 - t_f2). k doim eng kichik α dan kichik bo‘ladi; 3 mm quyqa (λ ≈ 1,0) qozon issiqlik uzatishini ~15% pasaytiradi."
-        ),
-        "formulas": ["q = α·Δt", "q = ε·σ0·T⁴", "R0 = 1/α1 + Σ(δ_i/λ_i) + 1/α2", "k = 1/R0"],
-    },
-    {
-        "chapter": "7-dars. Issiqlik almashtirish apparatlari (IAA) va ularning hisobi",
-        "pages": (27, 30),
-        "text": (
-            "IAA turlari: rekuperativ (sirtli — qobiq-quvurli, plastinkali), aralashtiruvchi (kontaktli — deaerator, gradirnya) va regenerativ (aylanma havo qizdirgich). "
-            "Qarama-qarshi oqim har doim to‘g‘ri oqimdan samaraliroq (yuzani 15–30% kamaytiradi va sovuq muhitni issiq muhit chiqish haroratidan balandroq qizdira oladi). "
-            "Asosiy tenglamalar: Q = G1·cp1·(t1' - t1'') = G2·cp2·(t2'' - t2') = k·F·Δt_o‘rt. O‘rtacha logarifmik harorat bosimi: Δt_o‘rt = (Δt_katta - Δt_kichik) / ln(Δt_katta / Δt_kichik). "
-            "Plastinkali IAA (k = 3000–6000 W/(m²·K)) qobiq-quvurli IAA (800–1500 W/(m²·K)) dan 3–4 barobar yuqori issiqlik uzatishga ega va zamonaviy bino ITP larida standart hisoblanadi."
-        ),
-        "formulas": ["Q = G·c_p·Δt = k·F·Δt_o‘rt", "Δt_o‘rt = (Δt_katta - Δt_kichik) / ln(Δt_katta / Δt_kichik)"],
-    },
-    {
-        "chapter": "8-dars. Qozon qurilmalari, bug‘-gaz turbinalari hamda IES va IEM asoslari",
-        "pages": (31, 33),
-        "text": (
-            "Qozon qizish yuzalari: o‘txona va ekran quvurlari, baraban, bug‘ o‘ta qizdirgich (400–565 °C), suv ekonomayzeri va havo qizdirgich («dum» yuzalari, FIK ni 8–12% oshiradi). "
-            "Quyi yonish issiqligi Q_i^r: O‘zbekiston tabiiy gazi 33,5–35,5 MJ/m³, Angren qo‘ng‘ir ko‘miri 12–15 MJ/kg, mazut ~40 MJ/kg; 1 kg shartli yoqilg‘i = 29,31 MJ = 7000 kkal. "
-            "Teskari issiqlik balansi: η_q = 100 - (q2 + q3 + q4 + q5 + q6); eng katta yo‘qotish — tutun gazlari q2 (4–8%), tabiiy gazda q4 = q6 = 0. Yoqilg‘i sarfi B = Q_f / (Q_i^r · η_q). "
-            "Alimov bo‘yicha yordamchi tugunlar: RSQ, uzluksiz puflash separatori, kondensat baki va deaerator. Gaz qozonlari me’yoriy FIK 90–94%, chiqish tutun gazi 110–145 °C, optimal ortiqcha havo α_havo = 1,05–1,15."
-        ),
-        "formulas": ["η_q = 100 - (q2 + q3 + q4 + q5 + q6)", "B = Q_f / (Q_i^r · η_q)"],
-    },
-    {
-        "chapter": "9-dars. Issiqlik tarmoqlari, binolar issiqlik yo‘qotishlari va ShNQ me’yorlari",
-        "pages": (34, 37),
-        "text": (
-            "ShNQ 2.04.07-22 «Issiqlik tarmoqlari» (10.11.2022, №198, Adliya №125): 200 °C / 2,5 MPa gacha issiq suv va 350 °C / 4,0 MPa gacha bug‘ tarmoqlarini belgilaydi. "
-            "Tarmoq bosqichlari: magistral, taqsimlovchi (MIP dan) va tarmoqlanish (ITP/ABT gacha). Yopiq tizimlarga va avtomatlashtirilgan boshqaruv tugunlariga (ABT) o‘tish ustuvor. "
-            "Malyavina (2007): bino issiqlik yo‘qotishi = transmissiya Q_tr = Σ(F_i / R_0i)·(t_ichki - t_tashqi)·n + infiltratsiya Q_inf. Toshkent uchun t_tashqi ≈ -15 °C, t_ichki = +20 °C. "
-            "ShNQ 2.01.18-24 (14.01.2025, №01/2-4, Adliya №330): 2000 < D_d ≤ 3000 zonada (Toshkent) normativ q_ov: 1 qavatli MTT 100 W/m², 2 qavatli MTT 61 W/m², 2 qavatli maktab 72 W/m², 3 qavatli maktab 50 W/m², 2 qavatli litsey 73 W/m², 3 qavatli litsey 52 W/m²."
-        ),
-        "formulas": ["Q_tr = Σ(F_i / R_0i)·(t_ichki - t_tashqi)·n", "Q = q_ov · A"],
-    },
-    {
-        "chapter": "10-dars. Issiqlik energiyasini hisobga olish (EN 1434) va energiya tejamkorligi",
-        "pages": (38, 41),
-        "text": (
-            "EN 1434-1:2022 va MID 2014/32/EU MI-004: issiqlik hisoblagichi 3 qismdan iborat — oqim datchigi (ultratovushli/elektromagnit/mexanik), juftlangan harorat datchiklari (Pt500/Pt100, EN 60751) va elektron kalkulyator. "
-            "Asosiy tenglama: Q ≈ V · k_t · (θ1 - θ2). Aniqlik sinflari: 1-sinf (magistral/IEM), 2-sinf (ko‘p qavatli uy/ITP), 3-sinf (xonadon). MPE harorat juftligi: E_t = ±(0,5 + 3·Δθ_min/Δθ)%, afzal Δθ_min = 3 K. "
-            "Montaj qoidasi: oqim datchigidan oldin ≥ 5DN–10DN to‘g‘ri quvur + filtr, keyin ≥ 3DN–5DN. Past-ΔT sindromi (Δθ = 3–5 °C) nasos elektr sarfini 3–4 barobar oshiradi va hisoblagich xatoligini keskin kuchaytiradi. "
-            "Tejamkorlikning 5 chorasi: ABT (15–25%, SPB ~1,5 yil), quvur izolyatsiyasi (75–85% yo‘qotishni kamaytiradi, SPB < 1 yil), gidravlik balanslash va termoregulyatorlar (10–15%), qozon tutun gazi nazorati (3–7%), devor/deraza issiqlik himoyasi (35–50%)."
-        ),
-        "formulas": ["Q = V · k_t · (θ1 - θ2)", "E_t = ±(0,5 + 3·Δθ_min / Δθ) %"],
-    },
-]
-
+THERMAL_HANDBOOK_CHUNKS: list[dict[str, object]] = [{'chapter': "So'zboshi va qo'llanmadan foydalanish tartibi",
+  'pages': (2, 2),
+  'text': 'So‘zboshi va qo‘llanmadan foydalanish tartibi Ushbu o‘quv qo‘llanma «Issiqlik '
+          'energetikasi» sohasini noldan boshlab o‘rganayotgan talabalar, yosh muhandislar va '
+          'amaliyotchilar uchun mo‘ljallangan. Kitobning bosh maqsadi — murakkab differensial '
+          'tenglamalarga cho‘kib ketmasdan, har bir energetik bilishi shart bo‘lgan poydevor '
+          'qonuniyatlarni oddiy, ravon va o‘zaro bog‘langan tizim shaklida tushuntirishdir. '
+          'Qo‘llanmadagi barcha formulalar, fizik kattaliklar, jadvallar va amaliy misollar siz '
+          'taqdim etgan klassik darsliklar (O. M. Rabinovich, M. A. Mixeyev va I. M. Mixeyeva, Ye. '
+          'A. Krasnoshchekov, G. P. Pankratov, X. A. Alimov, Ye. G. Malyavina) hamda O‘zbekiston '
+          'Respublikasining amaldagi ShNQ 2.04.07-22, ShNQ 2.01.18-24 va EN 1434 / MID 2014/32/EU '
+          'me’yoriy hujjatlari asosida yagona mantiqiy zanjirga birlashtirildi. Har bir dars '
+          'nazariy asos, hayotiy tushuntirish, formulalar, jadval yoki sxema, qadamma-qadam '
+          'yechilgan amaliy masala va o‘zini tekshirish savollaridan iborat. Mundarija 1-dars '
+          'Issiqlik energetikasi nima? Holat parametrlari va SI birliklar tizimi 2-dars '
+          'Termodinamikaning 1- va 2-qonunlari hamda asosiy gaz jarayonlari 3-dars Issiqlik '
+          'dvigatellari sikllari: Karno, Renkin va Brayton 4-dars Suv va suv bug‘i — issiqlik '
+          'energetikasining bosh ishchi jismi 5-dars Issiqlik o‘tkazuvchanlik (Furye qonuni) va '
+          'ko‘p qatlamli devorlar 6-dars Konveksiya, nurlanish va murakkab issiqlik almashinuvi '
+          '7-dars Issiqlik almashtirish apparatlari (IAA) va ularning hisobi 8-dars Qozon '
+          'qurilmalari, bug‘-gaz turbinalari hamda IES va IEM asoslari 9-dars Issiqlik tarmoqlari, '
+          'binolar issiqlik yo‘qotishlari va ShNQ me’yorlari 10-dars Issiqlik energiyasini hisobga '
+          'olish (EN 1434) va energiya tejamkorligi Ilova Tezkor ma’lumotnoma: asosiy formulalar, '
+          'birliklar va manbalar ro‘yxati O‘qish bo‘yicha qisqa tavsiya Har bir darsni ketma-ket '
+          'o‘qing: 1–4-darslar sizga energiya qanday aylanishi (termodinamika va bug‘), '
+          '5–7-darslar issiqlik qanday uzatilishi (devor, quvur, issiqlik almashtirgich), '
+          '8–10-darslar esa bu bilimlarning O‘zbekiston qozonxonalari, IES/IEM, issiqlik '
+          'tarmoqlari va hisoblagichlarida qanday ishlashini ko‘rsatib beradi.',
+  'formulas': []},
+ {'chapter': '1-dars. Issiqlik energetikasi nima? Holat parametrlari va SI birliklar tizimi '
+             '(3-sahifa)',
+  'pages': (3, 3),
+  'text': 'Issiqlik energetikasi nima? Holat parametrlari va SI birliklar tizimi Dars maqsadi: '
+          'Issiqlik energetikasining vazifasini tushunish, gaz va bug‘ning asosiy holat '
+          'parametrlarini (bosim, harorat, solishtirma hajm) farqlash hamda SI birliklarida erkin '
+          'hisoblashni o‘rganish. 1.1. Issiqlik energetikasi nima bilan shug‘ullanadi? Issiqlik '
+          'energetikasi — bu tabiiy yoqilg‘ilar (tabiiy gaz, ko‘mir, mazut) yoki boshqa issiqlik '
+          'manbalaridan olingan issiqlik energiyasini elektr energiyasiga va binolarni isitish '
+          'hamda sanoat ehtiyojlari uchun zarur bo‘lgan issiqlikka aylantirish, uzatish va undan '
+          'samarali foydalanish haqidagi muhandislik sohasidir. O‘zbekistonda ishlab '
+          'chiqariladigan elektr energiyasining asosiy qismi va shaharlarning markazlashtirilgan '
+          'issiqlik ta’minoti aynan issiqlik elektr stansiyalari (IES), issiqlik elektr markazlari '
+          '(IEM) va qozonxonalar hissasiga to‘g‘ri keladi. Sohani tushunish uchun bir oddiy '
+          'zanjirni tasavvur qiling: choynakda suv qaynatganingizda, gaz plitasidagi olovning '
+          'kimyoviy energiyasi suvga issiqlik sifatida o‘tadi, suv bug‘ga aylanadi va bug‘ bosim '
+          'hosil qilib choynak qopqog‘ini ko‘taradi. Katta elektr stansiyasida ham xuddi shu '
+          'hodisa yuz beradi — faqat choynak o‘rnida qozon qurilmasi, qopqoq o‘rnida esa '
+          'generatorni aylantiruvchi bug‘ turbinasi ishlaydi. Bu jarayonlarda energiyani tashuvchi '
+          'modda (suv, bug‘, havo yoki yonish gazlari) ishchi jism deb ataladi. Yoqilg‘i (Tabiiy '
+          'gaz, ko‘mir) Qozon qurilmasi Issiqlik → Bug‘ Turbina / Tarmoq Mexanik ish / Isitish '
+          'Iste’molchi Elektr va Issiqlik 1.1-rasm. Issiqlik energetikasida energiyaning asosiy '
+          'aylanish zanjiri. 1.2. Ishchi jismning asosiy holat parametrlari O. M. Rabinovich '
+          'darsligining birinchi bobida ta’kidlanganidek, har qanday gaz yoki bug‘ning ayni '
+          'daqiqadagi fizik holatini bilish uchun uchta asosiy kattalik — holat parametrlari '
+          'yetarli bo‘ladi: bosim (p), harorat (T) va solishtirma hajm (v). Bu uch parametr o‘zaro '
+          'chambarchas bog‘langan: ulardan ikkitasi ma’lum bo‘lsa, uchinchisini topish mumkin. 1) '
+          'Solishtirma hajm (v) va zichlik (ρ) Solishtirma hajm — bu 1 kilogramm modda egallagan '
+          'hajm bo‘lib, SI tizimida m³/kg bilan o‘lchanadi. Uning teskari qiymati zichlik (ρ, '
+          'kg/m³) deyiladi — ya’ni 1 kub metr hajmdagi moddaning massasi. Masalan, xona '
+          'haroratidagi suvning zichligi qariyb 1000 kg/m³, uning solishtirma hajmi esa 0,001 '
+          'm³/kg ga teng.',
+  'formulas': []},
+ {'chapter': '1-dars. Issiqlik energetikasi nima? Holat parametrlari va SI birliklar tizimi '
+             '(4-sahifa)',
+  'pages': (4, 4),
+  'text': '1.1-formula. Solishtirma hajm va zichlik bog‘liqligi 𝑣= 𝑉 𝑚= 1 𝜌 𝜌= 𝑚 𝑉= 1 𝑣 bu yerda: '
+          'V — umumiy hajm (m³); m — modda massasi (kg); v — solishtirma hajm (m³/kg); ρ — zichlik '
+          '(kg/m³). 2) Bosim (p): absolyut, ortiqcha va vakuum Bosim — bu gaz yoki suyuqlikning '
+          'idish devorining 1 kvadrat metr yuzasiga tik ravishda beradigan kuchi (p = F / A). SI '
+          'tizimida asosiy bosim birligi Paskal (Pa = N/m²) hisoblanadi. Amaliyotda 1 Pa juda '
+          'kichik bo‘lgani uchun kilopaskal (1 kPa = 10³ Pa), megapaskal (1 MPa = 10⁶ Pa) va bar '
+          '(1 bar = 10⁵ Pa = 0,1 MPa) birliklari ko‘p qo‘llaniladi. Boshlovchilar eng ko‘p '
+          'adashadigan nuqta — manometr ko‘rsatkichi bilan absolyut bosimning farqidir. Quvur yoki '
+          'qozonga ulangan manometr har doim atmosfera bosimidan ortiqcha bosimni (port) '
+          'ko‘rsatadi. Termodinamik formulalarda esa faqat absolyut bosim (pabs) ishlatiladi! Agar '
+          'tizimdagi bosim atmosferadan past bo‘lsa (masalan, bug‘ turbinasi kondensatorida), u '
+          'holda vakuummetr siyraklanish (vakuum) qiymatini (pvak) ko‘rsatadi. 1.2-formula. '
+          'Absolyut, ortiqcha va vakuum bosimlari bog‘liqligi 𝑝abs = 𝑝bar + 𝑝ort 𝑝abs = 𝑝bar −𝑝vak '
+          'bu yerda: pbar — barometrik (atmosfera) bosim (normal sharoitda 101 325 Pa ≈ 0,1013 MPa '
+          '≈ 1 bar); port — manometr ko‘rsatkichi; pvak — vakuummetr ko‘rsatkichi. 3) Harorat (t '
+          'va T): Selsiy va Kelvin shkalasi Harorat modda molekulalarining issiqlik harakati '
+          'jadalligini ko‘rsatadi. Kundalik hayotda va qozonxona datchiklarida Selsiy shkalasi (t, '
+          '°C) ishlatiladi, lekin termodinamikaning barcha asosiy qonunlari absolyut Kelvin '
+          'shkalasida (T, K) yoziladi. Absolyut nol (0 K = −273,15 °C) nazariy jihatdan '
+          'molekulalar harakati to‘xtaydigan eng past haroratdir. Muhim qoida: haroratning o‘zini '
+          'hisoblaganda T = t + 273,15 (amaliy hisoblarda ko‘pincha +273) qo‘shiladi, ammo '
+          'haroratlar farqi (ΔT = Δt) ikkala shkalada ham bir xil bo‘ladi! Masalan, suv 20 °C dan '
+          '70 °C gacha qizdirilsa, farq 50 °C ham, 50 K ham bo‘ladi. 1.3. Ideal gaz qonuni '
+          '(Klapeyron–Mendeleyev tenglamasi) Bosim, hajm va harorat o‘rtasidagi asosiy ko‘prik — '
+          'ideal gaz holat tenglamasidir. Havo, azot, kislorod va qozonlardan chiqadigan tutun '
+          'gazlari odatdagi bosimlarda o‘zini ideal gazga juda yaqin tutadi. Shuning uchun bu '
+          'formula issiqlik energetikasida eng ko‘p ishlatiladigan tayanch tenglama hisoblanadi.',
+  'formulas': ['kal (Pa = N/m²) hisoblanadi. Amaliyotda 1 Pa juda kich',
+               'gani uchun kilopaskal (1 kPa = 10³ Pa',
+               'megapaskal (1 MPa = 10⁶ Pa) va bar (1 bar = 10⁵ Pa = 0',
+               'yoziladi. Absolyut nol (0 K = −273',
+               'atning o‘zini hisoblaganda T = t + 273']},
+ {'chapter': '1-dars. Issiqlik energetikasi nima? Holat parametrlari va SI birliklar tizimi '
+             '(5-sahifa)',
+  'pages': (5, 5),
+  'text': '1.3-formula. Klapeyron va Klapeyron–Mendeleyev tenglamalari 𝑝· 𝑣= 𝑅· 𝑇 𝑝· 𝑉= 𝑚· 𝑅· 𝑇 𝑅= '
+          '𝑅𝜇 𝑀 bu yerda: p — absolyut bosim (Pa); V — hajm (m³); m — massa (kg); T — absolyut '
+          'harorat (K); Rμ = 8314 J/(kmol·K) — universal gaz doimiysi; M — gazning molyar massasi '
+          '(kg/kmol); havo uchun R ≈ 287 J/(kg·K). 1.4. Issiqlik energetikasida SI birliklari va '
+          'amaliy konvertatsiya O‘zbekistondagi eski qozonxona hujjatlarida hali ham kaloriya '
+          '(kkal, Gkal) va texnik atmosfera (kgs/sm² = at) uchrab turadi, yangi ShNQ va xalqaro '
+          'standartlarda esa faqat SI tizimi (J, kJ, MJ, Vt, kVt, MVt, Pa, MPa) talab qilinadi. '
+          'Muhandis bu birliklarni bir-biriga xatosiz o‘tkaza olishi shart. Kattalik SI birligi '
+          'Amaliy / eski birlik Aniq o‘tkazish nisbati Issiqlik energiyasi (Q) Joul (J), kJ, MJ, '
+          'GJ kkal, Gkal, kVt·soat 1 kkal = 4,1868 kJ; 1 Gkal = 4,1868 GJ = 1163 kVt·soat Issiqlik '
+          'quvvati (Φ, Q̇) Vatt (W = J/s), kW, MW Gkal/soat, kkal/soat 1 Gkal/soat = 1,163 MW; 1 '
+          'kW = 860 kkal/soat Bosim (p) Paskal (Pa), kPa, MPa bar, at (kgs/sm²), mm sim. ust. 1 '
+          'MPa = 10 bar ≈ 10,197 at; 1 bar = 100 kPa Harorat (T, t) Kelvin (K), Selsiy (°C) °C T '
+          '(K) = t (°C) + 273,15; ΔT = Δt Massaviy sarf (G) kg/s t/soat, kg/soat 1 t/soat = 1000 / '
+          '3600 = 0,2778 kg/s 1.1-amaliy masala (Rabinovich asosida). Ballondagi havo massasini '
+          'aniqlash Sharti: Hajmi V = 0,5 m³ bo‘lgan po‘lat ballonda harorati t = 27 °C bo‘lgan '
+          'siqilgan havo saqlanmoqda. Ballon manometri port = 0,9 MPa ni ko‘rsatmoqda. Atmosfera '
+          'bosimi pbar = 0,1 MPa. Ballondagi havo massasini (kg) toping. Yechish: 1. Absolyut '
+          'bosimni SI birligiga (Pa) o‘tkazamiz: pabs = pbar + port = 0,1 + 0,9 = 1,0 MPa = 1 000 '
+          '000 Pa. 2. Haroratni Kelvin shkalasiga o‘tkazamiz: T = 27 + 273,15 = 300,15 K ≈ 300 K. '
+          '3. Havo uchun gaz doimiysi R = 287 J/(kg·K). Klapeyron–Mendeleyev formulasidan massani '
+          'topamiz: m = (pabs · V) / (R · T) = (1 000 000 · 0,5) / (287 · 300) = 500 000 / 86 100 '
+          '≈ 5,81 kg.',
+  'formulas': ['va texnik atmosfera (kgs/sm² = at) uchrab turadi',
+               'kVt·soat 1 kkal = 4',
+               'kJ; 1 Gkal = 4',
+               'GJ = 1163 kVt·soat Issiqlik quvvati (Φ',
+               'Q̇) Vatt (W = J/s',
+               'kkal/soat 1 Gkal/soat = 1']},
+ {'chapter': '1-dars. Issiqlik energetikasi nima? Holat parametrlari va SI birliklar tizimi '
+             '(6-sahifa)',
+  'pages': (6, 6),
+  'text': 'Javob: Ballonda taxminan 5,81 kg siqilgan havo bor. Agar manometr ko‘rsatkichiga '
+          'atmosfera bosimini qo‘shishni unutganingizda, javob 10 % xato chiqqan bo‘lar edi! '
+          'Amaliyotda ko‘p uchraydigan xato Qozonxona issiqlik quvvatini hisoblayotganda 1 '
+          'Gkal/soat = 1,163 MW nisbatini teskari qo‘llash (1,163 ga bo‘lish o‘rniga ko‘paytirish) '
+          'ko‘p uchraydi. Oson eslab qolish usuli: megavatt soni har doim gigakaloriya/soat '
+          'sonidan sal kattaroq bo‘ladi (masalan, 10 Gkal/soat = 11,63 MW). 1.2-amaliy masala. '
+          'Shahar qozonxonasi quvvatini SI va Gkal/soat da baholash Sharti: Toshkentdagi tuman '
+          'qozonxonasi qishki yuklama davrida soatiga Q = 8,6 Gkal/soat issiqlik ishlab '
+          'chiqarmoqda. 1) Bu quvvatni megavatt (MW) ga o‘tkazing; 2) Agar qozonxona 1 sutka (24 '
+          'soat) shu rejimda ishlasa, jami qancha gigajoul (GJ) va kVt·soat issiqlik energiyasi '
+          'beriladi? Yechish: 1. 1 Gkal/soat = 1,163 MW bo‘lgani uchun: Φ = 8,6 · 1,163 = 10,0 MW. '
+          '2. 1 sutkada berilgan issiqlik (Gkal): 8,6 · 24 = 206,4 Gkal. 3. SI birligiga (GJ) '
+          'o‘tkazish (1 Gkal = 4,1868 GJ): 206,4 · 4,1868 ≈ 864,2 GJ. 4. kVt·soat hisobida (10,0 '
+          'MW = 10 000 kW): 10 000 · 24 = 240 000 kVt·soat (240 MWh). 1-dars bo‘yicha esda tuting '
+          'Ishchi jism holatini uchta parametr belgilaydi: absolyut bosim (p), absolyut harorat '
+          '(T) va solishtirma hajm (v). Barcha termodinamik hisoblarda harorat Kelvin (K), bosim '
+          'esa absolyut Paskal (Pa) da olinadi. O‘zbekistonning yangi ShNQ hujjatlari SI tizimida '
+          '(MW, kW, MPa, GJ) yuritiladi; 1 Gkal = 4,1868 GJ = 1163 kVt·soat. O‘zini tekshirish '
+          'savollari: 1. Manometr 0,6 MPa ko‘rsatsa va barometrik bosim 0,1 MPa bo‘lsa, quvurdagi '
+          'absolyut bosim nechaga teng? 2. Quvvati 2,326 MW bo‘lgan qozonxona soatiga necha Gkal '
+          'issiqlik beradi? 3. Nega termodinamik formulalarda Selsiy emas, balki Kelvin shkalasi '
+          'ishlatiladi?',
+  'formulas': ['hisoblayotganda 1 Gkal/soat = 1',
+               'Gkal/soat = 11',
+               'ki yuklama davrida soatiga Q = 8',
+               'adi? Yechish: 1. 1 Gkal/soat = 1',
+               'MW bo‘lgani uchun: Φ = 8',
+               'igiga (GJ) o‘tkazish (1 Gkal = 4']},
+ {'chapter': '2-dars. Termodinamikaning 1- va 2-qonunlari hamda asosiy gaz jarayonlari (7-sahifa)',
+  'pages': (7, 7),
+  'text': 'Termodinamikaning 1- va 2-qonunlari hamda asosiy gaz jarayonlari Dars maqsadi: Energiya '
+          'saqlanish qonunini (1-qonun), issiqlik sig‘imi va entalpiya mohiyatini, 4 ta asosiy gaz '
+          'jarayonini hamda issiqlikning tabiiy oqish yo‘nalishini (2-qonun va entropiya) oddiy '
+          'tilda o‘zlashtirish. 2.1. Issiqlik sig‘imi, ichki energiya va entalpiya 1 kilogramm '
+          'moddaning haroratini 1 °C (yoki 1 K) ga ko‘tarish uchun zarur bo‘lgan issiqlik miqdori '
+          'solishtirma issiqlik sig‘imi (c) deyiladi (birligi: kJ/(kg·K)). Suvning issiqlik '
+          'sig‘imi tabiatdagi eng yuqori qiymatlardan biri bo‘lib, qariyb 4,19 kJ/(kg·K) ga teng; '
+          'havo esa o‘zgarmas bosimda bor- yo‘g‘i 1,005 kJ/(kg·K) issiqlik sig‘imiga ega. Aynan '
+          'shuning uchun suv isitish tizimlarida eng qulay issiqlik eltuvchi hisoblanadi — 1 kg '
+          'suv 1 kg havoga qaraganda 4 barobar ko‘p issiqlik tashiydi. Gazlarda ikki xil issiqlik '
+          'sig‘imi farqlanadi: o‘zgarmas hajmdagi (cv) va o‘zgarmas bosimdagi (cp). Gaz o‘zgarmas '
+          'bosimda qizdirilganda u nafaqat qiziydi, balki kengayib tashqi ish ham bajaradi, '
+          'shuning uchun har doim cp > cv bo‘ladi. Ularning farqi gaz doimiysiga teng (Mayer '
+          'tenglamasi: cp − cv = R), nisbati esa adiabata ko‘rsatkichi (k = cp / cv; havo uchun k '
+          '≈ 1,4) deyiladi. Modda ichidagi molekulalarning harakat va o‘zaro ta’sir energiyasi '
+          'ichki energiya (u) deb ataladi. Oqimda harakatlanayotgan suv, bug‘ yoki gaz (masalan, '
+          'qozon quvurlari va turbinada) uchun esa ichki energiyaga bosim energiyasi (p·v) '
+          'qo‘shilib, entalpiya (h = u + p·v, kJ/kg) tushunchasi kiritiladi. Sodda qilib aytganda, '
+          'entalpiya — oqayotgan bug‘ yoki issiq suvning o‘zi bilan olib yuradigan to‘liq issiqlik '
+          'zaxirasidir. 2.2. Termodinamikaning birinchi qonuni Termodinamikaning birinchi qonuni — '
+          'bu energiyaning saqlanish va bir turdan ikkinchi turga aylanish qonunidir. Agar 1 kg '
+          'gazga tashqaridan q miqdorda issiqlik bersak, bu energiya ikki yo‘nalishga sarflanadi: '
+          'bir qismi gazning o‘zini qizdirishga (ichki energiyasini Δu ga oshirishga), qolgan '
+          'qismi esa gazning kengayib porshenni itarishiga (tashqi mexanik ish l bajarishga) '
+          'ketadi. 2.1-formula. Termodinamikaning birinchi qonuni (yopiq tizim va oqim uchun) 𝑞= Δ '
+          '𝑢+ 𝑙 𝑞= Δ ℎ+ 𝑙tex bu yerda: q — keltirilgan solishtirma issiqlik (kJ/kg); Δu — ichki '
+          'energiya o‘zgarishi; l — kengayish ishi; Δh — entalpiya o‘zgarishi; ltex — turbina yoki '
+          'kompressor valiga beriladigan texnik ish (kJ/kg). Ikkinchi tenglama (q = Δh + ltex) '
+          'issiqlik energetikasining eng qulay ishchi qurolidir. Masalan, issiqlik almashinuvi '
+          'bo‘lmagan (izolyatsiyalangan) bug‘ turbinasida q = 0 bo‘ladi, shunda',
+  'formulas': ['g (Mayer tenglamasi: cp − cv = R',
+               'esa adiabata ko‘rsatkichi (k = cp / cv; havo uchun k ≈ 1',
+               'entalpiya (h = u + p·v',
+               'yalangan) bug‘ turbinasida q = 0 bo‘ladi']},
+ {'chapter': '2-dars. Termodinamikaning 1- va 2-qonunlari hamda asosiy gaz jarayonlari (8-sahifa)',
+  'pages': (8, 8),
+  'text': 'turbinaning ishlab chiqaradigan texnik ishi shunchaki bug‘ning kirish va chiqish '
+          'entalpiyalari farqiga teng bo‘ladi: ltex = h1 − h2. 2.3. To‘rtta asosiy termodinamik '
+          'jarayon Rabinovich darsligining VI bobida ideal gazlarda kechadigan asosiy jarayonlar '
+          'tizimli bayon etilgan. Har bir jarayonda holat parametrlaridan biri o‘zgarmas saqlanadi '
+          '(yoki tashqi issiqlik almashinuvi nolga teng bo‘ladi): Jarayon nomi O‘zgarmas kattalik '
+          'Holat bog‘liqligi Issiqlik (q) Energetikadagi real misoli Izoxorik Hajm (v = const) p1 '
+          '/ T1 = p2 / T2 q = cv(T2 − T1); l = 0 Yopiq po‘lat ballonda gazni qizdirish, benzinli '
+          'dvigatelda yonish Izobarik Bosim (p = const) v1 / T1 = v2 / T2 q = cp(T2 − T1) = Δh '
+          'Bug‘ qozonida suvni qizdirish va bug‘latish, gaz turbinasi yonish kamerasi Izotermik '
+          'Harorat (T = const) p1v1 = p2v2 q = l = RT ln(v2/v1) Kuchli sovutkichli ko‘p bosqichli '
+          'kompressorda gazni siqish Adiabatik Issiqlik almashmaydi (q = 0) p1v1 k = p2v2 k q = 0; '
+          'l = −Δu Bug‘ va gaz turbinalarida tez kengayish, izolyatsiyalangan kompressor v p '
+          'Izoxorik (v = const) Izobarik (p = const) Izotermik (T = const) Adiabatik (q = 0) '
+          '2.1-rasm. To‘rtta asosiy termodinamik jarayonning p–v diagrammadagi ko‘rinishi (egri '
+          'chiziq ostidagi yuza kengayish ishini ifodalaydi).',
+  'formulas': []},
+ {'chapter': '2-dars. Termodinamikaning 1- va 2-qonunlari hamda asosiy gaz jarayonlari (9-sahifa)',
+  'pages': (9, 9),
+  'text': '2.4. Termodinamikaning ikkinchi qonuni va entropiya Birinchi qonun energiya miqdorining '
+          'saqlanishini aytadi, lekin jarayonning qaysi yo‘nalishda borishini cheklamaydi. Hayotda '
+          'esa issiq choy sovuq xonada o‘z-o‘zidan soviydi, lekin sovuq choy xonadagi havodan '
+          'issiqlik tortib olib qaynay olmaydi. Aynan mana shu tabiiy yo‘nalishni '
+          'termodinamikaning ikkinchi qonuni ifodalaydi: Klauzius ta’rifi: Issiqlik o‘z-o‘zidan '
+          'sovuq jismdan issiq jismga o‘ta olmaydi (buning uchun tashqaridan ish — masalan, '
+          'sovutkich yoki issiqlik nasosi kompressori ishi talab etiladi). Kelvin–Plank ta’rifi: '
+          'Issiqlik manbaidan olingan issiqlikni 100 % to‘liq mexanik ishga aylantiruvchi davriy '
+          'ishlaydigan dvigatel (ikkinchi tur abadiy dvigatel) yaratib bo‘lmaydi; issiqlikning bir '
+          'qismi albatta sovuq manbaga (kondensatorga yoki atmosferaga) chiqarib yuborilishi '
+          'shart. Ikkinchi qonunni miqdoriy baholash uchun entropiya (s, kJ/(kg·K)) tushunchasi '
+          'kiritilgan. Qaytar jarayonlarda entropiya o‘zgarishi Δs = q / T ga teng. Real (qaytmas) '
+          'jarayonlarda — masalan, ishqalanish, quvurdagi bosim yo‘qotishi yoki issiqlikning '
+          'harorat farqi orqali o‘tishida — entropiya har doim ortadi. Energetik muhandis uchun bu '
+          'juda muhim xulosa beradi: entropiya qancha ko‘p ortsa, foydali ish bajarish imkoniyati '
+          '(eksergiya) shuncha ko‘p yo‘qoladi. 2.1-amaliy masala. Izobarik jarayonda havoni '
+          'qizdirish Sharti: O‘zgarmas bosimda m = 2 kg havo t1 = 20 °C dan t2 = 120 °C gacha '
+          'qizdirildi. Havo uchun cp = 1,005 kJ/(kg·K), cv = 0,718 kJ/(kg·K). Berilgan issiqlik '
+          'miqdorini (Q), ichki energiya o‘zgarishini (ΔU) va bajarilgan kengayish ishini (L) '
+          'toping. Yechish: 1. Haroratlar farqi: ΔT = t2 − t1 = 120 − 20 = 100 K. 2. Izobarik '
+          'jarayonda keltirilgan umumiy issiqlik: Q = m · cp · ΔT = 2 · 1,005 · 100 = 201,0 kJ. 3. '
+          'Ichki energiya o‘zgarishi: ΔU = m · cv · ΔT = 2 · 0,718 · 100 = 143,6 kJ. 4. 1-qonundan '
+          'kengayish ishi: L = Q − ΔU = 201,0 − 143,6 = 57,4 kJ. Xulosa: Havoga berilgan 201 kJ '
+          'issiqlikning 71,4 % qismi uni qizdirishga (ΔU), qolgan 28,6 % qismi esa kengayish '
+          'ishiga (L) sarflandi. 2.2-amaliy masala. Bug‘ turbinasida entalpiya farqi orqali quvvat '
+          'topish',
+  'formulas': ['izdirildi. Havo uchun cp = 1',
+               'cv = 0',
+               'ltirilgan umumiy issiqlik: Q = m · cp · ΔT = 2 · 1',
+               'chki energiya o‘zgarishi: ΔU = m · cv · ΔT = 2 · 0',
+               'qonundan kengayish ishi: L = Q − ΔU = 201']},
+ {'chapter': '2-dars. Termodinamikaning 1- va 2-qonunlari hamda asosiy gaz jarayonlari (10-sahifa)',
+  'pages': (10, 10),
+  'text': 'Sharti: Bug‘ turbinasiga kirayotgan bug‘ning entalpiyasi h1 = 3450 kJ/kg, turbinadan '
+          'chiqayotgan bug‘ning entalpiyasi esa h2 = 2450 kJ/kg. Turbinadan sekundiga D = 25 kg/s '
+          'bug‘ o‘tmoqda (issiqlik yo‘qotishi q ≈ 0). Turbinaning ichki quvvatini (MW) toping. '
+          'Yechish: 1. Oqim uchun 1-qonundan (q = 0): 1 kg bug‘ bajaradigan texnik ish ltex = h1 − '
+          'h2 = 3450 − 2450 = 1000 kJ/kg. 2. Turbinaning ichki quvvati: Ni = D · ltex = 25 kg/s · '
+          '1000 kJ/kg = 25 000 kW = 25,0 MW. Xulosa: Entalpiya tushunchasi tufayli murakkab '
+          'porshen-bosim hisoblarisiz, ikki sonni ayirish orqali turbinaning to‘liq quvvatini '
+          'topish mumkin! Qaytmaslik va amaliy yo‘qotishlar Real qurilmalarda quvur bo‘ylab bosim '
+          'tushishi (drossellash), ishqalanish va issiqlikning tashqariga chiqib ketishi jarayonni '
+          'qaytmas qiladi. Shuning uchun real turbinaning quvvati ideal adiabatik (izoentropik) '
+          'quvvatning odatda 82–88 % ini tashkil etadi — bu ko‘rsatkich nisbiy ichki FIK (ηoi) '
+          'deyiladi. 2-dars bo‘yicha esda tuting 1-qonun (q = Δu + l) — energiya yo‘qdan bor '
+          'bo‘lmaydi; oqim qurilmalarida (qozon, turbina) asosiy kattalik entalpiya (h) '
+          'hisoblanadi. Suvning issiqlik sig‘imi (4,19 kJ/(kg·K)) havonikidan ~4 marta yuqori — '
+          'shuning uchun u issiqlik tarmoqlarining asosiy tashuvchisidir. 2-qonun tufayli hech bir '
+          'issiqlik stansiyasi issiqlikni 100 % elektrga aylantira olmaydi; bir qism issiqlik '
+          'sovuq manbaga uzatilishi shart. O‘zini tekshirish savollari: 1. Nega o‘zgarmas '
+          'bosimdagi issiqlik sig‘imi (cp) o‘zgarmas hajmdagidan (cv) doim katta bo‘ladi? 2. '
+          'Izoxorik va adiabatik jarayonlarning bir-biridan asosiy farqi nimada? 3. Entropiyaning '
+          'ortishi issiqlik stansiyasi samaradorligiga qanday ta’sir qiladi?',
+  'formulas': ['tgan bug‘ning entalpiyasi h1 = 3450 kJ/kg',
+               'D · ltex = 25 kg/s · 1000 kJ/kg = 25 000 kW = 25']},
+ {'chapter': '3-dars. Issiqlik dvigatellari sikllari: Karno, Renkin va Brayton (11-sahifa)',
+  'pages': (11, 11),
+  'text': 'Issiqlik dvigatellari sikllari: Karno, Renkin va Brayton Dars maqsadi: Issiqlik qanday '
+          'qilib uzluksiz aylanma siklda elektr energiyasiga aylanishini, Karno maksimal FIK '
+          'chegarasini hamda bug‘ (Renkin), gaz (Brayton) va bug‘-gaz (BGQ) sikllarining ishlash '
+          'mantiqini tushunish. 3.1. Aylanma jarayon (sikl) va termik FIK nima? Agar gazni bir '
+          'marta kengaytirib ish olsak, porshen oxiriga borib to‘xtab qoladi. Elektr stansiyasi '
+          'kuniga 24 soat to‘xtovsiz ishlashi uchun ishchi jism dastlabki holatiga qaytib '
+          'keladigan yopiq jarayonlar zanjiri — aylanma jarayon (termodinamik sikl) tashkil '
+          'etilishi kerak. Har qanday issiqlik dvigatelida ishchi jism issiq manbadan (masalan, '
+          'qozon o‘txonasidan) q1 issiqlik oladi, uning bir qismini foydali mexanik ishga (lsikl = '
+          'q1 − q2) aylantiradi, qolgan q2 issiqlikni esa sovuq manbaga (kondensator yoki tashqi '
+          'muhitga) chiqarib yuboradi. Siklning samaradorligi termik foydali ish koeffitsiyenti '
+          '(FIK, ηt) bilan baholanadi. 3.1-formula. Issiqlik siklining termik FIK va Karno sikli '
+          'maksimal FIK 𝜂𝑡= 𝑞1 −𝑞2 𝑞1 = 1 −𝑞2 𝑞1 𝜂𝐾= 1 −𝑇2 𝑇1 bu yerda: q1 — issiq manbadan '
+          'olingan issiqlik; q2 — sovuq manbaga berilgan issiqlik; T1 — issiq manba absolyut '
+          'harorati (K); T2 — sovuq manba absolyut harorati (K). 3.2. Karno sikli — tabiat qo‘ygan '
+          'eng yuqori chegara Fransuz muhandisi Sadi Karno isbotlaganidek, berilgan T1 va T2 '
+          'haroratlar oralig‘ida ishlaydigan barcha dvigatellar ichida eng yuqori FIK ga faqat '
+          'ideal qaytar Karno sikli (2 ta izoterma va 2 ta adiabata) erisha oladi. E’tibor bering: '
+          'Karno FIK ishchi jismning turiga bog‘liq emas, u faqat haroratlarga bog‘liq! Bundan '
+          'butun issiqlik energetikasining bosh strategiyasi kelib chiqadi: stansiyaning FIK ni '
+          'oshirish uchun issiq manba haroratini (T1) imkon qadar ko‘tarish, sovuq manba '
+          'haroratini (T2) esa imkon qadar pasaytirish kerak. Masalan, zamonaviy gaz turbinalarida '
+          'yonish harorati 1200–1400 °C gacha ko‘tarilishi aynan Karno qonunidan kelib chiqadi.',
+  'formulas': ['foydali mexanik ishga (lsikl = q1 − q2) aylantiradi']},
+ {'chapter': '3-dars. Issiqlik dvigatellari sikllari: Karno, Renkin va Brayton (12-sahifa)',
+  'pages': (12, 12),
+  'text': '3.1-rasm. Issiq va sovuq manba haroratlarining Karno maksimal FIK ga ta’siri '
+          '(3.1-formula asosida). 3.3. Bug‘-kuch stansiyalari (Renkin sikli) va gaz turbinalari '
+          '(Brayton sikli) Amaliyotda Karno siklini to‘liq amalga oshirish texnik jihatdan qiyin '
+          '(nam bug‘ni siqish qiyin), shuning uchun IES va IEM larda uchta asosiy real sikl '
+          'qo‘llaniladi (Rabinovich VIII bob va Pankratov 3–4-boblar): 1. Renkin sikli (Bug‘ '
+          'turbinasi / IES asosi): 4 ta asosiy qurilmadan iborat: (1) Ta’minlash nasosi suv '
+          'bosimini ko‘taradi; (2) Bug‘ qozoni suvni qaynatib, yuqori bosimli o‘ta qizdirilgan '
+          'bug‘ga aylantiradi; (3) Bug‘ turbinasi bug‘ni kengaytirib generatorni aylantiradi; (4) '
+          'Kondensator ishlatilgan bug‘ni sovutib yana suvga (kondensatga) aylantiradi. An’anaviy '
+          'bug‘ IES larining elektr FIK odatda 35–42 % atrofida bo‘ladi. 2. Brayton sikli (Gaz '
+          'turbinasi / GTQ): Ishchi jism — havo va tabiiy gaz yonish mahsulotlari. Kompressor '
+          'havoni siqadi, yonish kamerasida tabiiy gaz yonib harorat 1100–1300 °C ga yetadi, '
+          'so‘ngra gaz turbinasi aylanadi. Avtonom gaz turbinasining FIK odatda 32–38 %, chunki '
+          'chiqayotgan gazlar hali juda issiq (500–600 °C) bo‘ladi. 3. Bug‘-gaz qurilmasi (BGQ / '
+          'CCGT — eng zamonaviy yechim): O‘zbekistonda so‘nggi yillarda qurilgan yangi '
+          'stansiyalarning (Toshkent IES, Navoiy IES, To‘raqo‘rg‘on, Talimarjon, Sirdaryo BGQ) '
+          'asosini aynan shu sikl tashkil etadi! Bunda gaz turbinasidan chiqayotgan 550 °C li '
+          'issiq gazlar havoga tashlanmaydi, balki qozon-utilizatorga yuborilib, bug‘ ishlab '
+          'chiqaradi va ikkinchi — bug‘ turbinasini ham aylantiradi. Natijada umumiy elektr FIK '
+          '55–60 % gacha ko‘tariladi!',
+  'formulas': []},
+ {'chapter': '3-dars. Issiqlik dvigatellari sikllari: Karno, Renkin va Brayton (13-sahifa)',
+  'pages': (13, 13),
+  'text': 'Sikl / Qurilma turi Ishchi jism Kirish harorati (t1) Real elektr FIK Asosiy afzalligi '
+          'Renkin sikli (IES) Suv va suv bug‘i 500–565 °C 35–42 % Ko‘mir, mazut va gazda ishlay '
+          'oladi, ishonchli Brayton sikli (GTQ) Havo + yonish gazi 1000–1300 °C 32–38 % Tez ishga '
+          'tushadi (10–15 daqiqa), suv kam sarflaydi Kombinatsiyalangan BGQ Gaz + Suv bug‘i '
+          '1200–1400 °C 55–60 % Eng yuqori samaradorlik, tabiiy gazni 30–35 % tejaydi '
+          'Kogeneratsiya (IEM) Suv bug‘i + tarmoq suvi 500–540 °C Umumiy 75–85 % Elektr bilan '
+          'birga shahar isitish issiqligini ham beradi 3.1-amaliy masala. Karno chegarasi va real '
+          'bug‘ stansiyasini solishtirish Sharti: Bug‘ elektr stansiyasida qozondan chiqayotgan '
+          'bug‘ harorati t1 = 540 °C, kondensatordagi sovutish harorati esa t2 = 30 °C. 1) Ushbu '
+          'haroratlar orasida nazariy maksimal (Karno) FIK ni toping; 2) Agar stansiyaning real '
+          'elektr FIK 38 % bo‘lsa va u 100 MW elektr quvvati bersa, qozonda yoqilg‘idan sekundiga '
+          'qancha issiqlik quvvati olinishi va kondensatorda qancha issiqlik yo‘qotilishini '
+          'hisoblang. Yechish: 1. Haroratlarni Kelvinga o‘tkazamiz: T1 = 540 + 273 = 813 K; T2 = '
+          '30 + 273 = 303 K. 2. Karno maksimal FIK: ηK = 1 − (303 / 813) = 1 − 0,373 = 0,627 (62,7 '
+          '%). 3. Real stansiyada yoqilg‘idan olinadigan issiqlik quvvati: Q1 = Ne / ηe = 100 MW / '
+          '0,38 = 263,2 MW. 4. Sovuq manbaga va boshqa yo‘qotishlarga ketadigan issiqlik quvvati: '
+          'Qyo‘q = 263,2 − 100 = 163,2 MW. Xulosa: Karno chegarasi 62,7 % bo‘lsa-da, real bug‘ IES '
+          'da yoqilg‘i energiyasining qariyb 62 % i yo‘qoladi. Agar bu stansiya IEM '
+          '(kogeneratsiya) rejimida ishlasa, o‘sha 163 MW ning katta qismi shaharni isitishga '
+          'yo‘naltiriladi! 3.2-amaliy masala. Eski IES o‘rniga zamonaviy BGQ qurilganda gaz tejami',
+  'formulas': ['chiqayotgan bug‘ harorati t1 = 540 °C',
+               'Karno maksimal FIK: ηK = 1 − (303 / 813) = 1 − 0',
+               'nadigan issiqlik quvvati: Q1 = Ne / ηe = 100 MW / 0',
+               'igan issiqlik quvvati: Qyo‘q = 263']},
+ {'chapter': '3-dars. Issiqlik dvigatellari sikllari: Karno, Renkin va Brayton (14-sahifa)',
+  'pages': (14, 14),
+  'text': 'Sharti: O‘zbekistondagi 450 MW quvvatli eski bug‘ IES (η1 = 36 %) o‘rniga xuddi shu '
+          'quvvatli zamonaviy bug‘-gaz qurilmasi — BGQ (η2 = 58 %) ishga tushirildi. Tabiiy '
+          'gazning yonish issiqligi Qir = 34 MJ/m³. Har 1 soatda qancha tabiiy gaz tejalishini '
+          'hisoblang. Yechish: 1. Eski IES ga kerakli issiqlik quvvati: Q1 = 450 / 0,36 = 1250 '
+          'MJ/s → soatlik gaz sarfi: (1250 / 34) · 3600 ≈ 132 353 m³/soat. 2. Yangi BGQ ga kerakli '
+          'issiqlik quvvati: Q2 = 450 / 0,58 = 775,9 MJ/s → soatlik gaz sarfi: (775,9 / 34) · 3600 '
+          '≈ 82 154 m³/soat. 3. Soatlik tabiiy gaz tejami: 132 353 − 82 154 = 50 199 m³/soat '
+          '(qariyb 38 % gaz tejami!). 3-dars bo‘yicha esda tuting Karno FIK (ηK = 1 − T2/T1) — har '
+          'qanday issiqlik dvigateli uchun tabiat belgilagan eng yuqori nazariy chegaradir. Renkin '
+          'sikli — bug‘ turbinalari, Brayton sikli — gaz turbinalari asosidir; ularning birlashuvi '
+          '(BGQ) FIK ni 55–60 % ga olib chiqadi. Issiq haroratni (T1) oshirish va chiqindi '
+          'issiqlikdan (BGQ yoki IEM) foydalanish yoqilg‘ini tejashning eng samarali yo‘lidir. '
+          'O‘zini tekshirish savollari: 1. Sovuq manba harorati T2 yozda 20 °C dan 40 °C ga '
+          'ko‘tarilsa, IES ning FIK qanday o‘zgaradi? 2. Renkin siklining 4 ta asosiy qurilmasini '
+          'ketma-ket sanab bering. 3. Nega BGQ (bug‘-gaz qurilmasi) oddiy bug‘ IES ga qaraganda '
+          'ancha tejamkor?',
+  'formulas': ['kerakli issiqlik quvvati: Q1 = 450 / 0', 'kerakli issiqlik quvvati: Q2 = 450 / 0']},
+ {'chapter': '4-dars. Suv va suv bug‘i — issiqlik energetikasining bosh ishchi jismi (15-sahifa)',
+  'pages': (15, 15),
+  'text': 'Suv va suv bug‘i — issiqlik energetikasining bosh ishchi jismi Dars maqsadi: Suvning '
+          'bosim ostida qaynash qonuniyatini, to‘yingan, nam va o‘ta qizdirilgan bug‘ turlarini, '
+          'bug‘lanish issiqligi va quruqlik darajasini hamda qozonxonalarda suv tayyorlash va '
+          'deaeratsiya nima uchun shart ekanligini tushunish. 4.1. Nega aynan suv va suv bug‘i '
+          'tanlanadi? Issiqlik elektr stansiyalari va qozonxonalarning 90 foizdan ortig‘ida bosh '
+          'ishchi jism sifatida suv va suv bug‘i ishlatiladi. Buning to‘rtta oddiy sababi bor: suv '
+          'arzon va hamma yerda mavjud, u zaharli hamda yong‘inga xavfli emas, uning issiqlik '
+          'sig‘imi (4,19 kJ/(kg·K)) va bug‘lanish issiqligi (atmosfera bosimida 2257 kJ/kg) juda '
+          'katta, shuningdek bug‘ga aylanganda hajmi keskin kengayib katta mexanik ish bajara '
+          'oladi. 4.2. O‘zgarmas bosimda suvning bug‘ga aylanish bosqichlari Tasavvur qiling, '
+          'porshenli silindrda 0 °C haroratli 1 kg suv bor va unga o‘zgarmas bosimda (masalan, p = '
+          '0,1 MPa) issiqlik beryapmiz. Bu jarayon to‘rtta aniq bosqichdan o‘tadi (S. L. Rivkin '
+          'jadvallari va Alimov uslubiy qo‘llanmasi asosida): 1. Qaynashgacha qizish (to‘yinmagan '
+          'suv): Suv 0 °C dan qaynash harorati ts gacha qiziydi. Atmosfera bosimida (0,1 MPa) ts = '
+          '99,6 °C (101,3 kPa da 100 °C). Bosim qancha yuqori bo‘lsa, qaynash harorati shuncha '
+          'ko‘tariladi: masalan, 1 MPa (10 bar) bosimda suv 179,9 °C da, 10 MPa da esa 311,0 °C da '
+          'qaynaydi! 2. Qaynash va nam to‘yingan bug‘ (0 < x < 1): Qaynash boshlangach, butun suv '
+          'bug‘ga aylanib bo‘lmaguncha harorat o‘zgarmaydi (t = ts = const). Berilayotgan issiqlik '
+          'suv molekulalari orasidagi bog‘lanishni uzishga — yashirin bug‘lanish issiqligiga (r) '
+          'sarflanadi. Bug‘ va suv tomchilari aralashmasidagi quruq bug‘ ulushi quruqlik darajasi '
+          '(x) deyiladi (x = 0 — qaynoq suv, x = 1 — quruq to‘yingan bug‘). 3. Quruq to‘yingan '
+          'bug‘ (x = 1): Oxirgi suv tomchisi ham bug‘langanda hosil bo‘ladigan bug‘. Uning '
+          'entalpiyasi h″ = h′ + r ga teng. 4. O‘ta qizdirilgan bug‘ (t > ts): Agar quruq bug‘ni '
+          'qozonning bug‘ o‘ta qizdirgichida yana qizdirsak, uning harorati qaynash haroratidan '
+          'oshib ketadi (masalan, 540 °C gacha). Bug‘ turbinalarida aynan o‘ta qizdirilgan bug‘ '
+          'ishlatiladi, chunki u turbinaning parraklarini suv tomchilari bilan yemirmaydi va '
+          'yuqori FIK beradi.',
+  'formulas': ['p = 0',
+               'MPa) ts = 99',
+               'lik darajasi (x) deyiladi (x = 0 — qaynoq suv',
+               'x = 1 — quruq to‘yingan bug‘). 3. Quruq to‘yinga',
+               'n bug‘ (x = 1): Oxirgi suv tomchisi ham bug‘langanda hos']},
+ {'chapter': '4-dars. Suv va suv bug‘i — issiqlik energetikasining bosh ishchi jismi (16-sahifa)',
+  'pages': (16, 16),
+  'text': 'Keltirilgan issiqlik (h t (°C) 1. Suv qizishi (t < t_s) 2. Qaynash — Nam bug‘ t = t_s = '
+          'const, issiqlik r sarflanadi x = 0 → x = 1 3. O‘ta qizdirilgan bug‘ (t > t_s) h′ h″ = '
+          'h′ + r 4.1-rasm. O‘zgarmas bosimda suvning qizishi, qaynashi va bug‘ning o‘ta qizish '
+          'grafigi. 4.1-formula. Nam to‘yingan bug‘ entalpiyasi va o‘ta qizdirilgan bug‘ issiqligi '
+          'ℎ𝑥= ℎ′ + 𝑥· 𝑟 𝑟= ℎ″ −ℎ′ bu yerda: h′ — qaynash haroratidagi suv entalpiyasi (kJ/kg); h″ '
+          '— quruq to‘yingan bug‘ entalpiyasi (kJ/kg); r — bug‘lanish issiqligi (kJ/kg); x — '
+          'quruqlik darajasi (0 dan 1 gacha). 4.3. Suv va to‘yingan bug‘ning amaliy jadvali (S. L. '
+          'Rivkin asosida) Suv bug‘i ideal gaz qonuniga bo‘ysunmaydi, shuning uchun muhandislar '
+          'uning parametrlarini maxsus suv va suv bug‘i jadvallari (S. L. Rivkin ma’lumotnomasi) '
+          'hamda h–s diagramma yordamida aniqlaydilar. Quyida amaliy hisoblar uchun eng ko‘p '
+          'ishlatiladigan bosimlardagi tayanch qiymatlar berilgan: Bosim p (MPa) Qaynash ts (°C) '
+          'Suv entalpiyasi h′ (kJ/kg) Bug‘lanish r (kJ/kg) Quruq bug‘ h″ (kJ/kg) 0,10 (1 bar) 99,6 '
+          '417,5 2257,9 2675,4 0,40 (4 bar) 143,6 604,7 2133,4 2738,1 1,00 (10 bar) 179,9 762,6 '
+          '2014,8 2777,4 2,00 (20 bar) 212,4 908,6 1889,8 2798,4 4,00 (40 bar) 250,3 1087,4 1713,5 '
+          '2800,9 10,0 (100 bar) 311,0 1407,9 1317,6 2725,5 E’tibor bering: Bosim ortishi bilan '
+          'qaynash harorati (ts) ko‘tariladi, lekin bug‘lanish issiqligi (r) kamayib boradi. '
+          'Kritik nuqtada (pkr = 22,06 MPa, tkr = 374,0 °C) suv va bug‘ orasidagi chegara butunlay '
+          'yo‘qoladi (r = 0).',
+  'formulas': ['t_s) 2. Qaynash — Nam bug‘ t = t_s = const',
+               'h′ h″ = h′ + r 4.1-rasm. O‘zgarmas bosimda suvning q',
+               'boradi. Kritik nuqtada (pkr = 22',
+               'tkr = 374',
+               'hegara butunlay yo‘qoladi (r = 0']},
+ {'chapter': '4-dars. Suv va suv bug‘i — issiqlik energetikasining bosh ishchi jismi (17-sahifa)',
+  'pages': (17, 17),
+  'text': '4.4. Qozonxonalarda suv tayyorlash va deaeratsiya nima uchun kerak? X. A. Alimov va N. '
+          'M. Kurbanova (ToshDTU, 2022) qo‘llanmasida alohida ta’kidlanganidek, oddiy vodoprovod '
+          'yoki ariq suvini to‘g‘ridan-to‘g‘ri bug‘ qozoniga yuborish qat’iyan man etiladi. Buning '
+          'ikkita xavfli sababi bor: Qattiqlik tuzlari (quyqa — nakip): Suvdagi kalsiy va magniy '
+          'tuzlari qozon quvurlari devoriga cho‘kib qalin qatlam hosil qiladi. Quyqa issiqlikni '
+          'yomon o‘tkazadi (po‘latdan 40–100 barobar yomon), natijada quvur qizib yorilishi va '
+          'yoqilg‘i sarfi 5–15 % ortib ketishi mumkin. Shuning uchun suv kimyoviy suv tozalash '
+          '(KST) sexidan o‘tkaziladi (Alimov me’yoriga ko‘ra kirish harorati 25–30 °C). Erigan '
+          'gazlar (kislorod O2 va CO2) — korroziya: Suvda erigan kislorod qizigan po‘lat '
+          'quvurlarni tezda zanglatib teshadi. Uni chiqarib tashlash uchun atmosfera deaeratori '
+          '(bosim ~0,12 MPa, harorat 104 °C) ishlatiladi: suv qaynash darajasigacha qizdirilganda '
+          'erigan gazlar suvdan ajralib chiqib ketadi. 4.1-amaliy masala. Qozonda bug‘ hosil '
+          'qilish uchun zarur issiqlik Sharti: Sanoat qozonxonasiga deaeratordan tsuv = 100 °C '
+          'haroratli suv (hsuv ≈ 419 kJ/kg) kiradi. Qozon p = 1,0 MPa bosimda quruqlik darajasi x '
+          '= 0,95 bo‘lgan nam bug‘ ishlab chiqarmoqda. Bug‘ unumdorligi D = 3,6 t/soat (= 1,0 '
+          'kg/s). Qozonning foydali issiqlik quvvatini (MW) toping. Yechish: 1. 4.3-jadvaldan p = '
+          '1,0 MPa uchun: h′ = 762,6 kJ/kg, r = 2014,8 kJ/kg. 2. Nam bug‘ entalpiyasi '
+          '(4.1-formula): hx = 762,6 + 0,95 · 2014,8 = 762,6 + 1914,1 = 2676,7 kJ/kg. 3. 1 kg '
+          'suvni shu bug‘ga aylantirish uchun zarur issiqlik: q = hx − hsuv = 2676,7 − 419,0 = '
+          '2257,7 kJ/kg. 4. Qozonning foydali issiqlik quvvati: Qf = D · q = 1,0 kg/s · 2257,7 '
+          'kJ/kg = 2257,7 kW ≈ 2,26 MW. 4.2-amaliy masala. Deaeratsiya uchun zarur bug‘ miqdorini '
+          'baholash (Alimov asosida) Sharti: Atmosfera deaeratoriga (td = 104 °C, hd = 436 kJ/kg) '
+          'kimyoviy tozalangan sovuq suv (tsuv = 25 °C, hsuv = 105 kJ/kg) Gsuv = 5 kg/s sarf bilan '
+          'kirmoqda. Uni qizdirish uchun quruq to‘yingan bug‘ (h″ = 2700 kJ/kg) beriladi. Qancha '
+          'bug‘ sarfi (Dd, kg/s) kerak? Yechish:',
+  'formulas': ['di. Qozon p = 1',
+               'bosimda quruqlik darajasi x = 0',
+               'qarmoqda. Bug‘ unumdorligi D = 3',
+               't/soat (= 1',
+               'Yechish: 1. 4.3-jadvaldan p = 1',
+               'MPa uchun: h′ = 762']},
+ {'chapter': '4-dars. Suv va suv bug‘i — issiqlik energetikasining bosh ishchi jismi (18-sahifa)',
+  'pages': (18, 18),
+  'text': '1. Deaeratorning issiqlik balansi: Dd · (h″ − hd) = Gsuv · (hd − hsuv). 2. Bug‘ '
+          'beradigan issiqlik: 2700 − 436 = 2264 kJ/kg; suvga kerakli issiqlik: 436 − 105 = 331 '
+          'kJ/kg. 3. Bug‘ sarfi: Dd = 5 · 331 / 2264 = 1655 / 2264 ≈ 0,73 kg/s (2,63 t/soat). '
+          '4-dars bo‘yicha esda tuting Bosim qancha yuqori bo‘lsa, suvning qaynash harorati (ts) '
+          'shuncha yuqori, bug‘lanish issiqligi (r) esa shuncha kichik bo‘ladi. Quruqlik darajasi '
+          '(x) nam bug‘dagi quruq bug‘ ulushini ko‘rsatadi; turbinalar uchun o‘ta qizdirilgan bug‘ '
+          '(t > ts) talab qilinadi. Qozon umrini saqlash uchun ikkita himoya shart: quyqaga qarshi '
+          'kimyoviy suv tozalash va kislorod korroziyasiga qarshi deaerator (104 °C). O‘zini '
+          'tekshirish savollari: 1. Nega 10 bar (1 MPa) bosimda suv 100 °C da emas, balki 179,9 °C '
+          'da qaynaydi? 2. Atmosfera deaeratori qozonxonada qanday vazifani bajaradi? 3. Nam bug‘ '
+          'entalpiyasi hx quruq to‘yingan bug‘ entalpiyasi h″ dan katta bo‘lishi mumkinmi?',
+  'formulas': ['kJ/kg. 3. Bug‘ sarfi: Dd = 5 · 331 / 2264 = 1655 / 2264 ≈ 0']},
+ {'chapter': '5-dars. Issiqlik o‘tkazuvchanlik (Furye qonuni) va ko‘p qatlamli devorlar '
+             '(19-sahifa)',
+  'pages': (19, 19),
+  'text': 'Issiqlik o‘tkazuvchanlik (Furye qonuni) va ko‘p qatlamli devorlar Dars maqsadi: '
+          'Issiqlik uzatishning uchta usulini farqlash, Furye qonuni va issiqlik o‘tkazuvchanlik '
+          'koeffitsiyenti (λ) mohiyatini anglash hamda bino devori va quvur izolyatsiyasining '
+          'termik qarshiligini hisoblashni o‘rganish. 5.1. Issiqlik uzatishning uchta asosiy usuli '
+          'M. A. Mixeyev va I. M. Mixeyeva (1977) klassik darsligining birinchi bobida '
+          'ta’kidlanganidek, ikki jism yoki muhit o‘rtasida haroratlar farqi mavjud bo‘lgan har '
+          'qanday joyda issiqlik issiqdan sovuqqa tomon oqadi. Tabiatda va texnikada issiqlik '
+          'uzatishning uchta elementar usuli mavjud: Issiqlik o‘tkazuvchanlik (konduksiya): '
+          'Issiqlikning qattiq jism ichida (yoki harakatsiz gaz/suyuqlikda) zarrachalarning '
+          'bevosita to‘qnashuvi orqali uzatilishi. Misol: issiq choyga solingan metall qoshiqning '
+          'dastasi qizishi yoki qishda xonadagi issiqlikning g‘isht devor orqali ko‘chaga chiqib '
+          'ketishi. Konveksiya: Issiqlikning harakatlanayotgan suyuqlik yoki gaz oqimi bilan birga '
+          'ko‘chirilishi. Misol: isitish radiatoridan ko‘tarilayotgan iliq havo oqimi yoki quvurda '
+          'oqayotgan issiq suv. Issiqlik nurlanishi (radiatsiya): Issiqlikning elektromagnit '
+          'to‘lqinlar orqali hatto bo‘shliqda (vakuumda) ham uzatilishi. Misol: Quyoshning Yerni '
+          'isitishi yoki qozon o‘txonasidagi olovning quvurlarga nurlanishi. Vaqt birligida (1 '
+          'sekundda) biror yuza orqali o‘tadigan issiqlik miqdori issiqlik oqimi (Q, W) deyiladi. '
+          '1 m² yuzadan o‘tadigan issiqlik oqimi esa issiqlik oqimi zichligi (q = Q / F, W/m²) deb '
+          'ataladi. 5.2. Furye qonuni va issiqlik o‘tkazuvchanlik koeffitsiyenti (λ) Qalinligi δ '
+          '(m) bo‘lgan bir jinsli tekis devorning bir tomonida harorat t1, ikkinchi tomonida t2 '
+          '(t1 > t2) bo‘lsa, devordan o‘tadigan issiqlik oqimi Furye qonuni bilan aniqlanadi. '
+          'Materialning issiqlikni qanchalik yaxshi yoki yomon o‘tkazishini issiqlik '
+          'o‘tkazuvchanlik koeffitsiyenti (λ, W/(m·K)) ko‘rsatadi. 5.1-formula. Bir qatlamli va '
+          'ko‘p qatlamli tekis devor uchun Furye qonuni 𝑞= 𝜆 𝛿(𝑡1 −𝑡2) = 𝑡1 −𝑡2 𝑅 𝑅um = 𝛿1 𝜆1 + 𝛿2 '
+          '𝜆2 + … + 𝛿𝑛 𝜆𝑛 bu yerda: q — issiqlik oqimi zichligi (W/m²); λ — materialning issiqlik '
+          'o‘tkazuvchanligi (W/(m·K)); δ — qatlam qalinligi (m); R = δ/λ — qatlamning termik '
+          'qarshiligi (m²·K/W). E’tibor bering: λ qancha katta bo‘lsa (masalan, mis va po‘lat), '
+          'material issiqlikni shuncha tez o‘tkazadi — bunday materiallar qozon quvurlari va '
+          'issiqlik almashtirgichlar uchun kerak. Aksincha, λ',
+  'formulas': ['a issiqlik oqimi zichligi (q = Q / F']},
+ {'chapter': '5-dars. Issiqlik o‘tkazuvchanlik (Furye qonuni) va ko‘p qatlamli devorlar '
+             '(20-sahifa)',
+  'pages': (20, 20),
+  'text': 'qancha kichik bo‘lsa (masalan, mineral paxta, penopolistirol), material issiqlikni '
+          'shuncha yaxshi ushlab qoladi — ular bino va quvurlarni izolyatsiyalash uchun '
+          'ishlatiladi. Material nomi λ, W/(m·K) Issiqlik energetikasida qo‘llanilishi Mis (Cu) '
+          '380–400 Yuqori samarali issiqlik almashtirgichlar, quyosh kollektorlari Uglerodli '
+          'po‘lat 45–50 Qozon quvurlari, issiqlik tarmoqlari, radiatorlar Temir-beton 1,69–2,04 '
+          'Bino konstruksiyalari (issiqlikni tez yo‘qotadi — izolyatsiya shart!) Pishgan g‘isht '
+          'terimi 0,56–0,70 Tashqi devorlar (O‘zbekistonda keng tarqalgan) Suv (20 °C) / Havo '
+          '(harakatsiz) 0,60 / 0,026 Harakatsiz havo eng yaxshi tabiiy izolyatordir Mineral paxta '
+          '/ Bazalt tola 0,038–0,048 Quvurlar, qozonlar va binolar issiqlik izolyatsiyasi '
+          'Penopolistirol (EPS / XPS) 0,032–0,040 Binolarning tashqi devor va poydevor issiqlik '
+          'himoyasi 5.3. Ko‘p qatlamli devorda harorat taqsimoti Zamonaviy binolar va qozon '
+          'devorlari bir necha qatlamdan iborat bo‘ladi. Elektr zanjirida ketma-ket ulangan '
+          'qarshiliklar qo‘shilganidek, ko‘p qatlamli devorda ham har bir qatlamning termik '
+          'qarshiligi (Ri = δi / λi) oddiygina qo‘shiladi. Qaysi qatlamning termik qarshiligi '
+          'katta bo‘lsa, asosiy harorat pasayishi aynan shu qatlamda yuz beradi.',
+  'formulas': []},
+ {'chapter': '5-dars. Issiqlik o‘tkazuvchanlik (Furye qonuni) va ko‘p qatlamli devorlar '
+             '(21-sahifa)',
+  'pages': (21, 21),
+  'text': '5.1-rasm. 380 mm g‘isht devor + 100 mm mineral paxta izolyatsiyasi bo‘ylab harorat '
+          'pasayishi (Malyavina va Mixeyev metodikasi bo‘yicha). 5.4. Silindrik quvur va '
+          'izolyatsiya qalinligi Issiqlik tarmoqlari va qozon quvurlari tekis emas, balki '
+          'silindrik shaklga ega. Ye. A. Krasnoshchekov (1-bob) va A7 qo‘llanmasiga ko‘ra, '
+          'uzunligi 1 metr bo‘lgan silindrik quvurdan yo‘qoladigan chiziqli issiqlik oqimi (ql, '
+          'W/m) quvurning ichki va tashqi diametrlari nisbatining natural logarifmiga bog‘liq: '
+          '5.2-formula. Silindrik quvur (yoki izolyatsiya qatlami) orqali chiziqli issiqlik oqimi '
+          '𝑞𝑙= 2𝜋𝜆( 𝑡1 −𝑡2 ) ln ( 𝑑2 / 𝑑1 ) bu yerda: ql — 1 metr quvur uzunligidan o‘tadigan '
+          'issiqlik (W/m); d1 va d2 — qatlamning ichki va tashqi diametrlari (m); t1, t2 — ichki '
+          'va tashqi sirt haroratlari (°C). 5.1-amaliy masala. Izolyatsiya issiqlik yo‘qotishini '
+          'necha barobar kamaytiradi? Sharti: Qalinligi δ1 = 0,38 m bo‘lgan pishgan g‘isht '
+          'devorning (λ1 = 0,58 W/(m·K)) ichki sirti t1 = 18 °C, tashqi sirti t2 = −12 °C. 1) '
+          'Izolyatsiyasiz devordan o‘tadigan issiqlik oqimi q1 ni toping; 2) Devor tashqarisiga '
+          'qalinligi δ2 = 0,08 m (8 sm) mineral paxta (λ2 = 0,040 W/(m·K)) qo‘yilgach, yangi '
+          'issiqlik oqimi q2 qanchaga kamayadi? Yechish:',
+  'formulas': ['tiradi? Sharti: Qalinligi δ1 = 0',
+               'pishgan g‘isht devorning (λ1 = 0',
+               'W/(m·K)) ichki sirti t1 = 18 °C',
+               'or tashqarisiga qalinligi δ2 = 0',
+               'm (8 sm) mineral paxta (λ2 = 0']},
+ {'chapter': '5-dars. Issiqlik o‘tkazuvchanlik (Furye qonuni) va ko‘p qatlamli devorlar '
+             '(22-sahifa)',
+  'pages': (22, 22),
+  'text': '1. G‘isht devorning termik qarshiligi: R1 = 0,38 / 0,58 = 0,655 m²·K/W. 2. '
+          'Izolyatsiyasiz issiqlik oqimi: q1 = (18 − (−12)) / 0,655 = 30 / 0,655 = 45,8 W/m². 3. '
+          'Mineral paxtaning termik qarshiligi: R2 = 0,08 / 0,040 = 2,000 m²·K/W. 4. Umumiy '
+          'qarshilik: Rum = 0,655 + 2,000 = 2,655 m²·K/W. 5. Yangi issiqlik oqimi: q2 = 30 / 2,655 '
+          '= 11,3 W/m². Xulosa: Bor-yo‘g‘i 8 sm mineral paxta issiqlik yo‘qotishini 4,05 barobar '
+          '(45,8 dan 11,3 W/m² gacha) kamaytirdi! 5.2-amaliy masala. Issiq suv quvurining '
+          'izolyatsiyadan issiqlik yo‘qotishi Sharti: Tashqi diametri d1 = 0,108 m (108 mm) '
+          'bo‘lgan po‘lat issiqlik quvuri qalinligi 50 mm bo‘lgan mineral paxta (λ = 0,045 '
+          'W/(m·K)) bilan o‘ralgan (tashqi diametr d2 = 0,208 m). Izolyatsiyaning ichki sirti t1 = '
+          '90 °C, tashqi sirti t2 = 25 °C. Uzunligi L = 100 m quvurdan jami qancha issiqlik '
+          'yo‘qoladi? Yechish: 1. Diametrlar nisbati: d2 / d1 = 0,208 / 0,108 = 1,926 → ln(1,926) '
+          '= 0,655. 2. 1 metr quvurdan chiziqli issiqlik yo‘qotishi (5.2-formula): ql = 2 · 3,1416 '
+          '· 0,045 · (90 − 25) / 0,655 = 18,38 / 0,655 ≈ 28,1 W/m. 3. 100 metr quvurdan umumiy '
+          'yo‘qotish: Q = 28,1 · 100 = 2 810 W (2,81 kW). Taqqoslash: Xuddi shu quvur '
+          'izolyatsiyasiz bo‘lganida 100 metrdan 20–25 kW atrofida (deyarli 8 barobar ko‘p!) '
+          'issiqlik havoga uchib ketar edi. 5-dars bo‘yicha esda tuting Issiqlik uch usulda '
+          'uzatiladi: issiqlik o‘tkazuvchanlik (qattiq jismlar), konveksiya (oqayotgan '
+          'suyuqlik/gaz) va nurlanish (to‘lqinlar). Ko‘p qatlamli devorning umumiy termik '
+          'qarshiligi qatlamlar qarshiliklari yig‘indisiga teng: Rum = Σ(δi / λi). Issiqlik '
+          'izolyatsiyasida asosiy maqsad λ ni kamaytirish (0,035–0,045 W/(m·K)), issiqlik '
+          'almashtirgichlarda esa λ ni oshirishdir. O‘zini tekshirish savollari: 1. 50 mm mineral '
+          'paxta (λ = 0,04) termik qarshiligi jihatidan necha millimetr g‘isht devorga (λ = 0,60) '
+          'teng? 2. Nega bino izolyatsiyasini ichkaridan emas, tashqaridan qo‘yish tavsiya etiladi '
+          '(5.1-rasmga qarang)? 3. Quvur izolyatsiyasi ho‘l bo‘lib qolsa, uning λ qiymati nima '
+          'uchun keskin ortib ketadi?',
+  'formulas': ['orning termik qarshiligi: R1 = 0',
+               'atsiyasiz issiqlik oqimi: q1 = (18 − (−12)) / 0',
+               'taning termik qarshiligi: R2 = 0',
+               'W. 4. Umumiy qarshilik: Rum = 0',
+               'Yangi issiqlik oqimi: q2 = 30 / 2',
+               'i Sharti: Tashqi diametri d1 = 0']},
+ {'chapter': '6-dars. Konveksiya, nurlanish va murakkab issiqlik almashinuvi (23-sahifa)',
+  'pages': (23, 23),
+  'text': 'Konveksiya, nurlanish va murakkab issiqlik almashinuvi Dars maqsadi: Nyuton–Rixman va '
+          'Stefan–Bolsman qonunlarini bilish, o‘xshashlik sonlarining (Re, Pr, Nu) fizik ma’nosini '
+          'sodda tilda tushunish hamda umumiy issiqlik uzatish koeffitsiyenti (k) ni hisoblash. '
+          '6.1. Konvektiv issiqlik almashinuvi (Nyuton–Rixman qonuni) Qattiq devor yuzasi '
+          '(masalan, isitish radiatori, qozon quvuri yoki bino devori) bilan uning yonidan oqib '
+          'o‘tayotgan suyuqlik yoki gaz o‘rtasidagi issiqlik almashinuvi issiqlik berish '
+          '(konveksiya) deyiladi. Mixeyev darsligining 2–4-boblarida ko‘rsatilganidek, bu '
+          'jarayonning jadalligi issiqlik berish koeffitsiyenti (α, W/(m²·K)) bilan baholanadi. '
+          '6.1-formula. Nyuton–Rixman qonuni 𝑞= 𝛼· ( 𝑡dev −𝑡suy ) 𝑄= 𝛼· 𝐹· Δ 𝑡 bu yerda: α — '
+          'issiqlik berish koeffitsiyenti (W/(m²·K)); tdev — devor sirti harorati (°C); tsuy — '
+          'suyuqlik/gaz harorati (°C); F — issiqlik almashish yuzasi (m²). Konveksiya ikki turga '
+          'bo‘linadi: tabiiy (erkin) konveksiya — issiq havo yengillashib o‘z- o‘zidan yuqoriga '
+          'ko‘tariladi (radiator, bino devorlari); majburiy konveksiya — suyuqlik yoki gaz nasos '
+          'yoxud ventilyator yordamida majburan haydaladi (quvurlar, issiqlik almashtirgichlar). '
+          'Majburiy konveksiyada oqim tezligi yuqori bo‘lgani uchun α qiymati o‘nlab barobar katta '
+          'bo‘ladi! Issiqlik almashinuv sharoiti α, W/(m²·K) Amaliy izoh Xona ichki devori (tabiiy '
+          'havo + nurlanish) 8,7 ShNQ / Malyavina hisobiy qiymati Bino tashqi devori (qishki '
+          'shamol ta’sirida) 23,0 ShNQ / Malyavina hisobiy qiymati Quvurlarda majburiy havo/gaz '
+          'oqimi 15 – 150 Qozon tutun gazlari, havo isitgichlar Quvurlarda majburiy suv oqimi 1 '
+          '000 – 10 000 Issiqlik almashtirgichlar, qozon ekonomayzeri Suvning qaynashi va bug‘ning '
+          'kondensatsiyasi 4 000 – 20 000 Eng jadal issiqlik almashinuv (qozon va kondensator) '
+          '6.2. O‘xshashlik sonlari (Re, Pr, Nu) — oddiy ma’nosi Mixeyev va Krasnoshchekov '
+          'darsliklarida konvektiv α ni topish uchun uchta o‘lchamsiz son (o‘xshashlik mezonlari) '
+          'ko‘p uchraydi. Ularni murakkab formula sifatida emas, oddiy fizik ko‘rsatkich',
+  'formulas': []},
+ {'chapter': '6-dars. Konveksiya, nurlanish va murakkab issiqlik almashinuvi (24-sahifa)',
+  'pages': (24, 24),
+  'text': 'sifatida eslab qoling: Reynolds soni (Re = w·d / ν): Oqimning tinch (laminar, Re < '
+          '2300) yoki girdobli (turbulent, Re > 10 000) ekanini ko‘rsatadi. Turbulent oqimda '
+          'suyuqlik yaxshi aralashadi va issiqlik uzatish keskin kuchayadi. Prandtl soni (Pr): '
+          'Suyuqlikning o‘z fizik xossalarini (qovushqoqlik va issiqlik o‘tkazuvchanlik nisbatini) '
+          'tavsiflaydi (havo uchun Pr ≈ 0,7, suv uchun haroratga qarab Pr ≈ 2–7). Nusselt soni (Nu '
+          '= α·d / λ): Konvektiv issiqlik almashinuvi jadalligini ko‘rsatadi. Muhandis avval Re va '
+          'Pr orqali Nu ni topadi, so‘ngra undan α = Nu·λ / d ni hisoblab chiqaradi. 6.3. Issiqlik '
+          'nurlanishi (Stefan–Bolsman qonuni) Harorati absolyut noldan yuqori bo‘lgan har qanday '
+          'jism atrofiga issiqlik nurlari tarqatadi. Nurlanish quvvati haroratning to‘rtinchi '
+          'darajasiga (T⁴) proporsionaldir! Shu sababli past haroratlarda (20–60 °C) nurlanish '
+          'uncha sezilmasa-da, qozon o‘txonasida (1200–1600 °C) issiqlikning 80–90 foizi aynan '
+          'nurlanish orqali uzatiladi. 6.2-formula. Real jism uchun Stefan–Bolsman qonuni 𝑞= 𝜀· 𝜎0 '
+          '· 𝑇4 = 𝜀· 5,67 · ( 𝑇 100) bu yerda: ε — jismning qoralik darajasi (0 dan 1 gacha; '
+          'g‘isht/bo‘yoq ≈ 0,90–0,94; yaltiroq alyuminiy folga ≈ 0,05–0,10); σ0 = 5,67·10⁻⁸ '
+          'W/(m²·K⁴) — Stefan–Bolsman doimiysi; T — absolyut harorat (K). 6.4. Umumiy issiqlik '
+          'uzatish koeffitsiyenti (k) Real qurilmalarda (bino devori, radiator, issiqlik '
+          'almashtirgich) issiqlik bir suyuqlikdan devorga (konveksiya α1), devor ichidan '
+          '(issiqlik o‘tkazuvchanlik δ/λ) va devordan ikkinchi suyuqlikka (konveksiya α2) '
+          'ketma-ket o‘tadi. Bu yaxlit jarayon issiqlik uzatish deyiladi va uning bosh '
+          'ko‘rsatkichi — issiqlik uzatish koeffitsiyenti (k, W/(m²·K)). 6.3-formula. Tekis devor '
+          'orqali umumiy issiqlik uzatish (asosiy formula) 𝑅0 = 1 𝛼1 + ∑𝛿𝑖 𝜆𝑖 + 1 𝛼2 𝑘= 1 𝑅0 𝑄= 𝑘· '
+          '𝐹· (𝑡f1 −𝑡f2) bu yerda: R0 — umumiy issiqlik uzatish qarshiligi (m²·K/W); k — issiqlik '
+          'uzatish koeffitsiyenti (W/(m²·K)); tf1 va tf2 — issiq va sovuq muhit haroratlari (°C). '
+          '6.1-amaliy masala. Qozon quvuridagi quyqaning (nakip) zarari Sharti: Qalinligi δp = 4 '
+          'mm (0,004 m) po‘lat devor (λp = 45 W/(m·K)) bir tomondan issiq gazlar (α1 = 60 '
+          'W/(m²·K)), ikkinchi tomondan qaynayotgan suv (α2 = 5000 W/(m²·K)) bilan yuviladi. 1)',
+  'formulas': ['uchun Stefan–Bolsman qonuni 𝑞= 𝜀· 𝜎0 · 𝑇4 = 𝜀· 5',
+               'σ0 = 5',
+               'zarari Sharti: Qalinligi δp = 4 mm (0']},
+ {'chapter': '6-dars. Konveksiya, nurlanish va murakkab issiqlik almashinuvi (25-sahifa)',
+  'pages': (25, 25),
+  'text': 'Toza devor uchun k1 ni; 2) Suv tomonida bor-yo‘g‘i 3 mm quyqa (λq = 1,0 W/(m·K)) '
+          'yig‘ilganda k2 ni toping. Yechish: 1. Toza devor qarshiligi: R01 = 1/60 + 0,004/45 + '
+          '1/5000 = 0,01667 + 0,00009 + 0,00020 = 0,01696 m²·K/W → k1 = 1 / 0,01696 = 59,0 '
+          'W/(m²·K). 2. 3 mm quyqaning qarshiligi: Rq = 0,003 / 1,0 = 0,00300 m²·K/W (po‘lat devor '
+          'qarshiligidan 33 marta katta!). 3. Quyqa bilan umumiy qarshilik: R02 = 0,01696 + '
+          '0,00300 = 0,01996 m²·K/W → k2 = 1 / 0,01996 = 50,1 W/(m²·K). Xulosa: 3 mm quyqa '
+          'issiqlik uzatishni 15 % pasaytirdi; gaz tomonidagi kichik α1 esa umumiy k ni cheklab '
+          'turgan asosiy omildir! 6.2-amaliy masala. Quvur sirtidan nurlanish orqali issiqlik '
+          'yo‘qotishni kamaytirish Sharti: Yuzasi F = 10 m² bo‘lgan issiq metall sirtning harorati '
+          't = 127 °C (T = 400 K). 1) Sirt oddiy qora bo‘yoq bilan bo‘yalgan (ε1 = 0,90); 2) Sirt '
+          'yaltiroq alyuminiy folga bilan qoplangan (ε2 = 0,10). Har ikki holda nurlanish '
+          'quvvatini solishtiring (Stefan–Bolsman qonuni). Yechish: 1. (T / 100)⁴ = (400 / 100)⁴ = '
+          '4⁴ = 256. 2. Qora sirt nurlanishi: q1 = 0,90 · 5,67 · 256 = 1 306 W/m² → 10 m² da 13,06 '
+          'kW. 3. Alyuminiy folga bilan: q2 = 0,10 · 5,67 · 256 = 145 W/m² → 10 m² da 1,45 kW. '
+          'Xulosa: Yaltiroq alyuminiy qoplama nurlanish yo‘qotishini 9 barobar kamaytiradi! 6-dars '
+          'bo‘yicha esda tuting Umumiy issiqlik uzatish koeffitsiyenti k har doim eng kichik α dan '
+          'kichik bo‘ladi — samaradorlikni oshirish uchun aynan eng sust tomondagi α ni (masalan, '
+          'qovurg‘alash orqali) kuchaytirish kerak. Nurlanish T⁴ ga proporsional bo‘lgani uchun '
+          'yuqori haroratli qozon o‘txonalarida hal qiluvchi rol o‘ynaydi. Qattiq quyqa qatlami (λ '
+          '≈ 1 W/(m·K)) qozon samaradorligini keskin tushiradi va devor qizishiga olib keladi. '
+          'O‘zini tekshirish savollari:',
+  'formulas': ['da bor-yo‘g‘i 3 mm quyqa (λq = 1',
+               'Toza devor qarshiligi: R01 = 1/60 + 0',
+               'm²·K/W → k1 = 1 / 0',
+               'mm quyqaning qarshiligi: Rq = 0',
+               'bilan umumiy qarshilik: R02 = 0',
+               'm²·K/W → k2 = 1 / 0']},
+ {'chapter': '6-dars. Konveksiya, nurlanish va murakkab issiqlik almashinuvi (26-sahifa)',
+  'pages': (26, 26),
+  'text': '1. Agar α1 = 50 W/(m²·K) va α2 = 5000 W/(m²·K) bo‘lsa, k ni oshirish uchun qaysi '
+          'tomonni kuchaytirish foydali? 2. Reynolds soni Re nimani bildiradi va qaysi oqimda '
+          'issiqlik yaxshiroq uzatiladi? 3. Nega issiq quvurlar usti yaltiroq alyuminiy folga '
+          'bilan qoplanadi?',
+  'formulas': ['Agar α1 = 50 W/(m²·K) va α2 = 5000 W/(m²·K) bo‘lsa']},
+ {'chapter': '7-dars. Issiqlik almashtirish apparatlari (IAA) va ularning hisobi (27-sahifa)',
+  'pages': (27, 27),
+  'text': 'Issiqlik almashtirish apparatlari (IAA) va ularning hisobi Dars maqsadi: Issiqlik '
+          'almashtirgichlarning asosiy turlarini bilish, to‘g‘ri va qarama- qarshi oqim '
+          'afzalligini tushunish hamda issiqlik balansi va o‘rtacha logarifmik harorat bosimi '
+          'yordamida apparat yuzasini hisoblash. 7.1. Issiqlik almashtirish apparati nima va '
+          'qanday turlari bor? Issiqlik almashtirish apparati (IAA) — bu bir issiq muhitdan '
+          'ikkinchi sovuq muhitga issiqlik uzatuvchi qurilmadir. Uyimizdagi isitish radiatori, '
+          'avtomobil radiatori, issiq suv tayyorlaydigan plastinkali boyler, IES kondensatori va '
+          'qozon ekonomayzeri — bularning barchasi IAA hisoblanadi. Mixeyev (7-bob) va '
+          'Krasnoshchekov (12-bob) tasnifiga ko‘ra, ular ishlash prinsipiga qarab uch guruhga '
+          'bo‘linadi: Rekuperativ (sirtli) apparatlar (eng keng tarqalgan): Issiq va sovuq '
+          'muhitlar bir-biridan qattiq metall devor (quvur yoki yupqa plastinka) bilan ajratilgan '
+          'bo‘lib, o‘zaro aralashmaydi. Misol: qobiq- quvurli va plastinkali issiqlik '
+          'almashtirgichlar. Aralashtiruvchi (kontaktli) apparatlar: Issiq va sovuq muhitlar '
+          'bevosita qo‘shilib issiqlik almashadi. Misol: qozonxona deaeratori va IES gradirnyasi '
+          '(sovutish minorasi). Regenerativ apparatlar: Maxsus to‘ldirgich (g‘isht yoki metall '
+          'g‘ildirak) navbatma-navbat avval issiq gazdan qiziydi, keyin esa sovuq havoga '
+          'issiqligini beradi. Misol: katta IES qozonlarining aylanma havo qizdirgichlari. 7.2. '
+          'To‘g‘ri oqim va qarama-qarshi oqim: qaysi biri samaraliroq? Rekuperativ apparatda issiq '
+          'va sovuq suyuqliklar bir yo‘nalishda (to‘g‘ri oqim) yoki bir-biriga teskari yo‘nalishda '
+          '(qarama-qarshi oqim) harakatlanishi mumkin. Quyidagi grafikdan ko‘rinib turibdiki, '
+          'qarama-qarshi oqim har doim ustunlikka ega: unda haroratlar farqi apparatning butun '
+          'uzunligi bo‘ylab bir tekis saqlanadi, sovuq suyuqlikni hatto issiq suyuqlikning chiqish '
+          'haroratidan ham balandroq qizdirish mumkin, natijada talab qilinadigan metall yuzasi '
+          '(F) 15–30 % kichikroq chiqadi!',
+  'formulas': []},
+ {'chapter': '7-dars. Issiqlik almashtirish apparatlari (IAA) va ularning hisobi (28-sahifa)',
+  'pages': (28, 28),
+  'text': '7.1-rasm. To‘g‘ri va qarama-qarshi oqimli issiqlik almashtirgichlarda harorat '
+          'o‘zgarishi (Mixeyev 7-bob asosida). 7.3. Issiqlik almashtirgichni hisoblashning ikki '
+          'asosiy tenglamasi Har qanday IAA ni hisoblash (loyihalash yoki tekshirish) bor-yo‘g‘i '
+          'ikkita fundamental tenglamaga tayanadi: issiqlik balansi tenglamasi (issiqlik qancha '
+          'berilsa, shuncha olinadi) va issiqlik uzatish tenglamasi. 7.1-formula. Issiqlik balansi '
+          'va issiqlik uzatish asosiy tenglamalari 𝑄= 𝐺1𝑐𝑝1 (𝑡1 ′ −𝑡1 ″ ) = 𝐺2𝑐𝑝2 (𝑡2 ″ −𝑡2 ′ ) = '
+          '𝑘· 𝐹· Δ 𝑡o‘rt bu yerda: G1, G2 — issiq va sovuq muhit massaviy sarflari (kg/s); t′ — '
+          'kirish, t″ — chiqish haroratlari (°C); k — issiqlik uzatish koeffitsiyenti (W/(m²·K)); '
+          'F — issiqlik almashish yuzasi (m²); Δto‘rt — o‘rtacha logarifmik harorat bosimi (°C). '
+          '7.2-formula. O‘rtacha logarifmik harorat bosimi (Δto‘rt) Δ 𝑡o‘rt = Δ 𝑡katta −Δ 𝑡kichik '
+          'ln ( Δ 𝑡katta / Δ 𝑡kichik ) bu yerda: Δtkatta va Δtkichik — apparatning ikki uchidagi '
+          'issiq va sovuq suyuqlik haroratlari farqining kattasi va kichigi. Qulay qoida: agar '
+          'Δtkatta / Δtkichik ≤ 1,7 bo‘lsa, oddiy o‘rtacha arifmetik (Δtkatta + Δtkichik)/2 ni '
+          'olish ham 2 % aniqlik beradi!',
+  'formulas': []},
+ {'chapter': '7-dars. Issiqlik almashtirish apparatlari (IAA) va ularning hisobi (29-sahifa)',
+  'pages': (29, 29),
+  'text': '7.4. Qobiq-quvurli va plastinkali apparatlar taqqoslovi Ko‘rsatkich Qobiq-quvurli IAA '
+          'Plastinkali IAA (zamonaviy ITP) Issiqlik uzatish (k, suv-suv) 800 – 1 500 W/(m²·K) 3 '
+          '000 – 6 000 W/(m²·K) (3–4 barobar yuqori) O‘lchami va vazni Katta, uzun, ko‘p joy '
+          'egallaydi Juda ixcham, qobiq-quvurlidan 4– 5 marta kichik Bosim va harorat chegarasi '
+          'Yuqori bosim va bug‘ uchun juda chidamli Odatda 1,6–2,5 MPa va 150–180 °C gacha '
+          'Tozalash va xizmat ko‘rsatish Ichki quvurlarni mexanik tozalash qiyinroq Yig‘ma turlari '
+          'oson ochilib yuviladi, quvvat qo‘shish mumkin 7.1-amaliy masala (Krasnoshchekov 12-bob '
+          'asosida). Issiq suv boyleri yuzasini hisoblash Sharti: Bino issiqlik punktida (ITP) '
+          'plastinkali qarama-qarshi oqimli suv-suv issiqlik almashtirgich sovuq vodoprovod suvini '
+          't2′ = 10 °C dan t2″ = 60 °C gacha qizdiradi (sarfi G2 = 1,0 kg/s, cp = 4,19 kJ/(kg·K)). '
+          'Isituvchi tarmoq suvi t1′ = 95 °C da kirib, t1″ = 45 °C da chiqadi. Issiqlik uzatish '
+          'koeffitsiyenti k = 3500 W/(m²·K). Kerakli issiqlik almashish yuzasi F ni toping. '
+          'Yechish: 1. Issiqlik yuklamasi (7.1-formula): Q = 1,0 · 4190 · (60 − 10) = 209 500 W '
+          '(209,5 kW). 2. Qarama-qarshi oqimda ikki uchdagi harorat farqlari: 1-uch (issiq kirish '
+          '/ sovuq chiqish): Δt1 = 95 − 60 = 35 °C; 2-uch (issiq chiqish / sovuq kirish): Δt2 = 45 '
+          '− 10 = 35 °C. 3. Ikkala uchdagi farq teng bo‘lgani uchun: Δto‘rt = 35 °C. 4. Kerakli '
+          'issiqlik almashish yuzasi: F = Q / (k · Δto‘rt) = 209 500 / (3500 · 35) = 209 500 / 122 '
+          '500 ≈ 1,71 m². Javob: Taxminan 1,71 m² yuzali ixcham plastinkali apparat yetarli '
+          '(zaxira 15 % bilan ~2,0 m² tanlanadi). 7.2-amaliy masala. To‘g‘ri va qarama-qarshi '
+          'oqimda Δto‘rt ni taqqoslash Sharti: Issiq suv 110 °C dan 70 °C gacha soviydi, sovuq suv '
+          'esa 20 °C dan 60 °C gacha qiziydi. Qarama-qarshi oqim va to‘g‘ri oqim uchun o‘rtacha '
+          'logarifmik harorat bosimini (Δto‘rt) hisoblab solishtiring.',
+  'formulas': ['G2 = 1',
+               'cp = 4',
+               'Isituvchi tarmoq suvi t1′ = 95 °C da kirib',
+               't1″ = 45 °C da chiqadi. Issiqlik uzatish koeffitsi',
+               'yenti k = 3500 W/(m²·K). Kerakli issiqlik almashish yu',
+               'k yuklamasi (7.1-formula): Q = 1']},
+ {'chapter': '7-dars. Issiqlik almashtirish apparatlari (IAA) va ularning hisobi (30-sahifa)',
+  'pages': (30, 30),
+  'text': 'Yechish: 1. Qarama-qarshi oqimda: 1-uchda 110 − 60 = 50 °C; 2-uchda 70 − 20 = 50 °C → '
+          'Δto‘rt = 50,0 °C. 2. To‘g‘ri oqimda: kirishda Δtkatta = 110 − 20 = 90 °C; chiqishda '
+          'Δtkichik = 70 − 60 = 10 °C. Δto‘rt = (90 − 10) / ln(90 / 10) = 80 / 2,197 = 36,4 °C. '
+          'Xulosa: Xuddi shu issiqlikni uzatish uchun to‘g‘ri oqimli apparat qarama-qarshi '
+          'oqimlisidan 50 / 36,4 = 1,37 barobar (37 %) kattaroq va qimmatroq bo‘lishi kerak! '
+          '7-dars bo‘yicha esda tuting Har qanday IAA hisobi Q = G·cp·Δt va Q = k·F·Δto‘rt '
+          'tenglamalariga asoslanadi. Qarama-qarshi oqim har doim to‘g‘ri oqimdan samaraliroq '
+          'bo‘lib, kichikroq yuzada ko‘proq issiqlik uzatadi. O‘zbekistondagi zamonaviy '
+          'binolarning issiqlik punktlarida yuqori k tufayli plastinkali apparatlar standartga '
+          'aylangan. O‘zini tekshirish savollari: 1. Rekuperativ va aralashtiruvchi issiqlik '
+          'almashtirgichlar bir-biridan nimasi bilan farq qiladi? 2. Nega to‘g‘ri oqimda sovuq '
+          'suyuqlikni issiq suyuqlikning chiqish haroratidan baland qizdirib bo‘lmaydi? 3. Apparat '
+          'ichida quyqa yig‘ilib k ikki barobar kamaysa, uning issiqlik quvvati qanday o‘zgaradi?',
+  'formulas': ['C. Δto‘rt = (90 − 10) / ln(90 / 10) = 80 / 2']},
+ {'chapter': '8-dars. Qozon qurilmalari, bug‘-gaz turbinalari hamda IES va IEM asoslari '
+             '(31-sahifa)',
+  'pages': (31, 31),
+  'text': 'Qozon qurilmalari, bug‘-gaz turbinalari hamda IES va IEM asoslari Dars maqsadi: Bug‘ va '
+          'suv isitish qozonlarining tuzilishini, yoqilg‘i yonish issiqligi va qozonning issiqlik '
+          'balansini (FIK), qozonxona yordamchi tugunlarini hamda IES va IEM (kogeneratsiya) '
+          'farqini aniq bilish. 8.1. Qozon qurilmasi qanday ishlaydi? X. A. Alimov (ToshDTU, 2022) '
+          'va G. P. Pankratov (2-bob) darsliklariga ko‘ra, qozon qurilmasi — bu organik '
+          'yoqilg‘ining kimyoviy energiyasini yonish orqali suvga (suv isitish qozoni) yoki yuqori '
+          'bosimli bug‘ga (bug‘ qozoni) o‘tkazib beradigan issiqlik generatoridir. Zamonaviy '
+          'energetik qozon quyidagi asosiy qizish yuzalaridan tashkil topadi: O‘txona va ekran '
+          'quvurlari: Yoqilg‘i (tabiiy gaz, ko‘mir) yonadigan kamera; olovning nurlanish issiqligi '
+          'devorlardagi suvli ekran quvurlariga o‘tadi va suv qaynaydi. Baraban (yoki to‘g‘ri '
+          'oqimli kontur): Suv va bug‘ aralashmasini ajratib, quruq bug‘ni yuqoriga yo‘naltiradi. '
+          'Bug‘ o‘ta qizdirgich: Quruq to‘yingan bug‘ni 400–565 °C gacha qizdiradi (faqat bug‘ '
+          'qozonlarida). Suv ekonomayzeri va havo qizdirgich («dum» yuzalari): Mo‘ridan chiqib '
+          'ketayotgan tutun gazlarining qoldiq issiqligini ushlab qolib, qozonga kirayotgan suvni '
+          'va yonish havosini oldindan isitadi — bu qozon FIK ni 8–12 % oshiradi! O‘txona '
+          'Nurlanish (qaynash) O‘ta qizdirgich Bug‘: 500–565 °C Ekonomayzer Suvni oldindan isitish '
+          'Havo qizdirgich → Mo‘ri Chiqish gazi: 120–150 °C 8.1-rasm. Tutun gazlarining qozon '
+          'qizish yuzalari bo‘ylab harakatlanishi (harorat 1500 °C dan ~130 °C gacha tushadi). '
+          '8.2. Yoqilg‘i yonish issiqligi va qozonning issiqlik balansi 1 kg qattiq/suyuq yoqilg‘i '
+          'yoki 1 m³ tabiiy gaz to‘liq yonganda ajralib chiqadigan issiqlik miqdori quyi yonish '
+          'issiqligi (Qir) deyiladi. O‘zbekistondagi tabiiy gaz uchun o‘rtacha Qir ≈ 33,5– 35,5 '
+          'MJ/m³ (8000–8500 kkal/m³), Angren qo‘ng‘ir ko‘miri uchun ~12–15 MJ/kg, mazut uchun ~40 '
+          'MJ/kg. Taqqoslash uchun shartli yoqilg‘i tushunchasi ishlatiladi: 1 kg shartli yoqilg‘i '
+          '(sh.y.) = 29,31 MJ = 7000 kkal. Qozonning foydali ish koeffitsiyenti (ηq) odatda '
+          'teskari issiqlik balansi orqali — barcha issiqlik yo‘qotishlarini 100 % dan ayirish '
+          'yo‘li bilan aniqlanadi (Pankratov 2-bob):',
+  'formulas': ['kg shartli yoqilg‘i (sh.y.) = 29',
+               'MJ = 7000 kkal. Qozonning foydali ish koeffitsiye']},
+ {'chapter': '8-dars. Qozon qurilmalari, bug‘-gaz turbinalari hamda IES va IEM asoslari '
+             '(32-sahifa)',
+  'pages': (32, 32),
+  'text': '8.1-formula. Qozonning teskari issiqlik balansi va yoqilg‘i sarfi 𝜂𝑞= 100 −(𝑞2 + 𝑞3 + '
+          '𝑞4 + 𝑞5 + 𝑞6) 𝐵= 𝑄𝑓 𝑄𝑖 𝑟· 𝜂𝑞 bu yerda: q2 — chiqib ketayotgan tutun gazlari bilan '
+          'yo‘qotish (eng kattasi: 4–8 %); q3 — kimyoviy chala yonish (CO, 0–1 %); q4 — mexanik '
+          'chala yonish (ko‘mirda 1–4 %, gazda 0 %); q5 — tashqi muhitga nurlanish/konveksiya '
+          '(0,5–2 %); q6 — shlak issiqligi (gazda 0 %); B — yoqilg‘i sarfi (m³/s yoki kg/s). 8.3. '
+          'Qozonxonaning muhim yordamchi tugunlari (Alimov, 2022) Qozonxona faqat qozonning '
+          'o‘zidan iborat emas. X. A. Alimov qo‘llanmasiga muvofiq, barqaror ishlash uchun '
+          'quyidagi uchta yordamchi tugun bo‘lishi shart: (1) Reduksion-sovutish qurilmasi (RSQ) — '
+          'yuqori bosimli va haroratli bug‘ni texnologik iste’molchi talab qilgan pastroq '
+          'bosim/haroratga tushirib beradi; (2) Uzluksiz puflash separatori — qozon barabanidan '
+          'tuzli suvni chiqarib tashlashda hosil bo‘ladigan ikkilamchi bug‘ni ajratib olib '
+          'deaeratorga qaytaradi (issiqlikni tejaydi); (3) Kondensat baki va deaerator — qaytib '
+          'kelgan toza kondensatni yig‘ib, yangi tozalangan suv bilan aralashtirib '
+          'gazsizlantiradi. 8.4. IES va IEM (kogeneratsiya) o‘rtasidagi asosiy farq Mezon IES '
+          '(Kondensatsion elektr stansiya) IEM (Issiqlik elektr markazi) Asosiy mahsuloti Faqat '
+          'elektr energiyasi Bir vaqtning o‘zida elektr + issiqlik Ishlatilgan bug‘ taqdiri '
+          'Kondensatorda sovutilib, issiqligi suvga/havoga chiqariladi Turbinadan olingan bug‘ '
+          'shahar isitish tarmog‘i suvini qizdiradi Yoqilg‘idan foydalanish 35–42 % (BGQ da 55–60 '
+          '%) 75–85 % (eng yuqori yoqilg‘i samaradorligi) Joylashuv talabi Yoqilg‘i va katta suv '
+          'manbai yonida Issiqlik iste’molchilariga (shahar, zavod) yaqin joyda 8.1-amaliy masala. '
+          'Tabiiy gaz qozonining FIK va soatlik gaz sarfini topish Sharti: Tabiiy gazda (Qir = '
+          '34,0 MJ/m³) ishlaydigan suv isitish qozonining foydali issiqlik quvvati Qf = 2,0 MW (= '
+          '2,0 MJ/s). O‘lchovlar natijasida yo‘qotishlar aniqlandi: q2 = 6,2 %, q3 = 0,3 %, q5 = '
+          '1,5 % (gazda q4 = q6 = 0). Qozon FIK ni va soatlik tabiiy gaz sarfini (m³/soat) toping. '
+          'Yechish:',
+  'formulas': ['sh Sharti: Tabiiy gazda (Qir = 34',
+               'foydali issiqlik quvvati Qf = 2',
+               'MW (= 2',
+               'a yo‘qotishlar aniqlandi: q2 = 6',
+               'q3 = 0',
+               'q5 = 1']},
+ {'chapter': '8-dars. Qozon qurilmalari, bug‘-gaz turbinalari hamda IES va IEM asoslari '
+             '(33-sahifa)',
+  'pages': (33, 33),
+  'text': '1. Qozonning foydali ish koeffitsiyenti (8.1-formula): ηq = 100 − (6,2 + 0,3 + 1,5) = '
+          '92,0 % (0,92). 2. Sekundlik gaz sarfi: B = 2,0 / (34,0 · 0,92) = 2,0 / 31,28 = 0,06394 '
+          'm³/s. 3. Soatlik gaz sarfi: Bsoat = 0,06394 · 3600 ≈ 230,2 m³/soat. Amaliy eslatma: '
+          'Agar mo‘ridan chiqayotgan tutun gazi harorati 20 °C ga oshib ketsa, q2 taxminan 1 % ga '
+          'ko‘payadi — bu esa yiliga minglab kub metr ortiqcha gaz sarfi demakdir! Qozonxona '
+          'ishlatishda 3 ta amaliy oltin qoida 1) Chiqish tutun gazi haroratini kuzating: gaz '
+          'qozonlarida me’yor 110–145 °C; har 15–20 °C oshish ~1 % ortiqcha gaz sarfiga olib '
+          'keladi. 2) Ortiqcha havo (αhavo) balansi: havo kam bo‘lsa chala yonish (CO) va qurum '
+          'hosil bo‘ladi, havo haddan ko‘p bo‘lsa ortiqcha havo issiqlikni mo‘ridan olib chiqib '
+          'ketadi (gaz gorelkasi uchun optimal αhavo = 1,05–1,15). 3) Kondensatni albatta '
+          'qaytaring: 80–90 °C li toza kondensatni qozonga qaytarish ham suv tozalash xarajatini, '
+          'ham gaz sarfini 10–15 % kamaytiradi. 8-dars bo‘yicha esda tuting Qozon FIK ni '
+          'aniqlashda eng katta yo‘qotish — mo‘ridan chiqib ketayotgan tutun gazlari issiqligi '
+          '(q2). Zamonaviy gaz qozonlarining me’yoriy FIK 90–94 % ni tashkil etadi (kondensatsion '
+          'qozonlarda yanada yuqori). IEM (kogeneratsiya) kondensator yo‘qotishini shahar '
+          'isitishiga yo‘naltirib, yoqilg‘idan foydalanishni 75–85 % ga yetkazadi. O‘zini '
+          'tekshirish savollari: 1. Qozonda ekonomayzer nima vazifani bajaradi va u qayerda '
+          'joylashadi? 2. Nega tabiiy gazda ishlaydigan qozonlarda q4 va q6 nolga teng bo‘ladi? 3. '
+          'IES va IEM o‘rtasidagi asosiy texnik-iqtisodiy farq nimada?',
+  'formulas': ['fitsiyenti (8.1-formula): ηq = 100 − (6',
+               'Sekundlik gaz sarfi: B = 2',
+               'Soatlik gaz sarfi: Bsoat = 0',
+               'orelkasi uchun optimal αhavo = 1']},
+ {'chapter': '9-dars. Issiqlik tarmoqlari, binolar issiqlik yo‘qotishlari va ShNQ me’yorlari '
+             '(34-sahifa)',
+  'pages': (34, 34),
+  'text': 'Issiqlik tarmoqlari, binolar issiqlik yo‘qotishlari va ShNQ me’yorlari Dars maqsadi: '
+          'O‘zbekistonning ShNQ 2.04.07-22 («Issiqlik tarmoqlari») va ShNQ 2.01.18-24 me’yoriy '
+          'talablarini bilish, issiqlik tarmoqlarining tuzilishini tushunish hamda bino issiqlik '
+          'yo‘qotishlarini hisoblash asoslarini egallash. 9.1. Issiqlik tarmoqlari tasnifi (ShNQ '
+          '2.04.07-22 bo‘yicha) Qozonxona yoki IEM da ishlab chiqarilgan issiqlik energiyasini '
+          'turar joy va korxonalarga yetkazib beruvchi quvurlar, nasos stansiyalari va issiqlik '
+          'punktlari majmui issiqlik tarmog‘i deyiladi. O‘zbekiston Respublikasida ushbu soha ShNQ '
+          '2.04.07-22 «Issiqlik tarmoqlari» (Qurilish vazirining 10.11.2022 yildagi 198-son '
+          'buyrug‘i, Adliya vazirligi hisob raqami №125) bilan tartibga solinadi. ShNQ 2.04.07-22 '
+          'qo‘llanish doirasi: harorati 200 °C gacha va bosimi Py = 2,5 MPa gacha bo‘lgan issiq '
+          'suv hamda harorati 350 °C gacha va bosimi Py = 4,0 MPa gacha bo‘lgan suv bug‘ini '
+          'tashuvchi tarmoqlarni loyihalash qoidalarini belgilaydi. Vazifasiga ko‘ra tarmoqlar uch '
+          'bosqichga bo‘linadi: 1. Magistral issiqlik tarmoqlari: Issiqlik manbaidan '
+          '(IEM/qozonxona) turar joy mavzelari va yirik korxonalarga kirish joyigacha bo‘lgan '
+          'katta diametrli asosiy quvurlar. 2. Taqsimlovchi tarmoqlar: Mavze va korxona hududi '
+          'ichida markaziy issiqlik punktidan (MIP) tarqaluvchi quvurlar. 3. Tarmoqlanish (ulash '
+          'liniyasi): Alohida bino va inshootning individual issiqlik punktigacha (ITP) keladigan '
+          'uchastka. IEM / Qozonxona Ta’minlovchi: 95–130 °C Qaytuvchi: 50–70 °C Magistral (issiq) '
+          'ITP / ABT tuguni IAA + Avtomatika + Issiqlik hisoblagichi 70–85 °C Bino isitish tizimi '
+          'Radiatorlar, iliq pol va issiq suv (IGT) 9.1-rasm. Ikki quvurli yopiq '
+          'markazlashtirilgan issiqlik ta’minoti sxemasi (ShNQ 2.04.07-22 asosida). ShNQ '
+          '2.04.07-22 da zamonaviy binolar uchun avtomatlashtirilgan boshqaruv tuguni (ABT) '
+          'tushunchasi kiritilgan: u binoning issiqlik tizimini tarmoqqa ulash nuqtasida '
+          'o‘rnatilib, tashqi havo haroratiga qarab harorat va gidravlik rejimni avtomatik '
+          'rostlaydi hamda issiqlik energiyasini aniq hisobga oladi. O‘zbekistonda hozirda ochiq '
+          'tizimlardan (radiator suvi jo‘mrakdan oqadigan eski tizim) yopiq tizimlarga (ITP da '
+          'plastinkali boyler orqali toza ichimlik suvini qizdirish) o‘tish ustuvor hisoblanadi.',
+  'formulas': ['ti 200 °C gacha va bosimi Py = 2', 'ti 350 °C gacha va bosimi Py = 4']},
+ {'chapter': '9-dars. Issiqlik tarmoqlari, binolar issiqlik yo‘qotishlari va ShNQ me’yorlari '
+             '(35-sahifa)',
+  'pages': (35, 35),
+  'text': '9.2. Binolarning issiqlik yo‘qotishlari (Malyavina, 2007) Isitish tizimi to‘g‘ri '
+          'ishlashi uchun qishda binodan qancha issiqlik tashqariga chiqib ketayotganini bilish '
+          'kerak. Ye. G. Malyavina (*Binolarning issiqlik yo‘qotishlari*) qo‘llanmasiga ko‘ra, '
+          'binoning umumiy issiqlik yo‘qotishi ikkita asosiy tarkibiy qismdan iborat: Transmissiya '
+          'issiqlik yo‘qotishi (Qtr): Tashqi devorlar, derazalar, tom, eshiklar va poydevor orqali '
+          'issiqlik uzatish yo‘li bilan chiqib ketadigan issiqlik. Infiltratsiya (shamollatish) '
+          'issiqlik yo‘qotishi (Qinf): Deraza tirqishlari va shamollatish kanallari orqali xonaga '
+          'kiradigan sovuq tashqi havoni xona haroratigacha (+20 °C) isitishga sarflanadigan '
+          'issiqlik. 9.1-formula. Bino to‘suvchi konstruksiyalaridan transmissiya issiqlik '
+          'yo‘qotishi 𝑄tr = ∑𝐹𝑖 𝑅0𝑖 · (𝑡ichki −𝑡tashqi) · 𝑛 bu yerda: Fi — har bir konstruksiya '
+          '(devor, deraza, tom) yuzasi (m²); R0i — uning umumiy issiqlik uzatish qarshiligi '
+          '(m²·K/W); tichki — xona hisobiy harorati (odatda +20 °C); ttashqi — hududning eng sovuq '
+          '5 kunlik harorati (Toshkent uchun −15 °C atrofida); n — tashqi muhitga nisbatan '
+          'tuzatish koeffitsiyenti (tashqi devor/deraza uchun n = 1,0). 9.3. ShNQ 2.01.18-24 '
+          'bo‘yicha energiya sarfi normalari O‘zbekistonda binolarni isitish va shamollatishga '
+          'sarflanadigan energiya miqdori ShNQ 2.01.18-24 (Qurilish va uy-joy kommunal xo‘jaligi '
+          'vazirining 14.01.2025 yildagi 01/2-4-son buyrug‘i, Adliya vazirligi №330) bilan '
+          'me’yorlanadi. Normativ ko‘rsatkich hududning isitish mavsumi gradus- sutkasi (Dd, '
+          '°C·sutka) ga qarab belgilanadi. Quyida hujjatning 2-jadvalidan amaliy misollar '
+          'keltirilgan: Bino turi (ShNQ 2.01.18-24, 2- jadval) Dd ≤ 2000 (W/m²) 2000 < Dd ≤ 3000 '
+          '(W/m²) Dd > 3000 (W/m²) Maktabgacha ta’lim tashkilotlari (1 qavatli) 100 110 '
+          'Maktabgacha ta’lim tashkilotlari (2 qavatli) Umumta’lim maktablari (2 qavatli) '
+          'Umumta’lim maktablari (3 qavatli) Akademik litsey va kollejlar (2 qavatli) Akademik '
+          'litsey va kollejlar (3 qavatli)',
+  'formulas': ['tashqi devor/deraza uchun n = 1']},
+ {'chapter': '9-dars. Issiqlik tarmoqlari, binolar issiqlik yo‘qotishlari va ShNQ me’yorlari '
+             '(36-sahifa)',
+  'pages': (36, 36),
+  'text': 'Xulosa: Qavatlar soni ortishi bilan binoning ixchamligi oshadi va 1 m² maydonga to‘g‘ri '
+          'keladigan normativ issiqlik sarfi (qov) sezilarli kamayadi. 9.1-amaliy masala. 3 '
+          'qavatli maktabning normativ isitish quvvatini baholash Sharti: Toshkent shahrida (Dd ≈ '
+          '2000–2500 °C·sutka, ya’ni 2-ustun: 2000 < Dd ≤ 3000) joylashgan 3 qavatli umumta’lim '
+          'maktabining umumiy isitiladigan maydoni A = 3 200 m². 1) ShNQ 2.01.18-24 bo‘yicha '
+          'maktabning isitish va tabiiy shamollatish uchun normativ maksimal issiqlik quvvatini '
+          '(kW) toping; 2) Agar isitish tizimidagi harorat grafigi 80/60 °C (Δt = 20 °C) bo‘lsa, '
+          'kirish quvuridagi issiq suv sarfini (t/soat) hisoblang. Yechish: 1. 9.3-jadvaldan 3 '
+          'qavatli maktab uchun (2000 < Dd ≤ 3000): qov = 50 W/m². 2. Normativ issiqlik quvvati: Q '
+          '= qov · A = 50 · 3200 = 160 000 W = 160 kW (0,16 MW). 3. Issiq suv massaviy sarfi '
+          '(7.1-formuladan): G = Q / (cp · Δt) = 160 / (4,19 · 20) = 160 / 83,8 = 1,91 kg/s. 4. '
+          'Soatlik sarf: Gsoat = 1,91 · 3,6 ≈ 6,87 t/soat. 9.2-amaliy masala. Xonaning '
+          'transmissiya issiqlik yo‘qotishini hisoblash Sharti: Toshkentdagi burchak xonasining '
+          'tashqi g‘isht devori yuzasi Fdev = 18 m² (R0,dev = 1,20 m²·K/W), ikki qavatli oynali '
+          'derazasi yuzasi Fder = 4 m² (R0,der = 0,42 m²·K/W). Ichki harorat tichki = +20 °C, '
+          'tashqi hisobiy harorat ttashqi = −15 °C (n = 1,0). Xonaning transmissiya issiqlik '
+          'yo‘qotishini (W) toping. Yechish: 1. Haroratlar farqi: Δt = 20 − (−15) = 35 °C. 2. '
+          'Devor orqali yo‘qotish: Qdev = (18 / 1,20) · 35 = 15 · 35 = 525 W. 3. Deraza orqali '
+          'yo‘qotish: Qder = (4 / 0,42) · 35 = 9,52 · 35 ≈ 333 W. 4. Jami transmissiya yo‘qotishi: '
+          'Qtr = 525 + 333 = 858 W. E’tibor bering: Deraza yuzasi devordan 4,5 marta kichik bo‘lsa '
+          'ham, umumiy yo‘qotishning qariyb 39 % i aynan derazaga to‘g‘ri kelmoqda! 9-dars '
+          'bo‘yicha esda tuting ShNQ 2.04.07-22 O‘zbekistonda 200 °C / 2,5 MPa gacha suv va 350 °C '
+          '/ 4,0 MPa gacha bug‘ tarmoqlarini loyihalashni belgilaydi.',
+  'formulas': ['harorat grafigi 80/60 °C (Δt = 20 °C) bo‘lsa',
+               'ov · A = 50 · 3200 = 160 000 W = 160 kW (0',
+               'iy sarfi (7.1-formuladan): G = Q / (cp · Δt) = 160 / (4',
+               'kg/s. 4. Soatlik sarf: Gsoat = 1',
+               'qi g‘isht devori yuzasi Fdev = 18 m² (R0',
+               'dev = 1']},
+ {'chapter': '9-dars. Issiqlik tarmoqlari, binolar issiqlik yo‘qotishlari va ShNQ me’yorlari '
+             '(37-sahifa)',
+  'pages': (37, 37),
+  'text': 'Binoning issiqlik yo‘qotishi transmissiya (devor/deraza/tom) va infiltratsiya (sovuq '
+          'havo kirishi) yig‘indisidan iborat. ShNQ 2.01.18-24 bo‘yicha binoning solishtirma '
+          'issiqlik sarfi (W/m²) uning turi, qavatliligi va iqlim zonasi (Dd) ga bog‘liq. O‘zini '
+          'tekshirish savollari: 1. Magistral, taqsimlovchi va tarmoqlanish issiqlik tarmoqlari '
+          'bir-biridan nimasi bilan farq qiladi? 2. Nega 1 qavatli bog‘cha binosi 2 qavatlisiga '
+          'qaraganda 1 m² uchun ko‘proq issiqlik sarflaydi? 3. Ochiq va yopiq issiqlik ta’minoti '
+          'tizimlarining farqini tushuntirib bering.',
+  'formulas': []},
+ {'chapter': '10-dars. Issiqlik energiyasini hisobga olish (EN 1434) va energiya tejamkorligi '
+             '(38-sahifa)',
+  'pages': (38, 38),
+  'text': 'Issiqlik energiyasini hisobga olish (EN 1434) va energiya tejamkorligi Dars maqsadi: '
+          'Issiqlik energiyasi hisoblagichining ishlash prinsipini, EN 1434 / MID standartlari '
+          'talablarini (aniqlik sinflari, 5DN/10DN montaj qoidasi), past-ΔT muammosini hamda '
+          'issiqlik tizimlarida energiya tejashning 5 ta asosiy chorasini o‘zlashtirish. 10.1. '
+          'Issiqlik hisoblagichi qanday ishlaydi? «O‘lchanmagan energiyani boshqarib bo‘lmaydi» — '
+          'bu issiqlik energetikasi va energiya auditining oltin qoidasidir. Zamonaviy issiqlik '
+          'energiyasi hisoblagichi (EN 1434-1:2022 va Yevropa MID 2014/32/EU MI-004 direktivasi '
+          'asosida) uchta tarkibiy qismdan iborat yagona o‘lchov majmuasidir: 1. Oqim datchigi '
+          '(sarf o‘lchagich): Quvurdan o‘tayotgan suv hajmini (m³) o‘lchaydi (ultratovushli, '
+          'elektromagnit yoki mexanik-qanotchali). 2. Juftlangan harorat datchiklari (Pt500 / '
+          'Pt100, EN 60751): Biri ta’minlovchi (issiq, θ1), ikkinchisi qaytuvchi (sovigan, θ2) '
+          'quvurga o‘rnatilib, aniq haroratlar farqini (Δθ = θ1 − θ2) o‘lchaydi. 3. Elektron '
+          'hisoblagich (kalkulyator): Oqim va harorat signallarini qabul qilib, suvning zichligi '
+          'va issiqlik sig‘imini (k-koeffitsiyent) hisobga olgan holda iste’mol qilingan issiqlik '
+          'energiyasini (kVt·soat, MWh yoki GJ) uzluksiz jamlaydi. 10.1-formula. Yopiq tizimda '
+          'issiqlik hisoblagichining asosiy hisoblash tenglamasi 𝑄= ∫𝐺· (ℎ1 −ℎ2) 𝑑𝜏≈𝑉· 𝑘𝑡· (𝜃1 '
+          '−𝜃2) bu yerda: Q — o‘lchangan issiqlik energiyasi (kJ yoki kVt·soat); V — o‘tgan suv '
+          'hajmi (m³); kt — issiqlik koeffitsiyenti (harorat va bosimga bog‘liq, kJ/(m³·K)); θ1, '
+          'θ2 — kirish va chiqish haroratlari (°C). 10.2. EN 1434 aniqlik sinflari va montaj '
+          'qoidalari EN 1434 va MID (MI-004) standartlari issiqlik hisoblagichlarini uchta aniqlik '
+          'sinfiga ajratadi: 1- sinf (eng yuqori aniqlik — magistral tarmoqlar va IEM chiqishi '
+          'uchun), 2-sinf (eng keng tarqalgan — ko‘p qavatli uylar va korxonalar ITP si uchun) va '
+          '3-sinf (xonadon darajasidagi hisoblagichlar uchun). Ruxsat etilgan maksimal nisbiy '
+          'xatoliklar (MPE) quyidagicha belgilanadi: Tarkibiy qism 1-sinf / 2-sinf MPE formulasi '
+          '(MID MI-004) Amaliy talab va chegara Oqim datchigi (Ef) 1-sinf: ±(1 + 0,01·qp/q); '
+          '2-sinf: ± (2 + 0,02·qp/q) Har qanday holatda ±5 % dan oshmasligi shart; qp/qi ≥ 10',
+  'formulas': []},
+ {'chapter': '10-dars. Issiqlik energiyasini hisobga olish (EN 1434) va energiya tejamkorligi '
+             '(39-sahifa)',
+  'pages': (39, 39),
+  'text': 'Tarkibiy qism 1-sinf / 2-sinf MPE formulasi (MID MI-004) Amaliy talab va chegara '
+          'Harorat juftligi (Et) ±(0,5 + 3·Δθmin / Δθ) % Isitish tizimlari uchun afzal Δθmin = 3 '
+          'K; Δθmax/Δθmin ≥ 10 Kalkulyator (Ec) ±(0,5 + Δθmin / Δθ) % Harorat farqi qancha kichik '
+          'bo‘lsa, xatolik shuncha ortadi Kirish to‘g‘ri uchastkasi: ≥ 5DN–10DN Oqim datchigi '
+          'Chiqish: ≥ 3DN–5DN Oqim yo‘nalishi (filtr oldinda) Tirsak va zadvijkalar datchikdan '
+          'uzoqda! 10.1-rasm. Issiqlik hisoblagichi oqim datchigini to‘g‘ri montaj qilish (5DN / '
+          '10DN qoidasi). Past-ΔT sindromi (Low-ΔT) nima va nega xavfli? Agar binoda radiatorlar '
+          'noto‘g‘ri sozlangan yoki ortiqcha suv aylanayotgan bo‘lsa, ta’minlovchi va qaytuvchi '
+          'suv haroratlari farqi (Δθ) 20–25 °C o‘rniga 3–5 °C gacha tushib ketadi. Natijada: (1) '
+          'nasoslar keragidan 3–4 barobar ko‘p elektr sarflaydi; (2) issiqlik hisoblagichining '
+          'nisbiy xatoligi keskin ortadi; (3) IEM va qozonxona samaradorligi tushib ketadi. 10.3. '
+          'Issiqlik energetikasida tejamkorlikning 5 ta eng samarali chorasi ShNQ 2.01.18-24, A2 '
+          '(ob-havoga bog‘liq avtomatika) va A7/A8 (quvur izolyatsiyasi) qo‘llanmalari asosida '
+          'amaliyotda eng tez o‘zini oqlaydigan 5 ta chora quyidagilardir: 1. Ob-havoga bog‘liq '
+          'avtomatik boshqaruv (ABT): Tashqi havo iliganda (kuz/bahor) tarmoq suvi haroratini '
+          'avtomatik pasaytirish — binoni ortiqcha qizdirishni («deraza ochib isitish») yo‘qotib, '
+          '15– 25 % issiqlik tejaydi. 2. Quvurlarni to‘liq issiqlik izolyatsiyasi qilish: Yerto‘la '
+          'va cherdakdagi yalang‘och issiq quvurlarni mineral paxta yoki ko‘piklangan kauchuk '
+          'bilan qoplash issiqlik yo‘qotishini 75–85 % kamaytiradi (o‘zini oqlash muddati 1 yildan '
+          'kam). 3. Ikki quvurli tizimda gidravlik balanslash va termoregulyatorlar: Har bir '
+          'xonada kerakli haroratni saqlash va past-ΔT muammosini bartaraf etish (10–15 % tejam). '
+          '4. Qozonlarda tutun gazlari tarkibi va haroratini nazorat qilish: Ortiqcha havo '
+          'koeffitsiyentini (αhavo) me’yorida ushlash va ekonomayzerni toza tutish (3–7 % gaz '
+          'tejami). 5. Tashqi devor va derazalarni issiqlik himoyasi bilan mustahkamlash: 5-darsda '
+          'hisoblaganimizdek, sifatli izolyatsiya va energiya tejovchi oynalar binoning umumiy '
+          'issiqlik yuklamasini 35–50 % gacha pasaytiradi.',
+  'formulas': []},
+ {'chapter': '10-dars. Issiqlik energiyasini hisobga olish (EN 1434) va energiya tejamkorligi '
+             '(40-sahifa)',
+  'pages': (40, 40),
+  'text': '10.1-amaliy masala. Issiqlik hisoblagichi o‘lchovi va xatolik tahlili Sharti: Ko‘p '
+          'qavatli uy ITP siga o‘rnatilgan 2-sinf issiqlik hisoblagichi 1 sutkada (24 soat) V = '
+          '120 m³ suv o‘tganini qayd etdi. O‘rtacha kirish harorati θ1 = 75 °C, qaytish harorati '
+          'θ2 = 55 °C (kt ≈ 1,145 kVt·soat/(m³·K)). 1) Sutkalik issiqlik energiyasini (kVt·soat va '
+          'Gkal) toping; 2) Δθmin = 3 K bo‘lganda harorat juftligining ruxsat etilgan maksimal '
+          'xatoligini (Et) hisoblang. Yechish: 1. Haroratlar farqi: Δθ = 75 − 55 = 20 K. 2. '
+          'Sutkalik issiqlik energiyasi: Q = 120 · 1,145 · 20 = 2 748 kVt·soat. Gkal ga o‘tkazamiz '
+          '(1 Gkal = 1163 kVt·soat): 2748 / 1163 ≈ 2,36 Gkal. 3. Harorat juftligi xatoligi (MID '
+          'MI-004): Et = ±(0,5 + 3 · 3 / 20) = ±(0,5 + 0,45) = ±0,95 % (juda yuqori aniqlik!). '
+          'Taqqoslash: Agar Δθ = 20 K o‘rniga 4 K bo‘lganida edi, Et = ±(0,5 + 9/4) = ±2,75 % ga '
+          'chiqib, o‘lchov aniqligi deyarli 3 barobar yomonlashardi. 10.2-amaliy masala. ABT '
+          'avtomatikasi o‘rnatishning o‘zini oqlash muddati Sharti: 4 qavatli jamoat binosi bir '
+          'isitish mavsumida 400 Gkal issiqlik energiyasi sarflaydi. 1 Gkal issiqlik tarifi '
+          'shartli ravishda 350 000 so‘m deb olinsin. Binoning ITP siga ob-havoga bog‘liq '
+          'avtomatik boshqaruv tuguni (ABT) o‘rnatish xarajati 42 mln so‘m bo‘lib, u issiqlik '
+          'sarfini 20 % kamaytiradi. Oddiy o‘zini oqlash muddatini (SPB) hisoblang. Yechish: 1. '
+          'Mavsumiy issiqlik tejami: ΔQ = 400 · 0,20 = 80 Gkal/yil. 2. Yillik pul tejami: 80 · 350 '
+          '000 = 28 000 000 so‘m/yil (28 mln so‘m). 3. Oddiy o‘zini oqlash muddati: SPB = 42 / 28 '
+          '= 1,5 yil (1,5 isitish mavsumi!). Xulosa: ABT avtomatikasi va quvur izolyatsiyasi '
+          'O‘zbekiston sharoitida eng tez o‘zini oqlaydigan muhandislik yechimlaridir. 10-dars '
+          'bo‘yicha esda tuting Issiqlik hisoblagichi 3 qismdan iborat: oqim datchigi, juftlangan '
+          'harorat datchiklari (Pt500) va elektron kalkulyator. To‘g‘ri o‘lchov uchun 5DN/10DN '
+          'to‘g‘ri quvur uchastkalari, kirish filtri va yetarli Δθ (≥ 15–20 °C) bo‘lishi shart.',
+  'formulas': ['ish harorati θ1 = 75 °C',
+               'qaytish harorati θ2 = 55 °C (kt ≈ 1',
+               'asi: Q = 120 · 1',
+               'Gkal ga o‘tkazamiz (1 Gkal = 1163 kVt·soat): 2748 / 1163 ≈ 2',
+               'gi xatoligi (MID MI-004): Et = ±(0',
+               'Et = ±(0']},
+ {'chapter': '10-dars. Issiqlik energiyasini hisobga olish (EN 1434) va energiya tejamkorligi '
+             '(41-sahifa)',
+  'pages': (41, 41),
+  'text': 'ABT avtomatikasi va quvur izolyatsiyasi issiqlik energetikasida eng tez samara '
+          'beradigan tejamkorlik choralaridir. O‘zini tekshirish savollari: 1. Nega oqim '
+          'datchigining oldidan kamida 5DN–10DN to‘g‘ri quvur qoldiriladi? 2. Past-ΔT sindromi '
+          'issiqlik hisoblagichi aniqligi va nasos elektr sarfiga qanday ta’sir qiladi? 3. '
+          'Ob-havoga bog‘liq avtomatik boshqaruv (ABT) qaysi mavsumlarda eng ko‘p issiqlik '
+          'tejaydi?',
+  'formulas': []},
+ {'chapter': 'Yakuniy ilova — 10 ta darsning formulalar jadvali (42-sahifa)',
+  'pages': (42, 42),
+  'text': 'YAKUNIY ILOVA • TEZKOR MUHANDISLIK MA’LUMOTNOMASI 10 ta darsning yakuniy formulalar '
+          'jadvali va manbalar Maqsad: Butun kurs davomida o‘rganilgan eng muhim formulalar va '
+          'O‘zbekiston standartlarini bitta qulay ma’lumotnomada jamlash. A.1. Asosiy hisoblash '
+          'formulalari jamlanmasi Dars Tushuncha / Qonun Asosiy formula Asosiy SI birligi 1-dars '
+          'Ideal gaz holat tenglamasi p · V = m · R · T Pa, m³, kg, K 1-dars Absolyut bosim va '
+          'Kelvin pabs = pbar + port; T = t + 273,15 Pa (MPa), K 2-dars Termodinamika 1-qonuni q = '
+          'Δu + l; q = Δh + ltex kJ/kg 3-dars Karno maksimal FIK ηK = 1 − T2 / T1 o‘lchamsiz (%) '
+          '4-dars Nam bug‘ entalpiyasi hx = h′ + x · r kJ/kg 5-dars Furye qonuni (ko‘p qatlamli '
+          'devor) q = (t1 − t2) / Σ(δi / λi) W/m² 5-dars Silindrik quvur issiqlik oqimi ql = '
+          '2πλ(t1 − t2) / ln(d2/d1) W/m 6-dars Nyuton–Rixman va Stefan–Bolsman q = α·Δt; q = '
+          'ε·σ0·T⁴ W/m² 6-dars Umumiy issiqlik uzatish koeffitsiyenti k = 1 / (1/α1 + Σδi/λi + 1/ '
+          'α2) W/(m²·K) 7-dars IAA issiqlik balansi va yuzasi Q = G·cp·Δt = k·F·Δto‘rt W (kW), m² '
+          '8-dars Qozon FIK va yoqilg‘i sarfi ηq = 100 − Σqi; B = Qf / (Qi r·ηq) %, m³/s (kg/s) '
+          '9-dars Bino transmissiya issiqlik yo‘qotishi Qtr = Σ(Fi / R0i)·(tich − ttash)·n W (kW) '
+          '10- dars Issiqlik hisoblagichi energiyasi Q = V · kt · (θ1 − θ2) kVt·soat, GJ',
+  'formulas': ['l gaz holat tenglamasi p · V = m · R · T Pa',
+               'bsolyut bosim va Kelvin pabs = pbar + port; T = t + 273',
+               'simal FIK ηK = 1 − T2 / T1 o‘lchamsiz (%) 4-dars Nam bug‘ e',
+               'ntalpiyasi hx = h′ + x · r kJ/kg 5-dars Furye qonuni (ko‘p q',
+               'issiqlik balansi va yuzasi Q = G·cp·Δt = k·F·Δto‘rt W (kW',
+               'ik hisoblagichi energiyasi Q = V · kt · (θ1 − θ2) kVt·soat']},
+ {'chapter': "Yakuniy ilova — Asosiy adabiyotlar va O'zbekiston ShNQ standartlari (43-sahifa)",
+  'pages': (43, 43),
+  'text': 'A.2. Foydalanilgan asosiy adabiyotlar va O‘zbekiston standartlari Ushbu qo‘llanmadagi '
+          'barcha nazariy qoidalar, formulalar va jadvallar faqat tasdiqlangan manbalar va '
+          'amaldagi me’yoriy hujjatlar asosida tayyorlandi: 1. ShNQ 2.04.07-22 «Issiqlik '
+          'tarmoqlari» — O‘zbekiston Respublikasi Qurilish vazirining 10.11.2022 yildagi 198-son '
+          'buyrug‘i (Adliya vazirligi hisob №125). 2. ShNQ 2.01.18-24 «Binolar va inshootlarni '
+          'isitish, shamollatish va konditsiyalash uchun energiya sarfi normalari» — Qurilish va '
+          'uy-joy kommunal xo‘jaligi vazirining 14.01.2025 yildagi 01/2-4-son buyrug‘i (Adliya '
+          'vazirligi №330). 3. EN 1434 (1–6-qismlar, 2022–2025) va MID 2014/32/EU (VI-ilova, '
+          'MI-004) — Issiqlik energiyasi hisoblagichlari bo‘yicha xalqaro metrologiya standartlari '
+          '(o‘zbekcha ilmiy-texnik tarjima). 4. O. M. Rabinovich — Texnik termodinamikadan '
+          'masalalar to‘plami (4-nashr, 1969; 1–8-boblar o‘zbekcha ilmiy-texnik tarjimasi). 5. M. '
+          'A. Mixeyev, I. M. Mixeyeva — Issiqlik uzatish asoslari (2-nashr, 1977; 1–10-boblar '
+          'o‘zbekcha to‘liq tarjimasi). 6. Ye. A. Krasnoshchekov, A. S. Sukomel — Issiqlik '
+          'uzatishdan masalalar to‘plami (4-nashr, 1980; 1–12-boblar va 1–25-jadvallar o‘zbekcha '
+          'tarjimasi). 7. G. P. Pankratov — Issiqlik texnikasidan masalalar to‘plami (2-nashr, '
+          '1986; 1–6-boblar o‘zbekcha tarjimasi). 8. X. A. Alimov, N. M. Kurbanova — «Qozon '
+          'qurilmalari» fanidan kurs ishiga uslubiy ko‘rsatmalar (Toshkent: ToshDTU, 2022) hamda '
+          'S. L. Rivkin — Suv va suv bug‘ining termodinamik xossalari. 9. Ye. G. Malyavina — '
+          'Binolarning issiqlik yo‘qotishlari (AVOK-PRESS, 2007; o‘zbekcha tarjima) va '
+          'isitish-izolyatsiya bo‘yicha A1–A8 amaliy qo‘llanmalar. 10. Energetika sohasi atamalari '
+          'uch tilli lug‘ati (5 000 atama, RU–EN–UZ, Toshkent, 2026).',
+  'formulas': []}]
 
 SOLAR_HANDBOOK_CHUNKS: list[dict[str, object]] = [
     {
