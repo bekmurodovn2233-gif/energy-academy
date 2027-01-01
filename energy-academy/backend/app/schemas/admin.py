@@ -72,3 +72,49 @@ class AdminActionResponse(BaseModel):
     status: str
     user_id: UUID
     detail: str
+
+
+class AdminCertificateKpi(BaseModel):
+    total_issued: int
+    distinction_count: int
+    master_count: int
+    revoked_count: int
+    top_module: str | None = None
+
+
+class AdminCertificateRow(BaseModel):
+    id: UUID
+    serial_number: str
+    user_id: UUID
+    username: str
+    recipient_name: str
+    module_type: str
+    course_title_uz: str
+    score_pct: float
+    is_distinction: bool
+    is_master: bool
+    status: Literal["valid", "revoked"]
+    revoked_reason: str | None = None
+    issued_at: datetime
+
+
+class AdminCertificateListResponse(BaseModel):
+    kpi: AdminCertificateKpi
+    total: int
+    items: list[AdminCertificateRow]
+
+
+class AdminCertificateStatusUpdate(BaseModel):
+    status: Literal["valid", "revoked"]
+    reason: str | None = Field(default=None, max_length=500)
+
+
+class AdminCertificateIssueRequest(BaseModel):
+    user_id: UUID
+    module_type: Literal["thermal", "solar", "electrical", "audit", "master"]
+    score_pct: float = Field(..., ge=70.0, le=100.0)
+
+
+class AdminCertificateIssueResponse(BaseModel):
+    status: str
+    certificate: AdminCertificateRow

@@ -66,9 +66,21 @@ export interface OpenBookEntry {
   size_bytes: number;
 }
 
+export type AdminCertificateModule = 'thermal' | 'solar' | 'electrical' | 'audit' | 'master';
+export type AdminCertificateTier = 'standard' | 'distinction' | 'master';
+
+export interface AdminCertificateKpi {
+  total_issued: number;
+  distinction_count: number;
+  master_count: number;
+  revoked_count: number;
+  top_module?: string | null;
+}
+
 export interface AdminCertificateRow {
   id: string;
   serial_number: string;
+  user_id: string;
   username: string;
   recipient_name: string;
   module_type: string;
@@ -79,6 +91,12 @@ export interface AdminCertificateRow {
   status: 'valid' | 'revoked';
   revoked_reason?: string | null;
   issued_at: string;
+}
+
+export interface AdminCertificateListResponse {
+  kpi: AdminCertificateKpi;
+  total: number;
+  items: AdminCertificateRow[];
 }
 
 export interface AdminSupportTicketRow {
@@ -145,13 +163,37 @@ export const adminApi = {
   },
 
   async listCertificates(params?: {
-    module_type?: string;
-    cert_status?: string;
     q?: string;
-  }): Promise<{ total: number; items: AdminCertificateRow[] }> {
-    const { data } = await apiClient.get<{ total: number; items: AdminCertificateRow[] }>(
-      '/admin/certificates',
-      { params }
+    module_type?: string;
+    tier?: 'all' | 'standard' | 'distinction' | 'master';
+    status_filter?: 'all' | 'valid' | 'revoked';
+  }): Promise<AdminCertificateListResponse> {
+    const { data } = await apiClient.get<AdminCertificateListResponse>('/admin/certificates', {
+      params,
+    });
+    return data;
+  },
+
+  async fetchCertificatePreviewBlob(params: {
+    module_type: AdminCertificateModule;
+    tier: AdminCertificateTier;
+    format: 'png' | 'pdf';
+  }): Promise<Blob> {
+    const { data } = await apiClient.get<Blob>('/admin/certificates/preview', {
+      params,
+      responseType: 'blob',
+    });
+    return data;
+  },
+
+  async issueCertificate(payload: {
+    user_id: string;
+    module_type: AdminCertificateModule;
+    score_pct: number;
+  }): Promise<{ status: string; certificate: AdminCertificateRow }> {
+    const { data } = await apiClient.post<{ status: string; certificate: AdminCertificateRow }>(
+      '/admin/certificates/issue',
+      payload
     );
     return data;
   },

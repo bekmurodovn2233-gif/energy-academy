@@ -571,6 +571,7 @@ async def list_my_certificates(
 
 
 @router.get("/certificates/{serial}/verify", response_model=PublicVerifyResponse)
+@router.get("/certificates/verify/{serial}", response_model=PublicVerifyResponse)
 async def verify_certificate_public(
     serial: str,
     request: Request,

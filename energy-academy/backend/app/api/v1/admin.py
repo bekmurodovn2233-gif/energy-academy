@@ -8,16 +8,22 @@ from __future__ import annotations
 import csv
 import io
 import pathlib
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from typing import Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
-from fastapi.responses import StreamingResponse
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
+from fastapi.responses import Response, StreamingResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import func, or_, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.api.v1.certificates import (
+    DISTINCTION_SCORE_PCT,
+    _OFFICIAL_MODULE_TITLE_UZ,
+    _generate_next_serial,
+)
 from app.core.deps import get_db, require_roles
 from app.core.security import hash_password
 from app.db.open_books_catalog import OPEN_ACCESS_BOOKS_CATALOG
@@ -34,12 +40,22 @@ from app.models.core import (
 )
 from app.schemas.admin import (
     AdminActionResponse,
+    AdminCertificateIssueRequest,
+    AdminCertificateIssueResponse,
+    AdminCertificateKpi,
+    AdminCertificateListResponse,
+    AdminCertificateRow,
+    AdminCertificateStatusUpdate,
     AdminOverviewResponse,
     AdminResetPasswordRequest,
     AdminUserListResponse,
     AdminUserRow,
     AdminUserStatusUpdate,
     CourseCompletionStat,
+)
+from app.services.certificate_pdf import (
+    generate_certificate_pdf_bytes,
+    generate_certificate_png_bytes,
 )
 
 router = APIRouter(
@@ -368,11 +384,6 @@ async def get_open_books_status() -> dict:
     return {"total": len(books), "items": books}
 
 
-class AdminCertificateStatusUpdate(BaseModel):
-    status: Literal["valid", "revoked"]
-    reason: str | None = Field(default=None, max_length=500)
-
-
 class AdminUserFullNameUpdate(BaseModel):
     full_name: str = Field(..., min_length=2, max_length=150)
 
@@ -382,24 +393,131 @@ class AdminSupportTicketUpdate(BaseModel):
     admin_note: str | None = Field(default=None, max_length=500)
 
 
-@router.get("/certificates")
+@router.get("/certificates/preview")
+async def admin_preview_certificate(
+    request: Request,
+    module_type: Literal["thermal", "solar", "electrical", "audit", "master"] = Query(
+        default="thermal"
+    ),
+    tier: Literal["standard", "distinction", "master"] = Query(default="standard"),
+    format: Literal["png", "pdf"] = Query(default="png"),
+) -> Response:
+    """Render a live A4 Landscape sample certificate preview (150 DPI PNG or PDF)."""
+    is_master = module_type == "master" or tier == "master"
+    effective_module = "master" if is_master else module_type
+    if is_master:
+        is_distinction = True
+        score_pct = 98.0
+    elif tier == "distinction":
+        is_distinction = True
+        score_pct = 96.0
+    else:
+        is_distinction = False
+        score_pct = 86.0
+
+    serial_number = "EA-2027-X000"
+    course_title_uz = _OFFICIAL_MODULE_TITLE_UZ.get(
+        effective_module, _OFFICIAL_MODULE_TITLE_UZ["thermal"]
+    )
+    issued_at = datetime.now(timezone.utc)
+    base = str(request.base_url).rstrip("/")
+    qr_target_url = f"{base}/api/v1/certificates/verify/{serial_number}"
+
+    if format == "pdf":
+        pdf_bytes = generate_certificate_pdf_bytes(
+            serial_number=serial_number,
+            recipient_name="Namuna Talaba",
+            course_title_uz=course_title_uz,
+            score_pct=score_pct,
+            is_distinction=is_distinction,
+            is_master=is_master,
+            issued_at=issued_at,
+            qr_target_url=qr_target_url,
+        )
+        return Response(
+            content=pdf_bytes,
+            media_type="application/pdf",
+            headers={
+                "Content-Disposition": f'inline; filename="sample-{effective_module}-{tier}.pdf"',
+                "Cache-Control": "private, max-age=300",
+            },
+        )
+
+    png_bytes = generate_certificate_png_bytes(
+        serial_number=serial_number,
+        recipient_name="Namuna Talaba",
+        course_title_uz=course_title_uz,
+        score_pct=score_pct,
+        is_distinction=is_distinction,
+        is_master=is_master,
+        issued_at=issued_at,
+        qr_target_url=qr_target_url,
+        dpi=150,
+    )
+    return Response(
+        content=png_bytes,
+        media_type="image/png",
+        headers={
+            "Content-Disposition": f'inline; filename="sample-{effective_module}-{tier}.png"',
+            "Cache-Control": "private, max-age=300",
+        },
+    )
+
+
+@router.get("/certificates", response_model=AdminCertificateListResponse)
 async def admin_list_certificates(
+    q: str = Query(default="", max_length=120),
     module_type: str | None = Query(default=None),
+    tier: Literal["all", "standard", "distinction", "master"] = Query(default="all"),
+    status_filter: Literal["all", "valid", "revoked"] = Query(default="all"),
     cert_status: str | None = Query(default=None),
-    q: str | None = Query(default=None),
     db: AsyncSession = Depends(get_db),
-) -> dict:
-    """List all issued certificates with optional module, status, and search filters."""
+) -> AdminCertificateListResponse:
+    """Return Founder certificate KPIs and filtered registry of all issued certificates."""
+    all_certs = (await db.execute(select(Certificate))).scalars().all()
+    total_issued = len(all_certs)
+    distinction_count = sum(1 for c in all_certs if c.is_distinction)
+    master_count = sum(1 for c in all_certs if c.is_master)
+    revoked_count = sum(1 for c in all_certs if c.status == "revoked")
+
+    domain_counts = Counter(
+        c.module_type for c in all_certs if c.module_type in ("thermal", "solar", "electrical", "audit")
+    )
+    if domain_counts:
+        top_module = domain_counts.most_common(1)[0][0]
+    elif all_certs:
+        top_module = Counter(c.module_type for c in all_certs).most_common(1)[0][0]
+    else:
+        top_module = None
+
+    kpi = AdminCertificateKpi(
+        total_issued=total_issued,
+        distinction_count=distinction_count,
+        master_count=master_count,
+        revoked_count=revoked_count,
+        top_module=top_module,
+    )
+
     stmt = (
         select(Certificate, User.username)
         .join(User, User.id == Certificate.user_id)
         .order_by(Certificate.issued_at.desc())
     )
-    if module_type:
+    if module_type and module_type != "all":
         stmt = stmt.where(Certificate.module_type == module_type)
-    if cert_status:
-        stmt = stmt.where(Certificate.status == cert_status)
-    if q:
+
+    effective_status = status_filter if status_filter != "all" else (cert_status or "all")
+    if effective_status in ("valid", "revoked"):
+        stmt = stmt.where(Certificate.status == effective_status)
+
+    if tier == "master":
+        stmt = stmt.where(Certificate.is_master.is_(True))
+    elif tier == "distinction":
+        stmt = stmt.where(Certificate.is_distinction.is_(True), Certificate.is_master.is_(False))
+    elif tier == "standard":
+        stmt = stmt.where(Certificate.is_distinction.is_(False), Certificate.is_master.is_(False))
+
+    if q.strip():
         like = f"%{q.strip()}%"
         stmt = stmt.where(
             or_(
@@ -408,32 +526,34 @@ async def admin_list_certificates(
                 User.username.ilike(like),
             )
         )
+
     rows = (await db.execute(stmt)).all()
     items = [
-        {
-            "id": str(cert.id),
-            "serial_number": cert.serial_number,
-            "username": username,
-            "recipient_name": cert.recipient_name,
-            "module_type": cert.module_type,
-            "course_title_uz": cert.course_title_uz,
-            "score_pct": cert.score_pct,
-            "is_distinction": cert.is_distinction,
-            "is_master": cert.is_master,
-            "status": cert.status,
-            "revoked_reason": cert.revoked_reason,
-            "issued_at": cert.issued_at.isoformat(),
-        }
+        AdminCertificateRow(
+            id=cert.id,
+            serial_number=cert.serial_number,
+            user_id=cert.user_id,
+            username=username,
+            recipient_name=cert.recipient_name,
+            module_type=cert.module_type,
+            course_title_uz=cert.course_title_uz,
+            score_pct=cert.score_pct,
+            is_distinction=cert.is_distinction,
+            is_master=cert.is_master,
+            status="valid" if cert.status == "valid" else "revoked",
+            revoked_reason=cert.revoked_reason,
+            issued_at=cert.issued_at,
+        )
         for cert, username in rows
     ]
-    return {"total": len(items), "items": items}
+    return AdminCertificateListResponse(kpi=kpi, total=len(items), items=items)
 
 
 @router.get("/certificates/export.csv")
 async def admin_export_certificates_csv(
     db: AsyncSession = Depends(get_db),
 ) -> StreamingResponse:
-    """Export all issued certificates as UTF-8 CSV for Excel."""
+    """Export all issued certificates as formula-safe UTF-8 CSV with BOM for Excel."""
     rows = (
         await db.execute(
             select(Certificate, User.username)
@@ -458,15 +578,20 @@ async def admin_export_certificates_csv(
         ]
     )
     for cert, username in rows:
+        tier_label = (
+            "Master"
+            if cert.is_master
+            else ("Imtiyozli" if cert.is_distinction else "Standart")
+        )
         writer.writerow(
             [
-                cert.serial_number,
-                cert.recipient_name,
-                username,
-                cert.course_title_uz,
-                cert.module_type,
-                cert.score_pct,
-                "Imtiyozli" if cert.is_distinction else "Standart",
+                _csv_safe(cert.serial_number),
+                _csv_safe(cert.recipient_name),
+                _csv_safe(username),
+                _csv_safe(cert.course_title_uz),
+                _csv_safe(cert.module_type),
+                round(cert.score_pct, 2),
+                _csv_safe(tier_label),
                 "Haqiqiy" if cert.status == "valid" else "Bekor qilingan",
                 cert.issued_at.strftime("%d.%m.%Y"),
             ]
@@ -479,14 +604,99 @@ async def admin_export_certificates_csv(
     )
 
 
-@router.patch("/certificates/{cert_id}/status")
+@router.post(
+    "/certificates/issue",
+    response_model=AdminCertificateIssueResponse,
+    status_code=status.HTTP_201_CREATED,
+)
+async def admin_issue_certificate(
+    payload: AdminCertificateIssueRequest,
+    db: AsyncSession = Depends(get_db),
+) -> AdminCertificateIssueResponse:
+    """Manually issue an official certificate for a user with canonical serial numbering."""
+    user = (await db.execute(select(User).where(User.id == payload.user_id))).scalar_one_or_none()
+    if user is None:
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="Foydalanuvchi topilmadi",
+        )
+
+    existing = (
+        await db.execute(
+            select(Certificate).where(
+                Certificate.user_id == user.id,
+                Certificate.module_type == payload.module_type,
+            )
+        )
+    ).scalar_one_or_none()
+    if existing is not None:
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail=f"Ushbu foydalanuvchida «{payload.module_type}» bo‘yicha sertifikat allaqachon mavjud ({existing.serial_number})",
+        )
+
+    course_id: UUID | None = None
+    if payload.module_type != "master":
+        course = (
+            await db.execute(select(Course).where(Course.module_type == payload.module_type).limit(1))
+        ).scalar_one_or_none()
+        course_id = course.id if course is not None else None
+
+    now = datetime.now(timezone.utc)
+    serial = await _generate_next_serial(db, payload.module_type, now.year)
+    is_master = payload.module_type == "master"
+    is_distinction = payload.score_pct >= DISTINCTION_SCORE_PCT
+    official_title = _OFFICIAL_MODULE_TITLE_UZ.get(
+        payload.module_type, _OFFICIAL_MODULE_TITLE_UZ["thermal"]
+    )
+
+    cert = Certificate(
+        serial_number=serial,
+        user_id=user.id,
+        course_id=course_id,
+        module_type=payload.module_type,
+        recipient_name=user.full_name,
+        course_title_uz=official_title,
+        score_pct=round(payload.score_pct, 2),
+        is_distinction=is_distinction,
+        is_master=is_master,
+        status="valid",
+        issued_at=now,
+    )
+    db.add(cert)
+    await db.commit()
+    await db.refresh(cert)
+
+    return AdminCertificateIssueResponse(
+        status="issued",
+        certificate=AdminCertificateRow(
+            id=cert.id,
+            serial_number=cert.serial_number,
+            user_id=cert.user_id,
+            username=user.username,
+            recipient_name=cert.recipient_name,
+            module_type=cert.module_type,
+            course_title_uz=cert.course_title_uz,
+            score_pct=cert.score_pct,
+            is_distinction=cert.is_distinction,
+            is_master=cert.is_master,
+            status="valid",
+            revoked_reason=cert.revoked_reason,
+            issued_at=cert.issued_at,
+        ),
+    )
+
+
+@router.patch("/certificates/{certificate_id}/status")
 async def admin_update_certificate_status(
-    cert_id: UUID,
+    certificate_id: UUID,
     payload: AdminCertificateStatusUpdate,
     db: AsyncSession = Depends(get_db),
 ) -> dict:
     """Revoke or restore an issued certificate."""
-    cert = (await db.execute(select(Certificate).where(Certificate.id == cert_id))).scalar_one_or_none()
+    cert = (
+        await db.execute(select(Certificate).where(Certificate.id == certificate_id))
+    ).scalar_one_or_none()
     if cert is None:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Sertifikat topilmadi")
     cert.status = payload.status
