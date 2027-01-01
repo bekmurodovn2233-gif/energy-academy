@@ -170,32 +170,44 @@ export const ProfilePage: React.FC = () => {
         </p>
 
         {loadingCerts ? (
-          <p className="mt-4 text-xs text-slate-500">Sertifikatlar yuklanmoqda...</p>
+          <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">
+            Sertifikatlar yuklanmoqda...
+          </p>
         ) : certData && certData.certificates.length > 0 ? (
-          <div className="mt-4 space-y-3">
+          <div className="mt-4 grid gap-3">
             {certData.certificates.map((cert) => (
               <div
                 key={cert.id}
-                className={`rounded-xl border p-4 ${
+                className={`rounded-2xl border p-4 transition-shadow hover:shadow-md ${
                   cert.is_master
-                    ? 'border-amber-400/60 bg-slate-950 text-white'
-                    : 'border-slate-200 bg-slate-50/70 dark:border-slate-800 dark:bg-slate-950/60'
+                    ? 'border-amber-400/60 bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 text-white'
+                    : 'border-slate-200 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/60'
                 }`}
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
                     {cert.is_master ? (
-                      <Crown className="h-4 w-4 text-amber-400" />
+                      <Crown className="h-4 w-4 shrink-0 text-amber-400" />
                     ) : (
-                      <Award className="h-4 w-4 text-sky-500" />
+                      <Award className="h-4 w-4 shrink-0 text-sky-600 dark:text-sky-400" />
                     )}
-                    <span className="text-sm font-bold">{cert.course_title_uz}</span>
-                    <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[11px] font-semibold text-emerald-600 dark:text-emerald-400">
+                    <span
+                      className={`text-sm font-bold ${
+                        cert.is_master ? 'text-white' : 'text-slate-900 dark:text-white'
+                      }`}
+                    >
+                      {cert.course_title_uz}
+                    </span>
+                    <span className="rounded-full bg-emerald-500/15 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
                       {Math.round(cert.score_pct)}%
                       {cert.is_distinction ? ' • Imtiyozli' : ''}
                     </span>
                   </div>
-                  <span className="font-mono text-xs text-slate-500 dark:text-slate-400">
+                  <span
+                    className={`font-mono text-xs font-semibold tabular-nums ${
+                      cert.is_master ? 'text-amber-300' : 'text-slate-500 dark:text-slate-400'
+                    }`}
+                  >
                     {cert.serial_number}
                   </span>
                 </div>

@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -32,6 +31,7 @@ import {
 
 const STUDENT_USER: User = {
   id: '11111111-1111-1111-1111-111111111111',
+  username: 'azizbek_student',
   email: 'student@energyacademy.uz',
   full_name: 'Azizbek Karimov',
   role: 'student',
@@ -618,9 +618,10 @@ describe('AI Research Center (M5) — i18n, Guest Safety, 8 Sub-Sections & RBAC'
     await waitFor(() => expect(screen.queryByRole('link', { name: /Sign in/i })).not.toBeInTheDocument());
 
     // Click a Hero preset chip and verify input updates
-    const presetBtn = screen.getByRole('button', { name: new RegExp(HERO_DEFAULT_QUERY, 'i') });
+    const firstEnPreset = RESEARCH_CENTER_I18N.en.hero.presets[0];
+    const presetBtn = screen.getByRole('button', { name: firstEnPreset });
     await userEvent.click(presetBtn);
-    expect(screen.getByTestId('hero-research-input')).toHaveValue(HERO_DEFAULT_QUERY);
+    expect(screen.getByTestId('hero-research-input')).toHaveValue(firstEnPreset);
 
     // Tab 2: Load Formula & SI Sample, toggle checkboxes, trigger error path
     await userEvent.click(screen.getByRole('tab', { name: /RU→UZ Translation/i }));

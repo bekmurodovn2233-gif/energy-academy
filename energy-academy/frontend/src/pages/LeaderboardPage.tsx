@@ -71,7 +71,7 @@ export const LeaderboardPage: React.FC = () => {
         </div>
 
         {/* 5 Tabs */}
-        <div className="mt-6 flex flex-wrap gap-2">
+        <div className="mt-6 flex gap-2 overflow-x-auto pb-1 sm:flex-wrap sm:overflow-visible sm:pb-0">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const active = activeTab === tab.key;
@@ -80,7 +80,7 @@ export const LeaderboardPage: React.FC = () => {
                 key={tab.key}
                 type="button"
                 onClick={() => setActiveTab(tab.key)}
-                className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
+                className={`inline-flex shrink-0 items-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition ${
                   active
                     ? 'bg-sky-600 text-white shadow-sm'
                     : 'border border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-300 dark:hover:bg-slate-800'
@@ -121,7 +121,7 @@ export const LeaderboardPage: React.FC = () => {
       {!loading && !error && rows.length > 0 && (
         <div className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm dark:border-slate-800 dark:bg-slate-900/80">
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-sm">
+            <table className="w-full min-w-[540px] text-left text-sm">
               <thead className="border-b border-slate-200 bg-slate-50/80 text-xs uppercase tracking-wider text-slate-500 dark:border-slate-800 dark:bg-slate-950/60 dark:text-slate-400">
                 <tr>
                   <th className="px-5 py-3.5">O‘rin</th>
@@ -135,48 +135,52 @@ export const LeaderboardPage: React.FC = () => {
                 {rows.map((entry) => (
                   <tr
                     key={`${activeTab}-${entry.username}-${entry.rank}`}
-                    className="transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40"
+                    className={`transition hover:bg-slate-50/80 dark:hover:bg-slate-800/40 ${
+                      entry.rank === 1 ? 'bg-amber-500/[0.04] dark:bg-amber-500/[0.05]' : ''
+                    }`}
                   >
                     <td className="px-5 py-4 font-bold">
                       {entry.rank === 1 ? (
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/20 text-amber-500">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400">
                           <Crown className="h-4 w-4" />
                         </span>
                       ) : entry.rank === 2 ? (
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-300/30 text-slate-500 dark:text-slate-300">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-slate-300/40 text-slate-600 dark:bg-slate-700/60 dark:text-slate-300">
                           <Medal className="h-4 w-4" />
                         </span>
                       ) : entry.rank === 3 ? (
-                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500/20 text-orange-500">
+                        <span className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-orange-500/20 text-orange-600 dark:text-orange-400">
                           <Medal className="h-4 w-4" />
                         </span>
                       ) : (
-                        <span className="px-2 text-slate-600 dark:text-slate-400">#{entry.rank}</span>
+                        <span className="px-2 font-mono text-slate-600 tabular-nums dark:text-slate-400">
+                          #{entry.rank}
+                        </span>
                       )}
                     </td>
                     <td className="px-5 py-4">
                       <p className="font-semibold text-slate-900 dark:text-white">
                         {entry.full_name}
                       </p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">
+                      <p className="font-mono text-xs text-slate-500 dark:text-slate-400">
                         @{entry.username}
                       </p>
                     </td>
-                    <td className="px-5 py-4 font-bold text-emerald-600 dark:text-emerald-400">
+                    <td className="px-5 py-4 font-mono font-bold text-emerald-600 tabular-nums dark:text-emerald-400">
                       {Math.round(entry.score_pct)}%
                     </td>
-                    <td className="px-5 py-4 font-medium text-slate-700 dark:text-slate-300">
+                    <td className="px-5 py-4 font-medium text-slate-700 tabular-nums dark:text-slate-300">
                       {entry.certificates_count} ta
                     </td>
                     <td className="px-5 py-4">
                       <div className="flex flex-wrap gap-1.5">
                         {entry.has_master && (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-semibold text-amber-600 dark:text-amber-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-amber-500/20 px-2.5 py-0.5 text-xs font-semibold text-amber-700 dark:text-amber-300">
                             <Crown className="h-3 w-3" /> Master
                           </span>
                         )}
                         {entry.is_distinction ? (
-                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-600 dark:text-sky-300">
+                          <span className="inline-flex items-center gap-1 rounded-full bg-sky-500/15 px-2.5 py-0.5 text-xs font-semibold text-sky-700 dark:text-sky-300">
                             Imtiyozli
                           </span>
                         ) : (

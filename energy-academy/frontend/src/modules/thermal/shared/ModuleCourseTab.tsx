@@ -1,5 +1,10 @@
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import ReactMarkdown from 'react-markdown';
+import remarkGfm from 'remark-gfm';
+import remarkMath from 'remark-math';
+import rehypeKatex from 'rehype-katex';
+import 'katex/dist/katex.min.css';
 import {
   Award,
   BookOpen,
@@ -434,16 +439,107 @@ export const ModuleCourseTab: React.FC<ModuleCourseTabProps> = ({
                   ) : null}
                 </div>
 
-                {/* Lesson body */}
-                <div className="prose prose-slate dark:prose-invert max-w-none space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-                  {pickI18n(activeLesson.content_i18n)
-                    .split('\n\n')
-                    .filter((para) => para.trim().length > 0)
-                    .map((para, idx) => (
-                      <p key={idx} className="whitespace-pre-line">
-                        {para}
-                      </p>
-                    ))}
+                {/* Lesson body (Markdown + LaTeX / KaTeX, XSS-safe without rehype-raw) */}
+                <div className="lesson-markdown max-w-none space-y-3.5 text-[15px] leading-7 text-slate-700 dark:text-slate-300">
+                  <ReactMarkdown
+                    remarkPlugins={[remarkGfm, remarkMath]}
+                    rehypePlugins={[rehypeKatex]}
+                    components={{
+                      h1: ({ children }) => (
+                        <h1 className="mt-6 mb-3 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                          {children}
+                        </h1>
+                      ),
+                      h2: ({ children }) => (
+                        <h2 className="mt-6 mb-2.5 border-b border-slate-200 pb-1.5 text-lg font-bold tracking-tight text-slate-900 dark:border-slate-800 dark:text-white">
+                          {children}
+                        </h2>
+                      ),
+                      h3: ({ children }) => (
+                        <h3 className="mt-5 mb-2 text-base font-semibold text-slate-900 dark:text-amber-300">
+                          {children}
+                        </h3>
+                      ),
+                      h4: ({ children }) => (
+                        <h4 className="mt-4 mb-1.5 text-sm font-semibold uppercase tracking-wide text-slate-700 dark:text-slate-200">
+                          {children}
+                        </h4>
+                      ),
+                      p: ({ children }) => (
+                        <p className="leading-7 text-slate-700 dark:text-slate-300">{children}</p>
+                      ),
+                      strong: ({ children }) => (
+                        <strong className="font-semibold text-slate-900 dark:text-white">
+                          {children}
+                        </strong>
+                      ),
+                      ul: ({ children }) => (
+                        <ul className="my-2.5 list-disc space-y-1.5 pl-6 text-slate-700 marker:text-amber-500 dark:text-slate-300">
+                          {children}
+                        </ul>
+                      ),
+                      ol: ({ children }) => (
+                        <ol className="my-2.5 list-decimal space-y-1.5 pl-6 text-slate-700 marker:font-semibold marker:text-amber-600 dark:text-slate-300 dark:marker:text-amber-400">
+                          {children}
+                        </ol>
+                      ),
+                      li: ({ children }) => <li className="leading-7">{children}</li>,
+                      blockquote: ({ children }) => (
+                        <blockquote className="my-3 rounded-r-lg border-l-4 border-amber-500 bg-amber-50/70 px-4 py-2.5 text-sm text-slate-800 dark:bg-amber-500/10 dark:text-slate-200">
+                          {children}
+                        </blockquote>
+                      ),
+                      table: ({ children }) => (
+                        <div className="my-4 overflow-x-auto rounded-lg border border-slate-200 dark:border-slate-800">
+                          <table className="min-w-full divide-y divide-slate-200 text-left text-xs dark:divide-slate-800">
+                            {children}
+                          </table>
+                        </div>
+                      ),
+                      thead: ({ children }) => (
+                        <thead className="bg-slate-100 text-slate-700 dark:bg-slate-800/80 dark:text-slate-200">
+                          {children}
+                        </thead>
+                      ),
+                      th: ({ children }) => (
+                        <th className="px-3.5 py-2.5 font-semibold whitespace-nowrap">{children}</th>
+                      ),
+                      td: ({ children }) => (
+                        <td className="border-t border-slate-100 px-3.5 py-2 text-slate-700 dark:border-slate-800/80 dark:text-slate-300">
+                          {children}
+                        </td>
+                      ),
+                      code: ({ className, children, ...props }) => {
+                        const isBlock = Boolean(className?.includes('language-'));
+                        if (isBlock) {
+                          return (
+                            <code
+                              className={`block overflow-x-auto rounded-lg bg-slate-900 p-3.5 font-mono text-xs text-cyan-200 dark:bg-slate-950 ${className ?? ''}`}
+                              {...props}
+                            >
+                              {children}
+                            </code>
+                          );
+                        }
+                        return (
+                          <code
+                            className="rounded bg-slate-100 px-1.5 py-0.5 font-mono text-[13px] text-amber-800 dark:bg-slate-800 dark:text-amber-300"
+                            {...props}
+                          >
+                            {children}
+                          </code>
+                        );
+                      },
+                      pre: ({ children }) => (
+                        <pre className="my-3 overflow-x-auto rounded-lg bg-slate-900 p-0 dark:bg-slate-950">
+                          {children}
+                        </pre>
+                      ),
+                      hr: () => <hr className="my-5 border-slate-200 dark:border-slate-800" />,
+                    }}
+                  >
+                    {pickI18n(activeLesson.content_i18n)}
+                  </ReactMarkdown>
                 </div>
 
                 {/* Key Formulas */}

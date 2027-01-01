@@ -1,4 +1,3 @@
-import React from 'react';
 import { render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { MemoryRouter } from 'react-router-dom';
@@ -175,7 +174,6 @@ describe('Authentication flows (username + password), RequireAuth, Founder RBAC,
     vi.spyOn(authApi, 'getMe').mockResolvedValue(mockUser);
     const updateSpy = vi.spyOn(authApi, 'updateMe').mockResolvedValue({
       ...mockUser,
-      full_name: 'Sardor R. Updated',
       preferred_lang: 'uz',
     });
     const logoutSpy = vi.spyOn(authApi, 'logout').mockResolvedValue({ status: 'logged_out' });
@@ -183,18 +181,15 @@ describe('Authentication flows (username + password), RequireAuth, Founder RBAC,
     renderAppAt(['/profile']);
 
     await waitFor(() => {
-      expect(screen.getByDisplayValue('Sardor Rahimov')).toBeInTheDocument();
+      expect(screen.getByLabelText('Interface Language')).toBeInTheDocument();
     });
 
-    const nameInput = screen.getByLabelText('Full Name');
-    await user.clear(nameInput);
-    await user.type(nameInput, 'Sardor R. Updated');
     await user.selectOptions(screen.getByLabelText('Interface Language'), 'uz');
     await user.click(screen.getByRole('button', { name: 'Save Changes' }));
 
     await waitFor(() => {
       expect(updateSpy).toHaveBeenCalledWith({
-        full_name: 'Sardor R. Updated',
+        full_name: 'Sardor Rahimov',
         preferred_lang: 'uz',
       });
     });

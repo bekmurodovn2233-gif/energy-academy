@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "vite build",
     "preview": "vite preview",
-    "typecheck": "tsc --noEmit",
+    "typecheck": "tsc -b --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage"
   },
@@ -15,12 +15,17 @@
     "@react-three/drei": "^10.7.9",
     "@react-three/fiber": "^9.8.2",
     "axios": "^1.7.9",
+    "katex": "^0.19.8",
     "lucide-react": "^1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-is": "19.3.1",
+    "react-markdown": "^10.1.0",
     "react-router-dom": "^7.18.8",
     "recharts": "^3.11.3",
+    "rehype-katex": "^7.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-math": "^6.0.0",
     "three": "^0.188.0"
   },
   "devDependencies": {

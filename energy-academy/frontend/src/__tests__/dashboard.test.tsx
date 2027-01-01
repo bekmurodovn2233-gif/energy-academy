@@ -16,6 +16,7 @@ import { THEME_STORAGE_KEY } from '../context/ThemeContext';
 
 const mockStudent: User = {
   id: '22222222-2222-2222-2222-222222222222',
+  username: 'aziza_karimova',
   email: 'student@energyacademy.uz',
   full_name: 'Aziza Karimova',
   role: 'student',
@@ -217,19 +218,21 @@ describe('HomePage, DashboardPage, ThemeContext, Navigation & UI Design System',
     consoleSpy.mockRestore();
   });
 
-  it('renders all 6 engineering module routes cleanly via AppRoutes', () => {
+  it('renders all 6 engineering module routes cleanly via AppRoutes', async () => {
     const moduleRoutes: Array<[string, string]> = [
       ['/modules/thermal', 'Issiqlik energetikasi'],
       ['/modules/solar', 'Quyosh energetikasi'],
       ['/modules/electrical', 'Elektr energetikasi'],
-      ['/modules/audit', 'Energetik audit'],
+      ['/modules/audit', 'Energiya auditi'],
       ['/lab3d', 'Interaktiv 3D Laboratoriya'],
       ['/ai-tutor', 'AI Muhandislik Yordamchisi'],
     ];
 
     for (const [route, expectedHeading] of moduleRoutes) {
       const { unmount } = renderAppAt([route]);
-      expect(screen.getByRole('heading', { name: expectedHeading })).toBeInTheDocument();
+      expect(
+        await screen.findByRole('heading', { level: 1, name: expectedHeading }, { timeout: 4000 })
+      ).toBeInTheDocument();
       unmount();
     }
   });

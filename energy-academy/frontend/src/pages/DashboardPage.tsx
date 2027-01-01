@@ -156,10 +156,10 @@ export const DashboardPage: React.FC = () => {
   return (
     <div className="space-y-6 pb-8">
       {/* Greeting Header */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-slate-200 bg-white/95 p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/90">
-        <div>
+      <div className="flex flex-col justify-between gap-4 rounded-2xl border border-slate-200 bg-white/95 p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/90 sm:flex-row sm:items-center sm:p-6">
+        <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-2xl font-bold text-slate-900 dark:text-white">
+            <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white sm:text-2xl">
               {t.dashboard.welcomeBack}, {user?.full_name ?? t.common.guest}
             </h1>
             {user && (
@@ -173,12 +173,20 @@ export const DashboardPage: React.FC = () => {
           </p>
         </div>
 
-        <Link
-          to="/profile"
-          className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:border-amber-500/50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
-        >
-          {t.nav.profile}
-        </Link>
+        <div className="flex flex-wrap items-center gap-2">
+          <Link
+            to="/leaderboard"
+            className="rounded-xl border border-amber-500/30 bg-amber-500/10 px-3.5 py-2 text-xs font-semibold text-amber-700 transition-colors hover:bg-amber-500/20 dark:text-amber-300 sm:text-sm"
+          >
+            Leaderboard
+          </Link>
+          <Link
+            to="/profile"
+            className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-amber-500/50 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:bg-slate-700/80 sm:text-sm"
+          >
+            {t.nav.profile}
+          </Link>
+        </div>
       </div>
 
       {/* KPI Summary Cards */}

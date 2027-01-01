@@ -52,9 +52,10 @@ const LAB_COMPONENTS: Record<LabType, string[]> = {
  * field so external or partial API payloads can never introduce NaN into sliders or physics.
  */
 function mergeTypedParams<T extends object>(defaults: T, incoming: Record<string, unknown>): T {
-  const result: Record<string, unknown> = { ...defaults };
-  for (const key of Object.keys(defaults)) {
-    const defaultVal = (defaults as Record<string, unknown>)[key];
+  const defaultsRecord = defaults as Record<string, unknown>;
+  const result: Record<string, unknown> = { ...defaultsRecord };
+  for (const key of Object.keys(defaultsRecord)) {
+    const defaultVal = defaultsRecord[key];
     const candidate = incoming[key];
     if (typeof defaultVal === 'number' && typeof candidate === 'number' && Number.isFinite(candidate)) {
       result[key] = candidate;

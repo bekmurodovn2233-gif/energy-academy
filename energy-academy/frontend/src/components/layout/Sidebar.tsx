@@ -90,7 +90,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, onO
 
   const renderSection = (title: string, items: NavItem[]) => (
     <div className="space-y-1">
-      <p className="px-3 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
+      <p className="px-3 pb-0.5 text-[11px] font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500">
         {title}
       </p>
       {items.map((item) => (
@@ -100,9 +100,9 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, onO
           end={item.end}
           onClick={onCloseMobile}
           className={({ isActive }) =>
-            `flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium transition-colors ${
+            `flex items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium transition-all ${
               isActive
-                ? 'bg-amber-500/15 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
+                ? 'bg-amber-500/15 text-amber-700 ring-1 ring-amber-500/30 dark:bg-amber-500/15 dark:text-amber-300'
                 : 'text-slate-600 hover:bg-slate-100 hover:text-slate-900 dark:text-slate-300 dark:hover:bg-slate-800/80 dark:hover:text-white'
             }`
           }

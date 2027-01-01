@@ -148,60 +148,95 @@ export const VerifyCertificatePage: React.FC = () => {
             </span>
           </div>
 
-          <div className="mt-6 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Ishtirokchi
-              </p>
-              <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                {result.recipient_name}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Yo‘nalish / Kurs
-              </p>
-              <p className="mt-1 text-lg font-bold text-slate-900 dark:text-white">
-                {result.course_title_uz}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Yakuniy natija
-              </p>
-              <p className="mt-1 text-lg font-bold text-emerald-600 dark:text-emerald-400">
-                {result.score_pct != null ? `${Math.round(result.score_pct)}%` : '—'}
-                {result.is_distinction ? ' (Imtiyozli)' : ''}
-              </p>
-            </div>
-            <div className="rounded-2xl border border-slate-200/70 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/50">
-              <p className="text-xs font-medium uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                Seriya raqami va sana
-              </p>
-              <p className="mt-1 font-mono text-base font-bold text-slate-900 dark:text-white">
-                {result.serial_number} • {formatUzDate(result.issued_at)}
-              </p>
-            </div>
+          <div className="mt-6 grid gap-3.5 sm:grid-cols-2">
+            {[
+              {
+                label: 'Ishtirokchi',
+                value: result.recipient_name,
+                valueClass: result.is_master
+                  ? 'text-lg font-bold text-white'
+                  : 'text-lg font-bold text-slate-900 dark:text-white',
+              },
+              {
+                label: 'Yo‘nalish / Kurs',
+                value: result.course_title_uz,
+                valueClass: result.is_master
+                  ? 'text-lg font-bold text-white'
+                  : 'text-lg font-bold text-slate-900 dark:text-white',
+              },
+              {
+                label: 'Yakuniy natija',
+                value: `${result.score_pct != null ? `${Math.round(result.score_pct)}%` : '—'}${result.is_distinction ? ' (Imtiyozli)' : ''}`,
+                valueClass: result.is_master
+                  ? 'text-lg font-bold text-emerald-400 tabular-nums'
+                  : 'text-lg font-bold text-emerald-600 tabular-nums dark:text-emerald-400',
+              },
+              {
+                label: 'Seriya raqami va sana',
+                value: `${result.serial_number} • ${formatUzDate(result.issued_at)}`,
+                valueClass: result.is_master
+                  ? 'font-mono text-base font-bold text-amber-300 tabular-nums'
+                  : 'font-mono text-base font-bold text-slate-900 tabular-nums dark:text-white',
+              },
+            ].map((field) => (
+              <div
+                key={field.label}
+                className={`rounded-2xl border p-4 ${
+                  result.is_master
+                    ? 'border-amber-500/25 bg-white/5'
+                    : 'border-slate-200/80 bg-slate-50/80 dark:border-slate-800 dark:bg-slate-950/60'
+                }`}
+              >
+                <p
+                  className={`text-xs font-medium uppercase tracking-wider ${
+                    result.is_master ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'
+                  }`}
+                >
+                  {field.label}
+                </p>
+                <p className={`mt-1 ${field.valueClass}`}>{field.value}</p>
+              </div>
+            ))}
           </div>
 
-          <div className="mt-6 overflow-hidden rounded-2xl border border-slate-200/80 bg-slate-100/60 shadow-lg dark:border-slate-800 dark:bg-slate-950/60">
+          <div
+            className={`mt-6 overflow-hidden rounded-2xl border shadow-lg ${
+              result.is_master
+                ? 'border-amber-500/30 bg-slate-950'
+                : 'border-slate-200/80 bg-slate-100/60 dark:border-slate-800 dark:bg-slate-950/60'
+            }`}
+          >
             <img
               src={resolveCertificateImageUrl(result.serial_number)}
               alt={`Energy Academy UZ — ${result.serial_number}`}
-              className="w-full h-auto block"
+              className="block h-auto w-full"
               loading="eager"
             />
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-slate-200/60 pt-5 dark:border-slate-800">
-            <p className="text-xs text-slate-500 dark:text-slate-400">
-              Beruvchi tashkilot: <strong className="text-slate-700 dark:text-slate-200">Energy Academy UZ</strong> • Asoschi: Bekmurodov Nurmuhammad
+          <div
+            className={`mt-6 flex flex-wrap items-center justify-between gap-3 border-t pt-5 ${
+              result.is_master ? 'border-slate-800' : 'border-slate-200/60 dark:border-slate-800'
+            }`}
+          >
+            <p
+              className={`text-xs ${
+                result.is_master ? 'text-slate-300' : 'text-slate-500 dark:text-slate-400'
+              }`}
+            >
+              Beruvchi tashkilot:{' '}
+              <strong
+                className={result.is_master ? 'text-white' : 'text-slate-700 dark:text-slate-200'}
+              >
+                Energy Academy UZ
+              </strong>{' '}
+              • Asoschi: Bekmurodov Nurmuhammad
             </p>
             <a
               href={resolveCertificatePdfUrl(result.serial_number, result.pdf_url)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-sky-500 sm:w-auto"
             >
               <Download className="h-4 w-4" />
               Rasmiy A4 PDF yuklab olish

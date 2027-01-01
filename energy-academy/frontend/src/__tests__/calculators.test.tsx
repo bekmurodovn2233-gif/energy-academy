@@ -29,6 +29,7 @@ vi.mock('recharts', async () => {
 
 const MOCK_USER: authApiModule.User = {
   id: 'u-1',
+  username: 'azizbek_eng',
   email: 'engineer@eea.uz',
   full_name: 'Azizbek Engineer',
   role: 'engineer',
@@ -83,13 +84,6 @@ const MOCK_THERMAL_RESPONSE: calculatorsApiModule.ThermalCalcResponse = {
       { name: 'Condenser Rejection', power_mw: 245.1, share_pct: 56.5 },
     ],
   },
-};
-
-const MOCK_SOLAR_REGIONS: calculatorsApiModule.SolarRegionsResponse = {
-  regions: [
-    { code: 'tashkent', name_i18n: { uz: 'Toshkent', ru: 'Ташкент', en: 'Tashkent' }, psh: 4.85, optimal_tilt_deg: 35 },
-    { code: 'bukhara', name_i18n: { uz: 'Buxoro', ru: 'Бухара', en: 'Bukhara' }, psh: 5.35, optimal_tilt_deg: 34 },
-  ],
 };
 
 const MOCK_SOLAR_RESPONSE: calculatorsApiModule.SolarCalcResponse = {

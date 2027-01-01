@@ -40,6 +40,7 @@ vi.mock('@react-three/drei', () => ({
 
 const MOCK_USER: User = {
   id: '22222222-2222-2222-2222-222222222222',
+  username: 'azizbek_karimov',
   email: 'student@energyacademy.uz',
   full_name: 'Azizbek Karimov',
   role: 'student',
@@ -67,8 +68,11 @@ describe('Suite A: 3D Lab Pure-TS Physics Kernels', () => {
     expect(nominal.thermalGlowIntensity).toBeLessThanOrEqual(1);
     expect(nominal.status).toBe('normal');
 
-    // First Law energy balance: Q_boiler = P_e + Q_cond
-    expect(nominal.shaftPowerMw + nominal.condenserLoadMw).toBeCloseTo(nominal.boilerHeatRateMw, 1);
+    // First Law energy balance: Q_boiler = W_cycle + Q_cond (with mechGenEff = 0.965)
+    expect(nominal.shaftPowerMw / 0.965 + nominal.condenserLoadMw).toBeCloseTo(
+      nominal.boilerHeatRateMw,
+      1
+    );
 
     // Higher pressure and steam temperature strictly increase efficiency & power, lower b_e
     const low = computeThermalLab({

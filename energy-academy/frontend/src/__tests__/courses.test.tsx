@@ -13,6 +13,7 @@ import { ModuleCourseTab } from '../modules/thermal/shared/ModuleCourseTab';
 
 const MOCK_USER: authApiModule.User = {
   id: 'u-2',
+  username: 'dilshod_student',
   email: 'student@eea.uz',
   full_name: 'Dilshod Student',
   role: 'student',
