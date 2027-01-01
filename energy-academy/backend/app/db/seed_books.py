@@ -1976,112 +1976,600 @@ SOLAR_HANDBOOK_CHUNKS: list[dict[str, object]] = [{'chapter': "So'zboshi va qo'l
           'IEC 60269-6, PUE.',
   'formulas': []}]
 
-ELECTRICAL_HANDBOOK_CHUNKS: list[dict[str, object]] = [
-    {
-        "chapter": "1-dars. Elektr energiya tizimi, kuchlanish pog‘onalari va PUE ishonchlilik toifalari",
-        "pages": (3, 5),
-        "text": (
-            "Elektr energiya tizimi (EET) 4 bo‘g‘indan iborat: Generatsiya (6–24 kV) → Magistral tarmoq (110/220/500 kV) → Taqsimlash tarmog‘i (35/10/6/0,4 kV) → Iste’molchi (220/230 V va 380/400 V, 50 Hz). "
-            "Kuchlanishni 10 marta oshirish tokni 10 marta va issiqlik isrofini (I²·R) 100 marta kamaytiradi. "
-            "PUE bo‘yicha ishonchlilik toifalari: I-toifa (2 mustaqil manba + AVR; alohida guruhga 3-manba — UPS/dizel), II-toifa (2 manba, qo‘lda o‘tkazish), III-toifa (1 manba, uzilish ≤ 24 soat)."
-        ),
-        "formulas": ["P = U·I", "ΔP = I²·R"],
-    },
-    {
-        "chapter": "2-dars. Elektr kattaliklari, Om qonuni va uch fazali zanjirlar (Y / Δ)",
-        "pages": (6, 8),
-        "text": (
-            "Om qonuni I = U/R; o‘tkazgich qarshiligi R = ρ·l/S (mis ρ_Cu = 0,018–0,020, alyuminiy ρ_Al = 0,029–0,031 Ω·mm²/m). "
-            "Uch fazali tizimda (120° fazaviy siljish): Yulduz (Y) da U_lin = √3·U_f (380/220 V), I_lin = I_f; Uchburchak (Δ) da U_lin = U_f, I_lin = √3·I_f. "
-            "3 fazali yuklama toki: I_3f = P / (√3 · U_lin · cos φ) (100 kW, 380 V, cos φ = 0,85 da I ≈ 178,7 A)."
-        ),
-        "formulas": ["I = U/R", "R = ρ·l/S", "U_lin = √3·U_f", "I_3f = P/(√3·U_lin·cos φ)"],
-    },
-    {
-        "chapter": "3-dars. Aktiv, reaktiv va to‘la quvvat (S/P/Q) hamda reaktiv quvvatni kompensatsiyalash (UKRM)",
-        "pages": (9, 11),
-        "text": (
-            "Quvvat uchburchagi: S = √(P² + Q²) (kVA), P = S·cos φ (kW), Q = S·sin φ = P·tan φ (kVAr). "
-            "Reaktiv quvvat (Q) elektr dvigatellar va transformatorlarda magnit maydon yaratadi, lekin tarmoqni yuklaydi va isrofni oshiradi. "
-            "UKRM kondensator quvvati: Q_k = P·(tan φ_1 − tan φ_2) (400 kW korxonada cos φ ni 0,75 dan 0,95 ga ko‘tarish uchun Q_k = 221,2 kVAr kerak, bu transformatorni 112 kVA ga bo‘shatadi). "
-            "NavDKTU reaktiv balans sharti: ΣQ_G + ΣQ_kq ≥ ΣQ_yuk + ΣΔQ_tr + ΣΔQ_lin + Q_zax."
-        ),
-        "formulas": ["S = √(P² + Q²)", "Q_k = P·(tan φ_1 - tan φ_2)", "ΣQ_G + ΣQ_kq ≥ ΣQ_yuk + ΣΔQ_tr + ΣΔQ_lin + Q_zax"],
-    },
-    {
-        "chapter": "4-dars. Elektr stansiyalari, yuklama grafiklari va tarmoq konfiguratsiyalari",
-        "pages": (12, 14),
-        "text": (
-            "Generatsiya turlari: IES/BGQ (55–60% FIK, bazaviy yuklama), GES (1–2 daqiqada ishga tushib kechki 18:00–21:00 cho‘qqini qoplaydi), QES/ShES + BESS. "
-            "Yuklama ko‘rsatkichlari: to‘ldirish koeffitsiyenti k_to‘l = P_o‘rt / P_max, maksimal yuklamadan foydalanish soatlari T_max = W_yil / P_max. "
-            "Tarmoq sxemalari: Radial, Magistral va Halqasimon (ikki tomonlama ta’minot). "
-            "Nominal kuchlanishni tanlash (Still formulasi): U_nom = 4,34 · √(L + 16·P) (25 MW, 45 km → 91,6 kV → 110 kV)."
-        ),
-        "formulas": ["k_to‘l = P_o‘rt/P_max", "T_max = W_yil/P_max", "U_nom = 4,34·√(L + 16·P)"],
-    },
-    {
-        "chapter": "5-dars. Kuch transformatorlari, pasport parametrlari va N−1 zaxiralash",
-        "pages": (15, 17),
-        "text": (
-            "Kuch transformatorlari FIK 98,5–99,5%. Pasport parametrlari: salt ishlash isrofi ΔP_0 (magnit o‘zakda, 8 760 soat o‘zgarmas), qisqa tutashuv isrofi ΔP_q (chulg‘amda, yuklama kvadratiga proporsional), qisqa tutashuv kuchlanishi u_k% (0,4 kV da 4,5–6%, 110 kV da 10,5%). "
-            "I va II-toifa iste’molchilar uchun 2 ta bir xil transformator qo‘yiladi (N−1 qoidasi): bittasi o‘chganda ikkinchisi 40% avariya ortiqcha yuklamasini (kuniga 6 soatgacha) ko‘tarishi uchun S_nom ≥ S_max / 1,4 bo‘lishi shart."
-        ),
-        "formulas": ["S_nom ≥ S_max / 1,4", "ΔP_tr = ΔP_0 + ΔP_q·(S/S_nom)²"],
-    },
-    {
-        "chapter": "6-dars. Havo (EUL) va kabel (XLPE) liniyalari hamda kesim tanlashning 4 mezoni",
-        "pages": (18, 19),
-        "text": (
-            "Havo liniyasi (EUL — AS po‘lat-alyuminiy sim) arzon va ta’miri oson; Kabel liniyasi (KL — tikilgan polietilen XLPE) shaharlarda qo‘llaniladi va 2–4 barobar qimmat. "
-            "PUE bo‘yicha kesim tanlashning 4 mezoni: 1) Iqtisodiy tok zichligi F_iqt = I_norm / j_iqt (alyuminiy/AS uchun 1,0–1,1 A/mm²); 2) Avariya rejimida qizish I_av ≤ I_rux (+70 °C); 3) Toj razryadi (korona: 110 kV ≥ AS-70, 220 kV ≥ AS-240); 4) Ruxsat etilgan kuchlanish yo‘qotishi ΔU%."
-        ),
-        "formulas": ["F_iqt = I_norm / j_iqt", "I_av ≤ I_rux"],
-    },
-    {
-        "chapter": "7-dars. Kuchlanish yo‘qotishi, RPN/PBV rostlash va GOST 32144-2013 elektr sifati",
-        "pages": (20, 21),
-        "text": (
-            "Kuchlanish yo‘qotishi: ΔU = (P·R + Q·X) / U_nom (kV). "
-            "GOST 32144-2013 me’yorlari: 0,4 kV da normal og‘ish ±5%, chegaraviy ±10%; 110 kV da normal ≤ 5–10%, avariya ≤ 15%; chastota 50 Hz ±0,2 Hz (95% vaqt) va ±0,4 Hz (100% vaqt). "
-            "Kuchlanishni rostlash: RPN (yuklama ostida avtomatik, ±9×1,78% = ±16%), PBV (uzilgan holatda qo‘lda, ±2×2,5% = ±5%) va UKRM (reaktiv quvvatni joyida kompensatsiyalash)."
-        ),
-        "formulas": ["ΔU = (P·R + Q·X) / U_nom", "ΔU% = (ΔU / U_nom)·100%"],
-    },
-    {
-        "chapter": "8-dars. Elektr tarmoqlarida quvvat va energiya isroflari hamda τ metodi",
-        "pages": (22, 23),
-        "text": (
-            "O‘zbekiston elektr tarmoqlarida o‘rtacha texnik isrof 10–13%. "
-            "Liniyada maksimal quvvat isrofi: ΔP_lin = (P² + Q²) / U² · R. "
-            "Transformatorlarda: ΔP_tr = n·ΔP_0 + (1/n)·ΔP_q·(S_max/S_nom)². "
-            "Maksimal isroflar vaqti: τ = (0,124 + T_max / 10000)² · 8760 (soat/yil). "
-            "Yillik energiya isrofi: ΔW_yil = ΔP_lin·τ + n·ΔP_0·8760 + ΔP_yuk,tr·τ."
-        ),
-        "formulas": ["ΔP_lin = (P² + Q²)/U² · R", "τ = (0,124 + T_max/10000)² · 8760", "ΔW_yil = ΔP_lin·τ + n·ΔP_0·8760 + ΔP_yuk,tr·τ"],
-    },
-    {
-        "chapter": "9-dars. Qisqa tutashuv toklari, rele himoyasi (RZA), UZO va elektr xavfsizligi (PTB)",
-        "pages": (24, 25),
-        "text": (
-            "Qisqa tutashuv turlari: 3 fazali K^(3) (eng og‘ir hisobiy), 2 fazali K^(2) va 1 fazali yerga K^(1) (tarmoqda 70–80%). "
-            "Toklar: I_q^(3) = U_o‘rt / (√3 · Z_Σ), zarba toki i_zarb = √2 · k_zarb · I_q^(3). "
-            "RZA 4 talabi: Selektivlik, Tezkorlik, Sezgirlik, Ishonchlilik. "
-            "Himoya apparatlari: MCB/MCCB avtomatlar, UZO (30 mA / 0,04 s; AC > 50 mA hayot uchun xavfli), Vakuumli va SF₆ o‘chirgichlar. "
-            "Yerga ulash qarshiligi R_PE ≤ 4 Ω; PTB 5 oltin qoidasi (uzish, bloklash, kuchlanish yo‘qligini tekshirish, yerga ulash, to‘siq/plakat)."
-        ),
-        "formulas": ["I_q^(3) = U_o‘rt/(√3·Z_Σ)", "i_zarb = √2·k_zarb·I_q^(3)", "R_PE ≤ 4 Ω"],
-    },
-    {
-        "chapter": "10-dars. Texnik-iqtisodiy taqqoslash (Z) va zamonaviy Smart Grid (IEC 61850)",
-        "pages": (26, 27),
-        "text": (
-            "Tarmoq variantlarini solishtirishda yillik keltirilgan xarajatlar mezoni ishlatiladi: Z = 0,12·K + C_am + ΔW_yil·β (eng kichik Z ga ega variant optimal). "
-            "Smart Grid 4 tayanchi: 1) ASKUE (ikki tomonlama aqlli hisoblagichlar); 2) SCADA / EMS real vaqt dispecherlik boshqaruvi; 3) Taqsimlangan generatsiya (QES/FES + BESS); 4) Raqamli nimstansiya (IEC 61850 — optik tolali GOOSE va Sampled Values xabarlari)."
-        ),
-        "formulas": ["Z = 0,12·K + C_am + ΔW_yil·β"],
-    },
-]
-
+ELECTRICAL_HANDBOOK_CHUNKS: list[dict[str, object]] = [{'chapter': 'So‘zboshi va qo‘llanmadan foydalanish tartibi (4-kitob: Elektr energetikasi)',
+  'pages': (2, 2),
+  'text': 'So‘zboshi va qo‘llanmadan foydalanish tartibi Ushbu o‘quv qo‘llanma elektr energetikasi sohasini '
+          'noldan boshlab o‘rganmoqchi bo‘lgan talabalar va boshlovchi energetika muhandislari uchun '
+          'mo‘ljallangan. Kitobda murakkab matematik isbotlar o‘rniga har bir muhandis amaliyotda kundalik '
+          'duch keladigan asosiy qonunlar, aniq formulalar, tarmoq sxemalari va real hisob-kitob namunalari '
+          'sodda tilda jamlangan. Qo‘llanma sizning arxivingizdagi NavDKTU «Elektr tarmoqlari va tizimlari» '
+          'uslubiy ko‘rsatmasi (2026), PUE (Elektr qurilmalarini tuzish qoidalari) hamda GOST 32144-2013 '
+          '(elektr energiyasi sifati) standartlari asosida tayyorlandi. Mundarija 1-dars Elektr energetikasi '
+          'nima? Tizim tuzilmasi va kuchlanish pog‘onalari 3 2-dars Elektr zanjirlari asoslari: DC, AC va '
+          'uch fazali tizim (Y / Δ) 5 3-dars Aktiv, reaktiv va to‘la quvvat: quvvat uchburchagi va reaktiv '
+          'balans 7 4-dars Elektr stansiyalari va elektr tarmoqlari konfiguratsiyalari 9 5-dars Kuch '
+          'transformatorlari va nimstansiyalarni tanlash 13 6-dars Elektr uzatish liniyalari (havo va kabel) '
+          'va sim kesimini tanlash 15 7-dars Kuchlanish yo‘qotilishi, elektr sifati va kuchlanishni rostlash '
+          '17 8-dars Elektr tarmoqlarida quvvat va energiya isroflarini hisoblash 19 9-dars Qisqa tutashuv '
+          'toklari, rele himoyasi (RZA) va elektr xavfsizligi 21 10-dars Tarmoqni texnik-iqtisodiy '
+          'taqqoslash, ASKUE va Smart Grid 23 Ilova Tezkor ma’lumotnoma: kuchlanishlar, transformatorlar va '
+          'formulalar 27 Kursning mantiqiy tuzilmasi 1–3-darslarda elektr energetikasining fizik poydevori '
+          '(kuchlanish, uch fazali tok, P/Q/S quvvatlari) o‘rganiladi; 4–6-darslarda elektr stansiyalari, '
+          'transformatorlar va elektr uzatish liniyalarini tanlash ko‘rib chiqiladi; 7–10-darslarda '
+          'kuchlanishni rostlash, isroflarni hisoblash, qisqa tutashuvdan himoya, yerga ulash va aqlli '
+          'tarmoqlar (Smart Grid) amaliy masalalar bilan mustahkamlanadi.',
+  'formulas': []},
+ {'chapter': '1-dars. Elektr energetika tizimining 4 bo‘g‘ini va standart kuchlanish pog‘onalari',
+  'pages': (3, 3),
+  'text': '1-DARS • ELEKTR ENERGETIKASIGA KIRISH Elektr energetikasi nima? Tizim tuzilmasi va kuchlanish '
+          'pog‘onalari Dars maqsadi: Elektr energiyasining stansiyadan xonadongacha bosib o‘tadigan yo‘lini, '
+          'O‘zbekiston standart kuchlanish pog‘onalarini va iste’molchilarning 3 ta ishonchlilik toifasini '
+          '(PUE) o‘zlashtirish. 1.1. Elektr energetika tizimining 4 ta bo‘g‘ini Elektr energetikasi — elektr '
+          'energiyasini ishlab chiqarish, uzoq masofalarga uzatish, hududlar bo‘ylab taqsimlash va '
+          'iste’molchilarga sifatli yetkazib berish tizimidir. Elektr energiyasining eng muhim xususiyati — '
+          'uni katta hajmda omborda saqlab bo‘lmaydi: har bir soniyada ishlab chiqarilayotgan quvvat '
+          'iste’mol qilinayotgan quvvatga teng bo‘lishi shart (O‘zbekistonda standart chastota — 50 Hz). 1. '
+          'GENERATSIYA IES, GES, QES, ShES (6–24 kV → 220/500 kV) 2. MAGISTRAL UZATISH Yuqori kuchlanishli '
+          'EUL (110 / 220 / 500 kV) 3. TAQSIMLASH Nimstansiya va TP (35 / 10 / 6 / 0,4 kV) 4. ISTE’MOLCHI '
+          'Zavod, bino, xonadon (220/230 V va 380/400 V) 1.1-rasm. Elektr energiyasini ishlab chiqarishdan '
+          'iste’molchigacha yetkazishning 4 bosqichli zanjiri. 1.2. Nega elektr energiyasi yuqori '
+          'kuchlanishda uzatiladi? Bir xil quvvatni (P = U · I) uzoq masofaga uzatishda kuchlanishni (U) 10 '
+          'baravar oshirsak, simdan oqadigan tok (I) 10 baravar kamayadi. Simning qizish isrofi esa tokning '
+          'kvadratiga (ΔP = I² · R) proporsional bo‘lgani uchun isrof 100 baravar kamayadi! Shuning uchun '
+          'stansiyadan chiqqan elektr energiyasi avval kuchaytiruvchi transformatorda 220–500 kV ga '
+          'ko‘tariladi, shaharga kelgach esa pasaytiruvchi nimstansiyalarda 110 → 35 → 10 → 0,4 kV ga '
+          'tushiriladi. Kuchlanish pog‘onasi Tarmoq turi O‘zbekistonda qo‘llanilish sohasi 0,23 / 0,4 kV '
+          '(230/400 V) Past kuchlanishli Xonadonlar, ko‘p qavatli uylar, kichik do‘kon va ofislar 6 kV va 10 '
+          'kV O‘rta taqsimlash Shahar va qishloq tarmoqlari, zavod sexlari, kichik FES 35 kV Tuman '
+          'taqsimlash Tuman nimstansiyalari, yirik nasos stansiyalari, 1–20 MVt FES 110 kV Hududiy uzatish '
+          'Shaharlararo va viloyat ichidagi asosiy halqa tarmoqlari 220 kV va 500 kV Magistral (tizim) Yirik '
+          'IES/GES/QES larni respublika va qo‘shni davlatlar bilan bog‘lash',
+  'formulas': ['P = U·I', 'ΔP = I²·R = (P²/U²)·R']},
+ {'chapter': '1-dars. PUE ishonchlilik toifalari (I, II, III) va amaliy masalalar 1.1–1.2',
+  'pages': (4, 4),
+  'text': '1.3. Iste’molchilarning elektr ta’minoti ishonchlilik toifalari (PUE) NavDKTU ETT (2026) va PUE '
+          'qoidalariga ko‘ra, barcha elektr iste’molchilari elektr uzilib qolganda yetkaziladigan zarar '
+          'darajasiga qarab 3 ta ishonchlilik toifasiga bo‘linadi: I toifa (eng mas’uliyatli): Elektr '
+          'uzilishi inson hayotiga xavf tug‘diradigan yoki katta iqtisodiy/texnologik falokat keltiradigan '
+          'obyektlar (shifoxona jarrohlik bo‘limi, metro, metallurgiya pechi, yong‘in nasosi). Kamida 2 ta '
+          'mustaqil manbadan (AVR — avtomatik zaxira ulagich bilan) ta’minlanadi; alohida guruh uchun '
+          '3-manba (UPS/dizel-generator) qo‘yiladi. II toifa: Elektr uzilishi ommaviy mahsulot yo‘qotilishi '
+          'yoki ko‘p sonli aholining normal faoliyati buzilishiga olib keladigan obyektlar (yirik zavodlar, '
+          'ko‘p qavatli liftli uylar, universitetlar). 2 ta mustaqil manbadan ta’minlanadi (navbatchi xodim '
+          'zaxiraga o‘tkazguncha qisqa uzilishga ruxsat beriladi). III toifa: Qolgan barcha iste’molchilar '
+          '(yakka tartibdagi uylar, kichik ustaxonalar, omborlar). 1 ta manbadan ta’minlanadi; ta’mirlash '
+          'uchun uzilish muddati 1 sutkadan (24 soatdan) oshmasligi kerak. 1.1-amaliy masala. Kuchlanishni '
+          'oshirish tok va isrofni qanchaga kamaytiradi? Sharti: 10 MVt aktiv quvvatni (cos φ = 1) bitta '
+          'liniya orqali (a) 35 kV da va (b) 110 kV da uzatishda liniya toklari va isroflar nisbati qanday '
+          'bo‘ladi? Yechish: 1. 35 kV da tok: I1 = P / (√3 · U1) = 10 000 / (1,732 × 35) = 165,0 A. 2. 110 '
+          'kV da tok: I2 = 10 000 / (1,732 × 110) = 52,5 A (3,14 baravar kam!). 3. Isroflar nisbati: ΔP1 / '
+          'ΔP2 = (110 / 35)² = (3,14)² = 9,88 baravar — 110 kV da quvvat isrofi qariyb 10 baravar kam! '
+          '1.2-amaliy masala. Obyektlarning ishonchlilik toifasini belgilash Sharti: Tuman shifoxonasi, 9 '
+          'qavatli liftli turar joy va qishloqdagi kichik nonvoyxona uchun PUE bo‘yicha ishonchlilik toifasi '
+          'va manbalar sonini aniqlang. Yechish: 1. Tuman shifoxonasi: I toifa (reanimatsiya/operatsiya '
+          'xonasi uchun 2 mustaqil tarmoq + AVR + 3-manba dizel/UPS). 2. 9 qavatli liftli uy: II toifa (2 ta '
+          'transformatorli TP dan zaxiralangan ta’minot; yong‘in nasosi I toifa). 3. Kichik nonvoyxona: III '
+          'toifa (1 ta ta’minot liniyasi yetarli). 1-dars bo‘yicha esda tuting',
+  'formulas': ['I = P/(√3·U)', 'ΔP₁/ΔP₂ = (U₂/U₁)²']},
+ {'chapter': '2-dars. Om qonuni, o‘tkazgich qarshiligi, DC va AC tok farqi',
+  'pages': (5, 5),
+  'text': 'Elektr tizimi 4 bo‘g‘indan iborat: Generatsiya → Magistral uzatish → Taqsimlash → Iste’mol (50 '
+          'Hz). Kuchlanishni oshirish tokni kamaytiradi, isrof esa kuchlanish kvadratiga teskari '
+          'proporsional kamayadi. I va II toifa iste’molchilar kamida 2 ta mustaqil manbadan, III toifa esa '
+          '1 ta manbadan ta’minlanadi. O‘zini tekshirish savollari: 1. Nega elektr energiyasini '
+          'to‘g‘ridan-to‘g‘ri 0,4 kV da uzoq masofaga uzatib bo‘lmaydi? 2. I toifa va II toifa '
+          'iste’molchilar o‘rtasidagi asosiy texnik farq nimada? 3. O‘zbekistonda magistral elektr '
+          'tarmoqlari qaysi kuchlanish pog‘onalarida ishlaydi? 2-DARS • ELEKTR ZANJIRLARI VA UCH FAZALI '
+          'TIZIM Elektr zanjirlari asoslari: DC, AC va uch fazali tizim (Y / Δ) Dars maqsadi: Om va '
+          'Joul-Lens qonunlarini takrorlash, doimiy (DC) va o‘zgaruvchan (AC) tok farqini bilish hamda uch '
+          'fazali tizimda «yulduz» (Y) va «uchburchak» (Δ) ulanishlarini √3 koeffitsiyenti bilan hisoblashni '
+          'o‘rganish. 2.1. Elektr zanjirining poydevor qonunlari Elektr tokini quvurdan oqayotgan suvga '
+          'qiyoslash mumkin: kuchlanish (U, Volt) — suv bosimi; tok kuchi (I, Amper) — suv sarfi; qarshilik '
+          '(R, Om) — quvurning torligi. Ularning o‘zaro bog‘liqligi barcha elektrotexnikaning poydevori — Om '
+          'qonuni bilan ifodalanadi: 2.1-formula. Om qonuni, elektr quvvati va o‘tkazgich qarshiligi 𝐼= 𝑈 𝑅 '
+          '𝑃= 𝑈· 𝐼= 𝐼2 · 𝑅 𝑅= 𝜌· 𝑙 𝑆 Bu yerda: ρ — solishtirma qarshilik (mis uchun 0,018–0,020 Ω·mm²/m, '
+          'alyuminiy uchun 0,029–0,031 Ω·mm²/m); l — sim uzunligi (m); S — ko‘ndalang kesim yuzasi (mm²). '
+          '2.2. Doimiy (DC) va o‘zgaruvchan (AC) tok farqi Doimiy tokda (DC) elektronlar faqat bir '
+          'yo‘nalishda (plyusdan minusga) oqadi — batareykalar, akkumulyatorlar va quyosh panellari DC '
+          'beradi. O‘zgaruvchan tokda (AC) esa tok yo‘nalishi soniyasiga 50 marta (50 Hz) sinusoida bo‘yicha '
+          'o‘zgarib turadi. Nega butun dunyo elektr tarmoqlari AC da ishlaydi? Chunki faqat o‘zgaruvchan tok '
+          'kuchlanishini transformator yordamida osongina oshirish va pasaytirish mumkin!',
+  'formulas': ['I = U/R', 'P = U·I = I²·R', 'R = ρ·l/S']},
+ {'chapter': '2-dars. Uch fazali tizim: Yulduz (Y) va Uchburchak (Δ) ulanish, 2.1-masala',
+  'pages': (6, 6),
+  'text': '2.3. Uch fazali tizim: nima uchun 220/230 V va 380/400 V? Zamonaviy elektr tarmoqlari bitta emas, '
+          'balki fazasi bir-biridan 120° ga siljigan uchta faza (L1/A, L2/B, L3/C) hamda bitta nol (N) '
+          'simdan iborat. Bu tizim ikkita ulkan ustunlik beradi: (1) sanoat elektr motorlari uchun tabiiy '
+          'aylanuvchi magnit maydon yaratadi; (2) bir xil quvvatni uzatish uchun sim sarfini qariyb 25% '
+          'tejaydi. YULDUZ (Y) ULANISH A (L1) B (L2) C (L3) N (Nol) U_lin = √3 · U_f (380/220 V); I_lin = '
+          'I_f UCHBURCHAK (Δ) ULANISH A (L1) B (L2) C (L3) U_lin = U_f (380 V); I_lin = √3 · I_f 2.1-rasm. '
+          'Uch fazali tizimda «yulduz» (Y) va «uchburchak» (Δ) ulanish sxemalari hamda kuchlanish-tok '
+          'munosabatlari. Yulduz (Y) ulanishda ixtiyoriy faza bilan nol (N) orasida faza kuchlanishi (Uf = '
+          '220/230 V — xonadon rozetkalari), ikkita faza orasida esa liniya kuchlanishi (Ulin = √3 · 220 ≈ '
+          '380 V yoki √3 · 230 ≈ 400 V — uch fazali motorlar) hosil bo‘ladi. 2.2-formula. Bir fazali va uch '
+          'fazali tarmoqda tok kuchi va aktiv quvvat 𝐼1𝑓= 𝑃 𝑈𝑓· cos𝜑 𝐼3𝑓= 𝑃 √3 · 𝑈lin · cos𝜑 Bu yerda: √3 ≈ '
+          '1,732; P — aktiv quvvat (Vt); Uf = 220/230 V; Ulin = 380/400 V (yoki kV da olinsa P kVt da '
+          'olinadi). 2.1-amaliy masala. Uch fazali elektr motorning nominal tokini topish Sharti: Nasos '
+          'stansiyasidagi uch fazali elektr motorning quvvati P = 15 kVt, liniya kuchlanishi Ulin = 380 V '
+          '(0,38 kV), quvvat koeffitsiyenti cos φ = 0,85 va FIKi η = 0,90. Motor tarmoqdan qancha tok (A) '
+          'oladi? Yechish: 1. Tarmoqdan olinadigan elektr quvvati: Pel = 15 / 0,90 = 16,67 kVt. 2. Liniya '
+          'toki: I3f = 16,67 / (1,732 × 0,38 × 0,85) = 16,67 / 0,559 = 29,8 A. Amaliy natija: Ushbu motor '
+          'uchun kamida 32 A yoki 40 A nominal tokli uch fazali avtomatik o‘chirgich tanlanadi. 2.2-amaliy '
+          'masala. Bir fazali xonadon yuklamasida tok va kabel qarshiligi',
+  'formulas': ['U_lin = √3·U_f', 'I_lin = √3·I_f', 'I_1f = P/(U_f·cos φ)', 'I_3f = P/(√3·U_lin·cos φ)']},
+ {'chapter': '2-dars. Bir fazali kabel qarshiligi (2.2-masala) va 3-dars kirish: P, Q, S quvvatlar',
+  'pages': (7, 7),
+  'text': 'Sharti: 230 V rozetkaga 4,6 kVt quvvatli elektr plita (cos φ = 1) ulangan. (1) Tok kuchini '
+          'toping. (2) 25 metr uzunlikdagi 2,5 mm² mis kabelning (borish+qaytish = 50 m, ρ = 0,018 Ω·mm²/m) '
+          'qarshiligi qancha? Yechish: 1. Tok kuchi: I = 4 600 / 230 = 20,0 A (25 A avtomat kerak). 2. Kabel '
+          'qarshiligi: R = 0,018 × 50 / 2,5 = 0,36 Ω (kuchlanish tushishi ΔU = 20 × 0,36 = 7,2 V, ya’ni '
+          '3,1%). 2-dars bo‘yicha esda tuting AC tok transformatsiya qilish osonligi tufayli butun elektr '
+          'tarmog‘ining asosini tashkil qiladi. Yulduz (Y) ulanishda liniya kuchlanishi faza kuchlanishidan '
+          '√3 ≈ 1,732 baravar katta (380/220 V). Uch fazali tok formulasida √3 ni unutmaslik har bir elektr '
+          'muhandisining birinchi qoidasidir. O‘zini tekshirish savollari: 1. Agar faza kuchlanishi 230 V '
+          'bo‘lsa, ikki faza orasidagi liniya kuchlanishi necha Volt bo‘ladi? 2. Nega uch fazali tizimda '
+          'barcha yuklamalarni uchta fazaga teng taqsimlash (simmetriya) muhim? 3. Bir xil kesimdagi '
+          'alyuminiy simning qarshiligi mis simnikidan taxminan necha baravar katta? 3-DARS • QUVVAT '
+          'UCHBURCHAGI VA REAKTIV BALANS Aktiv, reaktiv va to‘la quvvat: quvvat uchburchagi va reaktiv '
+          'balans Dars maqsadi: Aktiv (P), reaktiv (Q) va to‘la (S) quvvatlarning fizik ma’nosini, quvvat '
+          'uchburchagini hamda NavDKTU ETT (2026) bo‘yicha tarmoqning reaktiv quvvat balansini hisoblashni '
+          'o‘rganish. 3.1. O‘zgaruvchan tokda quvvatning 3 turi Doimiy tokda faqat bitta quvvat (P = U · I) '
+          'mavjud. O‘zgaruvchan tokda esa elektr motorlar va transformatorlar magnit maydon yaratishi '
+          'kerakligi sababli uchta quvvat tushunchasi kiritiladi: Aktiv quvvat (P, kVt / MVt): Haqiqiy '
+          'foydali ish bajaradigan quvvat (yorug‘lik, issiqlik, valning aylanishi). Hisoblagich aynan shuni '
+          '(kVt·soat) hisoblaydi. Reaktiv quvvat (Q, kVAr / MVAr): Motor va transformator o‘ramlarida magnit '
+          'maydon yaratib, manba bilan iste’molchi o‘rtasida «borib-kelib» turadigan quvvat. U foydali ish '
+          'qilmaydi, lekin sim va transformatorni qo‘shimcha tok bilan yuklaydi. To‘la quvvat (S, kVA / '
+          'MVA): Aktiv va reaktiv quvvatning vektor yig‘indisi. Transformator va generatorlar aynan to‘la '
+          'quvvat (kVA/MVA) bo‘yicha tanlanadi!',
+  'formulas': ['ΔU = I·R', 'P = U·I·cos φ']},
+ {'chapter': '3-dars. Quvvat uchburchagi, kondensator quvvati Q_k va reaktiv balans (NavDKTU ETT)',
+  'pages': (8, 8),
+  'text': '3.1-rasm. Quvvat uchburchagi: kondensator batareyasi (Q_k) yordamida cos φ ni 0,75 dan 0,95 ga '
+          'ko‘tarish to‘la quvvat S ni 21% qisqartiradi. 3.1-formula. Quvvat uchburchagi va kondensator '
+          'batareyasi quvvati (Q_k) 𝑆= √𝑃2 + 𝑄2 𝑄= 𝑃· tan𝜑 𝑄𝑘= 𝑃· (tan𝜑1 −tan𝜑2 ) Bu yerda: tan φ1 — '
+          'kompensatsiyadan oldingi, tan φ2 — maqsadli (masalan, cos φ2 = 0,95 da tan φ2 = 0,329) burchak '
+          'tangensi. 3.2. Tarmoqning reaktiv quvvat balansi (NavDKTU ETT uslubiyoti) Tuman elektr tarmog‘ini '
+          'loyihalashda (NavDKTU ETT, 2026) tarmoqda reaktiv quvvat yetishmovchiligi yuzaga kelmasligi uchun '
+          'reaktiv quvvat balansi tekshiriladi: generatorlar beradigan reaktiv quvvat (ΣQG) hamda '
+          'kondensator batareyalari quvvati (ΣQkq) yig‘indisi iste’molchilar yuklamasi (ΣQyuk), '
+          'transformator va liniya isroflari (ΔQtr + ΔQlin) hamda 5–10% zaxira yig‘indisini qoplashi shart: '
+          '3.2-formula. Tuman elektr tarmog‘ining reaktiv quvvat balansi ∑𝑄𝐺+ ∑𝑄kq ≥∑𝑄yuk + ∑𝛥𝑄tr + ∑𝛥𝑄lin + '
+          '𝑄zax Agar generatorlar quvvati yetishmasa, yetishmagan qism nimstansiyalarda kondensator '
+          'batareyalari (UKRM / BSK) o‘rnatish orqali qoplanadi. 3.1-amaliy masala. Zavodda cos φ ni 0,75 '
+          'dan 0,95 ga ko‘tarish Sharti: Zavodning aktiv yuklamasi P = 400 kVt, hozirgi quvvat '
+          'koeffitsiyenti cos φ1 = 0,75 (tan φ1 = 0,882). Uni cos φ2 = 0,95 (tan φ2 = 0,329) ga ko‘tarish '
+          'uchun qancha quvvatli kondensator',
+  'formulas': ['S = √(P² + Q²)',
+               'Q = P·tan φ',
+               'Q_k = P·(tan φ₁ − tan φ₂)',
+               'ΣQ_G + ΣQ_kq ≥ ΣQ_yuk + ΣΔQ_tr + ΣΔQ_lin + Q_zax']},
+ {'chapter': '3-dars. UKRM hisobi (3.1-masala) va tuman tarmog‘i P, Q, S yig‘indisi (3.2-masala)',
+  'pages': (9, 9),
+  'text': 'qurilmasi (Qk) kerak va to‘la quvvat S qanchaga kamayadi? Yechish: 1. Zarur kondensator quvvati: '
+          'Qk = 400 × (0,882 − 0,329) = 400 × 0,553 = 221,2 kVAr (standart 225 yoki 250 kVAr UKRM '
+          'tanlanadi). 2. Oldingi to‘la quvvat: S1 = 400 / 0,75 = 533,3 kVA. 3. Yangi to‘la quvvat: S2 = 400 '
+          '/ 0,95 = 421,1 kVA (transformator 112 kVA ga yengillashdi!). 3.2-amaliy masala. Tuman tarmog‘i '
+          'yuklamasining umumiy P, Q, S qiymatlari Sharti: Tuman tarmog‘ida 3 ta nimstansiya bor: (1) P1 = '
+          '12 MVt, cos φ1 = 0,85 (tan φ = 0,62); (2) P2 = 8 MVt, cos φ2 = 0,90 (tan φ = 0,484); (3) P3 = 10 '
+          'MVt, cos φ3 = 0,80 (tan φ = 0,75). Umumiy yuklamaning P, Q, S qiymatlarini toping. Yechish: 1. ΣP '
+          '= 12 + 8 + 10 = 30,0 MVt. 2. ΣQ = 12×0,62 + 8×0,484 + 10×0,75 = 7,44 + 3,87 + 7,50 = 18,81 MVAr. '
+          '3. ΣS = √(30² + 18,81²) = √(900 + 353,8) = 35,41 MVA (o‘rtacha cos φ = 30 / 35,41 = 0,847). '
+          '3-dars bo‘yicha esda tuting Aktiv quvvat P (kVt) — foydali ish; Reaktiv quvvat Q (kVAr) — magnit '
+          'maydon; To‘la quvvat S (kVA) — uskunaning umumiy yuklamasi. Kondensator batareyasi (UKRM) reaktiv '
+          'quvvatni iste’molchi yonida ishlab chiqarib, tarmoq tokini va isrofini kamaytiradi. Reaktiv '
+          'quvvat yetishmovchiligi tarmoqda kuchlanishning keskin pasayib ketishiga olib keladi. O‘zini '
+          'tekshirish savollari: 1. Nega transformator quvvati kVt da emas, balki kVA (MVA) da belgilanadi? '
+          '2. Elektr isitkich (TEN) uchun reaktiv quvvat Q nechaga teng? 3. cos φ ni 0,80 dan 0,95 ga '
+          'ko‘tarish liniyadagi quvvat isrofiga qanday ta’sir qiladi? 4-DARS • STANSIYALAR VA TARMOQ '
+          'SXEMALARI',
+  'formulas': ['Q_k = P·(tan φ₁ − tan φ₂)', 'ΣS = √((ΣP)² + (ΣQ)²)']},
+ {'chapter': '4-dars. Elektr stansiyalari turlari (IES/BGQ, GES, QES/ShES+BESS) va sutkalik yuklama',
+  'pages': (10, 10),
+  'text': 'Elektr stansiyalari va elektr tarmoqlari konfiguratsiyalari Dars maqsadi: Elektr stansiyalarining '
+          'asosiy turlarini, sutkalik yuklama grafigini tahlil qilishni hamda radial, magistral va '
+          'halqasimon elektr tarmog‘i sxemalarining afzallik va kamchiliklarini farqlashni o‘rganish. 4.1. '
+          'Elektr stansiyalarining turlari va O‘zbekiston energetikasidagi roli O‘zbekiston energetika '
+          'tizimida elektr energiyasi bir necha turdagi stansiyalarda ishlab chiqariladi va ularning har '
+          'biri sutkalik yuklama grafigida o‘z vazifasini bajaradi: Issiqlik elektr stansiyalari (IES / '
+          'BGQ): Tabiiy gaz va ko‘mir yoqib ishlaydi; tizimning asosiy (bazaviy) yuklamasini ko‘taradi. '
+          'Zamonaviy bug‘-gaz qurilmalari (BGQ) 55–60% FIK bilan ishlaydi. Gidroelektr stansiyalari (GES): '
+          'Suv oqimi energiyasidan foydalanadi. 1–2 daqiqada ishga tushib, kechki pik (eng yuqori) yuklamani '
+          'qoplashda bebaho rol o‘ynaydi. Quyosh (QES) va shamol (ShES) stansiyalari: Yoqilg‘isiz, ekologik '
+          'toza energiya beradi; kunning yorug‘ va shamolli soatlarida tarmoqqa quvvat uzatadi va BESS '
+          '(akkumulyator) bilan birga barqarorlashtiriladi. 4.2. Sutkalik yuklama grafigi (P_max, P_o‘rt, '
+          'P_min) Aholi va korxonalar elektrni sutka davomida bir tekis iste’mol qilmaydi: tungi 02:00–05:00 '
+          'da eng kam (Pmin), kechki 18:00–21:00 da esa eng ko‘p (Pmax) bo‘ladi. Tarmoq uskunalari '
+          '(transformator, simlar) aynan maksimal yuklama (Pmax) ga mo‘ljallab loyihalanadi.',
+  'formulas': ['P_max', 'P_o‘rt', 'P_min']},
+ {'chapter': '4-dars. 24 soatlik yuklama grafigi va tarmoq konfiguratsiyalari (Radial, Magistral, Halqa)',
+  'pages': (11, 11),
+  'text': '4.1-rasm. Tuman nimstansiyasining tipik 24 soatlik yuklama grafigi: tungi minimum, kunduzgi plato '
+          'va kechki pik. 4.3. Elektr tarmoqlari konfiguratsiyalari (sxemalari) NavDKTU ETT (2026) kurs '
+          'loyihasida eng mas’uliyatli bosqich — iste’molchilarni manbaga ulashning eng maqbul sxemasini '
+          'tanlashdir. Asosiy uchta sxema mavjud: Sxema turi Tuzilishi Afzalligi Kamchiligi Radial '
+          '(nursimon) Har bir nimstansiyaga manbadan alohida liniya boradi. Oddiy, rele himoyasi oson, '
+          'boshqarish qulay. Bir zanjirli bo‘lsa ishonchliligi past (II/I toifa uchun 2 zanjir kerak). '
+          'Magistral Bitta umumiy liniyaga bir nechta nimstansiya ketma-ket ulanadi. Liniya uzunligi va '
+          'kapital xarajat kam. Bosh qismda avariya bo‘lsa barcha keyingi iste’molchilar o‘chadi. Halqasimon '
+          '(yopiq) Nimstansiyalar manba bilan ikki tomondan yopiq halqaga ulanadi. Yuqori ishonchlilik (har '
+          'qanday uchastka uzilsa ham zaxira bor), kam isrof. Rele himoyasi murakkabroq, qisqa tutashuv toki '
+          'yuqoriroq.',
+  'formulas': []},
+ {'chapter': '4-dars. Yuklama to‘ldirish koeffitsiyenti, T_max va Still formulasi (4.1–4.2 masalalar)',
+  'pages': (12, 12),
+  'text': '4.1-formula. Yuklama grafigini to‘ldirish koeffitsiyenti va maksimal yuklama soati (T_max) 𝑘to‘l '
+          '= 𝑃o‘rt 𝑃max 𝑇max = 𝑊yil 𝑃max Bu yerda: Wyil — yillik elektr iste’moli (MVt·soat); Tmax — '
+          'maksimal yuklamadan foydalanish vaqti (soat/yil, odatda 3 500–6 500 soat). 4.1-amaliy masala. '
+          'Yuklama grafigi ko‘rsatkichlarini hisoblash Sharti: 4.1-rasmdagi nimstansiyada Pmax = 27,5 MVt, '
+          'sutkalik o‘rtacha yuklama Po‘rt = 19,2 MVt. (1) To‘ldirish koeffitsiyentini toping. (2) Bir '
+          'sutkada va bir yilda (365 kun) qancha elektr energiyasi uzatiladi? Yechish: 1. To‘ldirish '
+          'koeffitsiyenti: kto‘l = 19,2 / 27,5 = 0,698 (69,8%). 2. Sutkalik energiya: Wsut = 19,2 MVt × 24 '
+          'soat = 460,8 MVt·soat/sutka. 3. Yillik energiya (taxminiy): 460,8 × 365 = 168 192 MVt·soat/yil '
+          '(Tmax = 168 192 / 27,5 = 6 116 soat/yil). 4.2-amaliy masala. Tarmoq nominal kuchlanishini tanlash '
+          '(Still formulasi) Sharti: 25 MVt quvvatni L = 45 km masofaga uzatish kerak. Empirik Still '
+          'formulasi Unom = 4,34 · √(L + 16·P) bo‘yicha qaysi standart kuchlanish (35, 110 yoki 220 kV) '
+          'tanlanadi? Yechish: 1. Unom = 4,34 × √(45 + 16 × 25) = 4,34 × √(445) = 4,34 × 21,1 = 91,6 kV. 2. '
+          'Eng yaqin standart pog‘ona — 110 kV tanlanadi! 4-dars bo‘yicha esda tuting IES bazaviy yuklamani, '
+          'GES tez pik yuklamani, QES/ShES esa kunduzgi/shamolli ekologik generatsiyani ta’minlaydi. I va II '
+          'toifa iste’molchilar uchun ikki zanjirli radial yoki halqasimon (yopiq) sxema tanlanadi. Still '
+          'formulasi uzatilayotgan quvvat (P) va masofa (L) bo‘yicha optimal nominal kuchlanishni tez '
+          'aniqlaydi. O‘zini tekshirish savollari: 1. Nega GES lar kechki pik yuklamani qoplashda IES lardan '
+          'qulayroq? 2. Halqasimon tarmoqning bitta uchastkasida avariya sodir bo‘lsa, iste’molchilar qanday '
+          'ta’minlanadi? 3. Yuklama grafigi to‘ldirish koeffitsiyenti 1,0 ga yaqinlashishi nimani anglatadi?',
+  'formulas': ['k_to‘l = P_o‘rt / P_max', 'T_max = W_yil / P_max', 'U_nom = 4,34·√(L + 16·P)']},
+ {'chapter': '5-dars. Kuch transformatorlari ishlash prinsipi, k_tr, N−1 sharti va pasport parametrlari',
+  'pages': (13, 13),
+  'text': '5-DARS • KUCH TRANSFORMATORLARI VA NIMSTANSIYALAR Kuch transformatorlari va nimstansiyalarni '
+          'tanlash Dars maqsadi: Transformatorning ishlash prinsipini, asosiy pasport parametrlarini (S_nom, '
+          'u_k%, ΔP_0, ΔP_q) bilish hamda 1 va 2 transformatorli nimstansiyalarda nominal quvvatni avariya '
+          'sharti bo‘yicha to‘g‘ri tanlashni o‘rganish. 5.1. Transformator qanday ishlaydi? Kuch '
+          'transformatori — bu harakatlanuvchi qismlari bo‘lmagan, elektromagnit induksiya qonuni asosida '
+          'o‘zgaruvchan tok kuchlanishini bir pog‘onadan ikkinchisiga (chastotani 50 Hz da saqlagan holda) '
+          'o‘zgartiradigan qurilmadir. U elektrotexnik po‘lat o‘zak va ikkita (birlamchi W1 va ikkilamchi '
+          'W2) chulg‘amdan iborat. Zamonaviy moyli kuch transformatorlarining FIKi juda yuqori — 98,5–99,5% '
+          'ga yetadi. 5.1-formula. Transformatsiya koeffitsiyenti va 2 transformatorli nimstansiya quvvati '
+          '𝑘tr = 𝑈1 𝑈2 = 𝑊1 𝑊2 = 𝐼2 𝐼1 𝑆nom ≥𝑆max 𝑘av (𝑘av = 1,4) 2 transformatorli nimstansiyada bitta '
+          'transformator ishdan chiqqanda, ikkinchisi avariya rejimida 40% gacha o‘ta yuklanish bilan (kav = '
+          '1,4) sutkasiga 6 soatgacha butun yuklamani ko‘tara olishi kerak! 5.2. Transformator pasportidagi '
+          '4 ta muhim ko‘rsatkich 1. Nominal quvvat (Snom, kVA / MVA): Standart qator: 100, 160, 250, 400, '
+          '630, 1000, 1600, 2500 kVA; yuqori kuchlanishda (35–110 kV): 6,3; 10; 16; 25; 40; 63 MVA. 2. Salt '
+          'yurish isrofi (ΔP0, kVt): Transformator tarmoqqa ulangan zahoti (hatto yuklama nol bo‘lsa ham) '
+          'po‘lat o‘zakda doimiy yo‘qoladigan quvvat. 3. Qisqa tutashuv isrofi (ΔPq, kVt): Nominal yuklamada '
+          'mis/alyuminiy chulg‘amlar qizishiga ketadigan quvvat isrofi (yuklama kvadratiga proporsional '
+          'o‘zgaradi). 4. Qisqa tutashuv kuchlanishi (uk, %): Transformatorning ichki induktiv qarshiligini '
+          'belgilaydi (odatda 0,4 kV da 4,5–6%, 110 kV da 10,5%). Qisqa tutashuv tokini cheklash uchun '
+          'muhim! Transformator turi S_nom ΔP_0 (kVt) ΔP_q (kVt) u_k (%) TMG-400/10 (10/0,4 kV) 400 kVA 0,85 '
+          '5,5 4,5% TMG-1000/10 (10/0,4 kV) 1 000 kVA 1,55 10,8 5,5% TDN-10000/110 (110/10 kV) 10 MVA 14,0 '
+          '60,0 10,5%',
+  'formulas': ['k_tr = U₁/U₂ = W₁/W₂ = I₂/I₁', 'S_nom ≥ S_max / 1,4']},
+ {'chapter': '5-dars. 110/10 kV va 10/0,4 kV transformator tanlash (5.1–5.2 amaliy masalalar)',
+  'pages': (14, 14),
+  'text': 'Transformator turi S_nom ΔP_0 (kVt) ΔP_q (kVt) u_k (%) TDN-16000/110 (110/10 kV) 16 MVA 19,0 85,0 '
+          '10,5% TRDN-25000/110 (110/10 kV) 25 MVA 27,0 120,0 10,5% 5.3. Nimstansiyada 1 ta yoki 2 ta '
+          'transformator? NavDKTU ETT (2026) va PUE qoidalariga muvofiq: I va II toifa iste’molchilarni '
+          'ta’minlovchi nimstansiyalarda albatta 2 ta bir xil quvvatli transformator o‘rnatiladi. Normal '
+          'rejimda har bir transformator taxminan 50–70% yuklanish bilan (eng yuqori FIK zonasida!) '
+          'ishlaydi. Faqat III toifa iste’molchilar uchun 1 ta transformatorga ruxsat beriladi. 5.1-amaliy '
+          'masala. 110/10 kV nimstansiya uchun transformatorlar soni va quvvatini tanlash Sharti: II toifa '
+          'iste’molchilarni ta’minlovchi nimstansiyaning maksimal to‘la yuklamasi Smax = 21,5 MVA. '
+          'Transformatorlar sonini, standart quvvatini va normal/avariya yuklanish koeffitsiyentlarini '
+          'aniqlang. Yechish: 1. II toifa bo‘lgani uchun 2 ta transformator (n = 2) olinadi. 2. Avariya '
+          'sharti bo‘yicha minimal quvvat: Snom ≥ 21,5 / 1,4 = 15,36 MVA. 3. Standart qatordan eng yaqin '
+          'katta quvvat — 2 × TDN-16000/110 (2 × 16 MVA) tanlanadi. 4. Yuklanish tekshiruvi: normal rejimda '
+          'knorm = 21,5 / (2 × 16) = 0,67 (67%); avariya rejimida kav = 21,5 / 16 = 1,34 ≤ 1,40 — talab '
+          'to‘liq bajarildi! 5.2-amaliy masala. 10/0,4 kV transformatorning yuqori va past tomon nominal '
+          'toklari Sharti: TMG-1000/10 (1 000 kVA, 10 / 0,4 kV) transformatorining 10 kV va 0,4 kV '
+          'tomonlaridagi nominal toklarini toping. Yechish: 1. 10 kV tomoni: I1 = 1 000 / (1,732 × 10) = '
+          '57,7 A. 2. 0,4 kV tomoni: I2 = 1 000 / (1,732 × 0,4) = 1 443,4 A (25 baravar katta — shuning '
+          'uchun past tomon shinalari juda qalin bo‘ladi!). 5-dars bo‘yicha esda tuting Kuch transformatori '
+          'faqat o‘zgaruvchan tokda ishlaydi va 98,5–99,5% FIKga ega.',
+  'formulas': ['k_norm = S_max/(2·S_nom)', 'k_av = S_max/S_nom ≤ 1,4', 'I = S/(√3·U)']},
+ {'chapter': '6-dars. Havo (EUL/AS) va kabel (KL/XLPE) liniyalari, kesim tanlashning 4 oltin sharti',
+  'pages': (15, 15),
+  'text': 'I va II toifa nimstansiyalarda 2 ta transformator o‘rnatiladi va S_nom ≥ S_max / 1,4 sharti '
+          'tekshiriladi. ΔP_0 — doimiy (po‘lat) isrof, ΔP_q — yuklamaga bog‘liq (chulg‘am) isrofidir. O‘zini '
+          'tekshirish savollari: 1. Nega transformatorni doimiy tok (DC) manbaiga ulab bo‘lmaydi? 2. 2 × 10 '
+          'MVA transformatorli nimstansiya avariya rejimida maksimal qancha MVA yuklamani ko‘tara oladi? 3. '
+          'Transformatorning salt yurish isrofi (ΔP_0) yuklama o‘zgarganda o‘zgaradimi? 6-DARS • HAVO VA '
+          'KABEL LINIYALARI Elektr uzatish liniyalari (havo va kabel) va sim kesimini tanlash Dars maqsadi: '
+          'Havo (EUL) va kabel liniyalarining tuzilishini, AS markali simlar va XLPE kabellarni bilish hamda '
+          'sim kesimini iqtisodiy tok zichligi, qizish toki va tojlanish shartlari bo‘yicha tanlashni '
+          'o‘rganish. 6.1. Havo liniyalari (EUL) va kabel liniyalari (KL) Elektr energiyasini uzatish uchun '
+          'ikki xil liniya qo‘llaniladi: (1) Havo elektr uzatish liniyalari (EUL / VL) — tayanch (opora), '
+          'izolyator va yalang‘och po‘lat-alyuminiy (AS — alyuminiy-stal) simlardan iborat. Qurilishi arzon, '
+          'ta’mirlash oson, magistral va tuman tarmoqlarida asosiy vosita. (2) Kabel liniyalari (KL) — yer '
+          'ostiga yotqiziladigan, izolyatsiyalangan (zamonaviy tikilgan polietilen — XLPE) mis yoki '
+          'alyuminiy kabellar. Shahar ichida va zavod hududida qo‘llaniladi; narxi EUL dan 2–4 baravar '
+          'qimmat, lekin ob-havodan himoyalangan. 6.2. Sim kesimini tanlashning 4 ta oltin sharti (PUE va '
+          'NavDKTU ETT) Liniya simi haddan tashqari ingichka olinsa qizib erib ketadi va katta isrof beradi; '
+          'haddan tashqari yo‘g‘on olinsa esa metall va tayanch xarajati oshib ketadi. Shu sababli PUE '
+          'bo‘yicha sim kesimi (F, mm²) 4 bosqichda tanlanadi va tekshiriladi: 1. Iqtisodiy tok zichligi '
+          'bo‘yicha tanlash (Fiqt): 35 kV va undan yuqori liniyalarda kapital xarajat va yillik isrof '
+          'muvozanatini ta’minlaydi. 2. Ruxsat etilgan qizish toki bo‘yicha tekshirish (Iav ≤ Irux): Eng '
+          'og‘ir (avariya) rejimda ham sim harorati ruxsat etilgan chegaradan (AS simlarda +70 °C) '
+          'oshmasligi shart. 3. Tojlanish (korona) sharti bo‘yicha tekshirish: 110 kV va undan yuqori '
+          'liniyalarda sim ingichka bo‘lsa, atrofida havo ionlashib «chirsillaydi» va energiya isrof '
+          'bo‘ladi. PUE minimal kesimlari: 110 kV ≥ AS-70, 220 kV ≥ AS-240. 4. Kuchlanish yo‘qotilishi '
+          'bo‘yicha tekshirish (ΔU%): 7-darsda batafsil ko‘riladi.',
+  'formulas': ['I_av ≤ I_rux', '110 kV ≥ AS-70', '220 kV ≥ AS-240']},
+ {'chapter': '6-dars. Iqtisodiy tok zichligi, AS simlar jadvali va 6.1–6.2 amaliy masalalar',
+  'pages': (16, 16),
+  'text': '6.1-formula. Liniya ishchi toki va iqtisodiy sim kesimi 𝐼norm = 𝑆max 𝑛· √3 · 𝑈nom 𝐹iqt = 𝐼norm '
+          '𝑗iqt Bu yerda: n — zanjirlar soni (1 yoki 2); jiqt — iqtisodiy tok zichligi (A/mm²): yalang‘och '
+          'alyuminiy/AS simlar uchun Tmax = 3000–5000 soatda 1,1 A/mm², Tmax > 5000 soatda 1,0 A/mm² (PUE). '
+          'AS sim markasi r₀ (Ω/km) x₀ (Ω/km, 110 kV) I_rux (A, +25 °C) Qo‘llanilishi AS-70/11 0,428 0,432 '
+          '265 A 35–110 kV (min.) AS-95/16 0,306 0,423 330 A 35–110 kV AS-120/19 0,244 0,415 390 A 110 kV '
+          '(eng keng) AS-150/24 0,194 0,409 450 A 110 kV AS-240/32 0,121 0,394 605 A 110–220 kV 6.1-amaliy '
+          'masala. 110 kV ikki zanjirli havo liniyasi uchun AS sim tanlash Sharti: 110 kV ikki zanjirli (n = '
+          '2) liniya orqali Smax = 38 MVA quvvat uzatiladi (Tmax = 4 800 soat/yil, jiqt = 1,1 A/mm²). Sim '
+          'markasini tanlang va avariya qizish toki hamda tojlanish shartidan tekshiring. Yechish: 1. Normal '
+          'tok (1 zanjirda): Inorm = 38 000 / (2 × 1,732 × 110) = 99,7 A. 2. Iqtisodiy kesim: Fiqt = 99,7 / '
+          '1,1 = 90,6 mm² → standart AS-95/16 tanlanadi. 3. Avariya toki (1 zanjir uzilganda): Iav = 2 × '
+          '99,7 = 199,4 A ≤ 330 A (Irux) — qizishdan o‘tdi! 4. Tojlanish sharti (110 kV): 95 mm² ≥ 70 mm² — '
+          'o‘tdi! Javob: 2 × AS-95/16. 6.2-amaliy masala. 40 km uzunlikdagi AS-120 liniyaning to‘la '
+          'qarshiligi Sharti: 110 kV bir zanjirli L = 40 km uzunlikdagi AS-120/19 liniyaning aktiv (R) va '
+          'induktiv (X) qarshiligini toping (yuqoridagi jadvaldan). Yechish: 1. Aktiv qarshilik: R = r0 · L '
+          '= 0,244 × 40 = 9,76 Ω. 2. Induktiv qarshilik: X = x0 · L = 0,415 × 40 = 16,60 Ω (ikki zanjirli '
+          'bo‘lsa ikkalasi ham 2 ga bo‘linadi). 6-dars bo‘yicha esda tuting',
+  'formulas': ['I_norm = S_max/(n·√3·U_nom)', 'F_iqt = I_norm / j_iqt', 'R = r₀·L', 'X = x₀·L']},
+ {'chapter': '7-dars. Kuchlanish yo‘qotilishi formulasi (ΔU, ΔU%) va GOST 32144-2013 me’yorlari',
+  'pages': (17, 17),
+  'text': 'AS simlarda alyuminiy tokni o‘tkazadi, ichidagi po‘lat o‘zak esa mexanik mustahkamlikni '
+          'ta’minlaydi. Sim kesimi avval iqtisodiy tok zichligidan (j_iqt) tanlanadi, so‘ngra avariya '
+          'qizishi (I_av ≤ I_rux) va tojlanishdan tekshiriladi. 110 kV da minimal kesim AS-70, 220 kV da esa '
+          'AS-240 dan kichik bo‘lmasligi kerak. O‘zini tekshirish savollari: 1. AS-120/19 belgisidagi 120 va '
+          '19 raqamlari nimani anglatadi? 2. Nega yuqori kuchlanishli havo liniyalarida mis emas, balki '
+          'po‘lat-alyuminiy (AS) sim ishlatiladi? 3. Ikki zanjirli liniyadan bitta zanjir uzilsa, qolgan '
+          'zanjirdagi tok necha baravar ortadi? 7-DARS • KUCHLANISH YO‘QOTILISHI VA ROSTLASH Kuchlanish '
+          'yo‘qotilishi, elektr sifati va kuchlanishni rostlash Dars maqsadi: Elektr liniyasidagi kuchlanish '
+          'yo‘qotilishini (ΔU%) hisoblash, GOST 32144-2013 bo‘yicha ruxsat etilgan kuchlanish og‘ishlarini '
+          'bilish hamda transformatorda kuchlanishni rostlash usullarini (RPN va PBV) o‘rganish. 7.1. Nega '
+          'liniya oxirida kuchlanish pasayib ketadi? Elektr toki liniyaning aktiv (R) va induktiv (X) '
+          'qarshiligidan o‘tganda kuchlanishning bir qismi yo‘qoladi — xuddi uzun suv quvurining oxirida '
+          'bosim pasayib qolgani kabi. Natijada manbada 230 V bo‘lgan kuchlanish tarmoq oxiridagi xonadonga '
+          '195–200 V bo‘lib yetib borishi mumkin. Past kuchlanishda chiroqlar xiralashadi, elektr motorlar '
+          'qiziydi va muzlatkich kompressorlari ishdan chiqadi. 7.1-formula. Uch fazali liniyada kuchlanish '
+          'yo‘qotilishi (ΔU va ΔU%) 𝛥𝑈= 𝑃· 𝑅+ 𝑄· 𝑋 𝑈nom 𝛥𝑈% = 𝑃· 𝑅+ 𝑄· 𝑋 𝑈nom 2 · 100% Birliklar mosligi: P '
+          '(MVt), Q (MVAr), R va X (Ω), Unom (kV) bo‘lganda ΔU to‘g‘ridan-to‘g‘ri kV da chiqadi! 7.2. Elektr '
+          'energiyasi sifati me’yorlari (GOST 32144-2013) O‘zbekistonda amaldagi GOST 32144-2013 standartiga '
+          'ko‘ra iste’molchi kirishidagi kuchlanish og‘ishi va chastota qat’iy chegaralangan: Sifat '
+          'ko‘rsatkichi Normal ruxsat etilgan chegara Cheklangan / Avariya chegarasi Kuchlanish og‘ishi (0,4 '
+          'kV) ±5% (220 V da 209–231 V) ±10% (198–242 V, qisqa muddat) Yuqori kuchlanish (110 kV) Normal '
+          'rejimda ≤ 5–10% isrof Avariya rejimida ≤ 15%',
+  'formulas': ['ΔU = (P·R + Q·X)/U_nom', 'ΔU% = (P·R + Q·X)/U_nom² · 100%']},
+ {'chapter': '7-dars. Kuchlanishni rostlash (RPN, PBV, UKRM) va 7.1–7.2 amaliy masalalar',
+  'pages': (18, 18),
+  'text': 'Sifat ko‘rsatkichi Normal ruxsat etilgan chegara Cheklangan / Avariya chegarasi Chastota og‘ishi '
+          '(50 Hz) ±0,2 Hz (95% vaqt davomida) ±0,4 Hz (100% vaqt davomida) 7.3. Kuchlanishni rostlashning '
+          'asosiy usullari Kuchlanishni me’yorida ushlab turish uchun elektr tarmoqlarida uchta asosiy '
+          'vosita qo‘llaniladi: 1. RPN (Yuklama ostida kuchlanishni rostlash): 35–110 kV li kuch '
+          'transformatorlariga o‘rnatiladi. Elektrni o‘chirmasdan turib avtomatik ravishda chulg‘am '
+          'o‘ramlari sonini ±9 × 1,78% (jami ±16%) oralig‘ida o‘zgartirib, iste’molchi kuchlanishini kun-tun '
+          'barqaror ushlab turadi! 2. PBV (Qo‘zg‘atishsiz almashtirish): 10/0,4 kV li kichik '
+          'transformatorlarda bo‘ladi. Faqat transformatorni tarmoqdan o‘chirgandan keyin qo‘lda ±2 × 2,5% '
+          '(±5%) ga (masalan, qishki/yozgi mavsumga) sozlanadi. 3. Reaktiv quvvat kompensatsiyasi (UKRM): '
+          '7.1-formuladan ko‘rinib turibdiki, Q ni kamaytirish Q · X qo‘shiluvchisini qisqartirib, liniya '
+          'oxiridagi kuchlanishni bevosita ko‘taradi. 7.1-amaliy masala. 110 kV liniyada kuchlanish '
+          'yo‘qotilishini hisoblash Sharti: 6.2-masaladagi 40 km uzunlikdagi 110 kV bir zanjirli AS-120 '
+          'liniya (R = 9,76 Ω, X = 16,60 Ω) orqali P = 25 MVt va Q = 15 MVAr quvvat uzatilmoqda. Liniyadagi '
+          'kuchlanish yo‘qotilishini (kV va % da) toping. Yechish: 1. ΔU = (25 × 9,76 + 15 × 16,60) / 110 = '
+          '(244 + 249) / 110 = 493 / 110 = 4,48 kV. 2. Foizda: ΔU% = (4,48 / 110) × 100% = 4,07% (normal '
+          'rejim uchun juda yaxshi ko‘rsatkich!). 7.2-amaliy masala. RPN pog‘onasini tanlash Sharti: 110/10 '
+          'kV nimstansiya kirishiga yuqoridagi liniya orqali 115 − 4,48 = 110,5 kV kuchlanish kelmoqda '
+          '(nominal 115 kV shoxobchada 10,5 kV chiqishi kerak). Transformatorning RPN pog‘onasi 1,78% (≈2,05 '
+          'kV). Kechki pikda shinalarda kuchlanishni 10,5 kV da ushlab turish uchun RPN qaysi pog‘onaga '
+          'o‘tkaziladi? Yechish: 1. Kuchlanish farqi: 110,5 − 115,0 = −4,5 kV. 2. Zarur pog‘ona soni: −4,5 / '
+          '2,05 = −2,2 → eng yaqin butun pog‘ona −2 pog‘ona (o‘ramlar kamaytirilib ikkilamchi kuchlanish '
+          '3,56% ga ko‘tariladi). 7-dars bo‘yicha esda tuting Kuchlanish yo‘qotilishi ham aktiv (P·R), ham '
+          'reaktiv (Q·X) quvvat oqimiga bog‘liq.',
+  'formulas': ['RPN: ±9×1,78% = ±16%', 'PBV: ±2×2,5% = ±5%']},
+ {'chapter': '8-dars. Elektr tarmoqlarida texnik isroflar va 35/110/220 kV taqqoslanishi',
+  'pages': (19, 19),
+  'text': 'GOST 32144-2013 bo‘yicha 0,4 kV tarmoqda kuchlanish og‘ishi normal rejimda ±5% dan oshmasligi '
+          'kerak. RPN transformatorni o‘chirmasdan avtomatik, PBV esa faqat o‘chirib qo‘lda rostlaydi. '
+          'O‘zini tekshirish savollari: 1. Kuchlanish yo‘qotilishini kamaytirish uchun muhandis qaysi 3 ta '
+          'parametrga ta’sir qila oladi? 2. RPN va PBV qurilmalari bir-biridan nimasi bilan farq qiladi? 3. '
+          'Nega yuqori kuchlanishli liniyalarda Q·X qo‘shiluvchisi ko‘pincha P·R dan katta bo‘ladi? 8-DARS • '
+          'QUVVAT VA ENERGIYA ISROFLARI Elektr tarmoqlarida quvvat va energiya isroflarini hisoblash Dars '
+          'maqsadi: Havo liniyalari va kuch transformatorlaridagi aktiv hamda reaktiv quvvat isroflarini '
+          '(ΔP, ΔQ), shuningdek maksimal isroflar vaqti (τ) yordamida yillik elektr energiyasi isroflarini '
+          '(ΔW) hisoblashni o‘rganish. 8.1. Elektr energiyasi uzatishda nima uchun yo‘qoladi? Elektr '
+          'energiyasi stansiyadan iste’molchigacha yetib kelguncha uning ma’lum qismi (O‘zbekiston '
+          'tarmoqlarida o‘rtacha 10–13%) liniya simlari va transformatorlarni qizdirishga sarflanadi. Bu '
+          'texnik isroflar deyiladi. Ularni aniq hisoblash har bir ETT loyihasining (NavDKTU, 2026) va '
+          'energiya auditining majburiy qismidir. 8.1-rasm. 20 MVt quvvatni 50 km ga uzatishda tarmoq '
+          'kuchlanishini 35 kV dan 110–220 kV ga oshirish isrofni keskin kamaytiradi.',
+  'formulas': ['ΔP ∝ 1/U²']},
+ {'chapter': '8-dars. Liniya va transformator isroflari, τ vaqti va 8.1–8.2 amaliy masalalar',
+  'pages': (20, 20),
+  'text': '8.2. Liniya va transformatorlardagi quvvat isroflari Elektr uzatish liniyasidagi aktiv (ΔPlin) va '
+          'reaktiv (ΔQlin) quvvat isroflari to‘la quvvat kvadratiga to‘g‘ri, kuchlanish kvadratiga esa '
+          'teskari proporsionaldir: 8.1-formula. Liniya va transformatordagi aktiv quvvat isroflari 𝛥𝑃lin = '
+          '𝑃2 + 𝑄2 𝑈nom 2 · 𝑅 𝛥𝑃tr = 𝑛· 𝛥𝑃0 + 1 𝑛· 𝛥𝑃𝑞· 𝑆max 𝑆nom 2 Bu yerda: n — parallel ishlayotgan '
+          'transformatorlar soni (1 yoki 2); ΔP0 — salt yurish isrofi; ΔPq — qisqa tutashuv isrofi. Liniya '
+          'reaktiv isrofi ΔQlin da R o‘rniga X qo‘yiladi. 8.3. Yillik elektr energiyasi isrofi (ΔW) va τ '
+          'vaqti Yuqoridagi formulalar faqat eng yuqori (pik) yuklamadagi bir lahzalik quvvat isrofini '
+          '(ΔPmax) beradi. Yil davomida yuklama o‘zgarib turgani uchun yillik energiya isrofini topishda '
+          'maksimal isroflar vaqti (τ) qo‘llaniladi: 8.2-formula. Maksimal isroflar vaqti (τ) va yillik '
+          'energiya isrofi (ΔW) 𝜏= 0,124 + 𝑇max 10000 2 · 8760 𝛥𝑊yil = 𝛥𝑃lin · 𝜏+ 𝑛· 𝛥𝑃0 · 8760 + 𝛥𝑃yuk,tr · '
+          '𝜏 E’tibor bering: transformatorning salt yurish isrofi (ΔP0) yil bo‘yi uzluksiz 8 760 soat davom '
+          'etadi, yuklama isroflari esa τ soatga ko‘paytiriladi! 8.1-amaliy masala. 110 kV liniyadagi quvvat '
+          'va yillik energiya isrofi Sharti: 7.1-masaladagi 40 km 110 kV liniya (R = 9,76 Ω) orqali P = 25 '
+          'MVt va Q = 15 MVAr uzatilmoqda (Tmax = 5 000 soat/yil). Liniyaning pik quvvat isrofi va yillik '
+          'energiya isrofini toping. Yechish: 1. Aktiv quvvat isrofi: ΔPlin = (25² + 15²) / 110² × 9,76 = '
+          '(850 / 12 100) × 9,76 = 0,686 MVt (686 kVt) (ya’ni 2,74%). 2. Maksimal isroflar vaqti: τ = (0,124 '
+          '+ 0,500)² × 8 760 = 0,3894 × 8 760 = 3 411 soat/yil. 3. Yillik energiya isrofi: ΔWlin = 0,686 MVt '
+          '× 3 411 soat = 2 340 MVt·soat/yil. 8.2-amaliy masala. 2 × 16 MVA nimstansiyada transformator '
+          'isroflari Sharti: 2 ta TDN-16000/110 transformator (ΔP0 = 19 kVt, ΔPq = 85 kVt) Smax = 21,5 MVA '
+          'yuklama bilan (τ = 3 411 soat) ishlamoqda. Yillik energiya isrofini toping. Yechish: 1. Salt '
+          'yurish isrofi: 2 × 19 kVt × 8 760 soat = 332 880 kVt·soat/yil. 2. Yuklama isrofi (pik): (1/2) × '
+          '85 × (21,5 / 16)² = 42,5 × 1,806 = 76,7 kVt.',
+  'formulas': ['ΔP_lin = (P² + Q²)/U_nom² · R',
+               'ΔP_tr = n·ΔP₀ + (1/n)·ΔP_q·(S_max/S_nom)²',
+               'τ = (0,124 + T_max/10000)² · 8760',
+               'ΔW_yil = ΔP_lin·τ + n·ΔP₀·8760 + ΔP_yuk,tr·τ']},
+ {'chapter': '8-dars yakuni va 9-dars kirish: Qisqa tutashuv (K(3), K(2), K(1)) va zarba toki',
+  'pages': (21, 21),
+  'text': '3. Yuklama energiya isrofi: 76,7 × 3 411 = 261 624 kVt·soat/yil. 4. Jami transformator isrofi: '
+          '332,9 + 261,6 = 594,5 MVt·soat/yil. 8-dars bo‘yicha esda tuting Liniya isrofi yuklama kvadratiga '
+          'to‘g‘ri, kuchlanish kvadratiga esa teskari proporsionaldir. Transformator salt yurish isrofi '
+          '(ΔP_0) yiliga 8 760 soat, yuklama isrofi esa τ soat bo‘yicha hisoblanadi. Isroflarni '
+          'kamaytirishning eng samarali usullari: cos φ ni oshirish, sim kesimini kattalashtirish va kam '
+          'yuklamada 1 ta transformatorni o‘chirish. O‘zini tekshirish savollari: 1. Nega yillik energiya '
+          'isrofini topishda ΔP_max ni 8 760 soatga emas, balki τ ga ko‘paytiramiz? 2. Yuklama 2 baravar '
+          'kamaysa, liniyadagi aktiv quvvat isrofi necha baravar kamayadi? 3. Tungi kam yuklamada 2 '
+          'transformatorli nimstansiyada bitta transformatorni vaqtincha o‘chirish qaysi isrofni tejaydi? '
+          '9-DARS • QISQA TUTASHUV, HIMOYA VA XAVFSIZLIK Qisqa tutashuv toklari, rele himoyasi (RZA) va '
+          'elektr xavfsizligi Dars maqsadi: Qisqa tutashuv (QT) turlari va xavfini tushunish, avtomatik '
+          'o‘chirgich va rele himoyasining (RZA) ishlash tamoyilini bilish hamda PUE bo‘yicha yerga ulash va '
+          'elektr xavfsizligi qoidalarini o‘zlashtirish. 9.1. Qisqa tutashuv (QT) nima va u nima uchun '
+          'xavfli? Qisqa tutashuv (QT) — bu izolyatsiya shikastlanishi yoki tasodifiy ulanish tufayli turli '
+          'fazalar orasida (yoki faza bilan yer/nol orasida) juda kichik qarshilikli yo‘l paydo bo‘lishidir. '
+          'Bunda tok kuchi normal ishchi tokdan 10–50 baravar oshib, minglab Amperga yetadi! Agar QT 0,1–0,5 '
+          'soniya ichida uzilmasa, simlar erib yong‘in chiqadi va transformatorlar portlab ketishi mumkin. '
+          'Turlari: uch fazali (K(3)) — eng og‘ir simmetrik QT (uskuna tanlashda asosiy hisob); ikki fazali '
+          '(K(2)); va eng ko‘p uchraydigan (70–80% holatda) — bir fazali yerga/nolga tutashuv (K(1)). '
+          '9.1-formula. Uch fazali qisqa tutashuv toki va zarba toki 𝐼𝑞 ( 3 ) = 𝑈o‘rt √3 · √𝑅𝛴 2 + 𝑋𝛴 2 '
+          '𝑖zarb = √ 2 · 𝑘zarb · 𝐼𝑞 ( 3 ) Bu yerda: RΣ, XΣ — manbadan QT nuqtasigacha bo‘lgan umumiy '
+          'qarshilik (Ω); kzarb = 1,3–1,8 — zarba koeffitsiyenti (elektrodinamik mustahkamlikni tekshirish '
+          'uchun).',
+  'formulas': ['I_q^(3) = U_o‘rt/(√3·√(R_Σ² + X_Σ²))', 'i_zarb = √2·k_zarb·I_q^(3)']},
+ {'chapter': '9-dars. Rele himoyasi (RZA 4 talabi), o‘chirgichlar, UZO 30 mA, R_PE ≤ 4 Ω va PTB 5 qoidasi',
+  'pages': (22, 22),
+  'text': '9.2. Rele himoyasi va avtomatika (RZA) hamda o‘chirgichlar Elektr tarmog‘ining «immunitet tizimi» '
+          '— bu Rele himoyasi va avtomatika (RZA) hamda avtomatik o‘chirgichlardir. RZA ga 4 ta qat’iy talab '
+          'qo‘yiladi: (1) Selektivlik (faqat avariya bo‘lgan uchastkani o‘chirib, sog‘lom qismlarni '
+          'qoldirish); (2) Tezkorlik (millisoniyalarda ishlash); (3) Sezgirlik (eng uzoq nuqtadagi kichik QT '
+          'ni ham sezish); (4) Ishonchlilik (kerak paytda rad etmaslik, tinch paytda yolg‘on ishlamaslik). '
+          'Himoya qurilmasi Kuchlanish darajasi Vazifasi va qo‘llanilishi Avtomatik o‘chirgich (MCB/MCCB) '
+          '0,23 / 0,4 kV O‘ta yuklanish (issiq) va qisqa tutashuvdan (magnit) himoya UZO / Difavtomat (RCD) '
+          '0,23 / 0,4 kV 30 mA sizish tokida 0,04 soniyada o‘chirib insonni tok urishidan saqlaydi Vakuumli '
+          '/ Elegaz (SF₆) o‘chirgich 6–500 kV Yuqori kuchlanishli nimstansiyalarda katta QT tokini yoyi '
+          'bilan uzish Tok o‘chirish (MTZ) va Differensial himoya 6–500 kV (RZA) Liniya va '
+          'transformatorlarni mikroprotsessorli relelar bilan himoyalash 9.3. Elektr xavfsizligi va yerga '
+          'ulash (PUE) Inson tanasi uchun 50 mA (0,05 A) dan yuqori o‘zgaruvchan tok hayot uchun o‘ta '
+          'xavflidir. Zamonaviy bino va korxonalarda uchta himoya qalqoni birgalikda ishlaydi: (1) Himoya '
+          'yerga ulash (PE) — barcha metall korpuslarni yerga ulash (0,4 kV da PUE me’yori: RPE ≤ 4 Ω); (2) '
+          'TN-S / TN-C- S tizimi (alohida ishchi nol N va himoya yerga ulash PE simlari); (3) UZO (30 mA) — '
+          'nam xonalar va rozetkalar uchun majburiy! Ta’mirlashda elektr xavfsizligining 5 oltin qoidasi '
+          '(PTB) (1) Tarmoqni barcha tomondan o‘chiring va ko‘rinadigan uzilish hosil qiling; (2) Qayta '
+          'ulanishdan bloklab, «Ulanmasin! Odamlar ishlamoqda!» plakatini iling; (3) Maxsus indikator bilan '
+          'kuchlanish yo‘qligini tekshiring; (4) Ko‘chma yerga ulagich qo‘ying; (5) Ish joyini to‘sib, '
+          'xavfsizlik belgisini o‘rnating. 9.1-amaliy masala. 10 kV shinalarda uch fazali qisqa tutashuv '
+          'tokini topish Sharti: 110/10 kV nimstansiyaning 10 kV (Uo‘rt = 10,5 kV) shinalarigacha bo‘lgan '
+          'umumiy induktiv qarshilik XΣ = 1,15 Ω (RΣ ≈ 0,15 Ω). Uch fazali QT tokini va zarba tokini (kzarb '
+          '= 1,8) hisoblang. Yechish:',
+  'formulas': ['R_PE ≤ 4 Ω', 'I_UZO = 30 mA (0,04 s)']},
+ {'chapter': '9-dars. 10 kV shinalarda QT toki (9.1-masala) va xonadon avtomat/UZO tanlash (9.2-masala)',
+  'pages': (23, 23),
+  'text': '1. To‘la qarshilik: ZΣ = √(0,15² + 1,15²) = 1,16 Ω. 2. QT toki: Iq(3) = 10,5 / (1,732 × 1,16) = '
+          '5,23 kA (5 230 A). 3. Zarba toki: izarb = 1,414 × 1,8 × 5,23 = 13,3 kA → kamida 20 kA uzish '
+          'qobiliyatli vakuumli o‘chirgich tanlanadi. 9.2-amaliy masala. Xonadon avtomati va UZO tanlash '
+          'Sharti: Hammomdagi 2,2 kVt li elektr suv isitkich (230 V) uchun qaysi avtomatik o‘chirgich va UZO '
+          'tanlanadi? Yechish: 1. Ishchi tok: I = 2 200 / 230 = 9,57 A. 2. Tanlov: C16 (16 A) avtomat + 30 '
+          'mA (yoki 10 mA) UZO (yoki 16 A / 30 mA difavtomat) hamda 3×2,5 mm² mis kabel (PE simi bilan). '
+          '9-dars bo‘yicha esda tuting Qisqa tutashuv toki normal tokdan o‘nlab baravar katta bo‘lib, RZA va '
+          'o‘chirgich uni soniyaning ulushida uzishi shart. Selektivlik — faqat nosoz uchastkani uzib, '
+          'qolgan iste’molchilarni elektrsiz qoldirmaslik tamoyilidir. 0,4 kV tarmoqlarda yerga ulash '
+          'qarshiligi R_PE ≤ 4 Ω va inson himoyasi uchun 30 mA UZO qo‘llaniladi. O‘zini tekshirish '
+          'savollari: 1. Oddiy avtomatik o‘chirgich (MCB) va UZO (RCD) o‘rtasidagi asosiy vazifa farqi '
+          'nimada? 2. RZA ning selektivlik talabi buzilsa tarmoqda qanday holat yuz beradi? 3. Nega yerga '
+          'ulashsiz metall korpusli kir yuvish mashinasi hayot uchun xavfli? 10-DARS • IQTISODIY TAQQOSLASH '
+          'VA SMART GRID',
+  'formulas': ['Z_Σ = √(R_Σ² + X_Σ²)', 'I_q^(3) = 5,23 kA', 'i_zarb = 13,3 kA']},
+ {'chapter': '10-dars. Texnik-iqtisodiy taqqoslash (Z mezoni) va Smart Grid 4 tayanchi (ASKUE, SCADA, IEC '
+             '61850)',
+  'pages': (24, 24),
+  'text': 'Tarmoqni texnik-iqtisodiy taqqoslash, ASKUE va Smart Grid Dars maqsadi: Elektr tarmog‘i '
+          'variantlarini keltirilgan yillik xarajatlar (Z) bo‘yicha taqqoslashni (NavDKTU ETT, 2026) hamda '
+          'zamonaviy raqamli energetika (ASKUE, SCADA, Smart Grid) tamoyillarini o‘rganish. 10.1. Tarmoq '
+          'variantlarini texnik-iqtisodiy taqqoslash (NavDKTU ETT) Tarmoqni loyihalashda odatda 2–3 ta '
+          'texnik jihatdan yaroqli variant (masalan, 110 kV radial sxema va 110 kV halqasimon sxema) ishlab '
+          'chiqiladi. Qaysi biri eng foydali? Eng arzon quriladigan variant ko‘pincha katta energiya isrofi '
+          'berib, 10 yilda qimmatga tushib ketadi. Shu sababli elektr energetikasida eng maqbul variant '
+          'keltirilgan yillik xarajatlar (Z) minimumi bo‘yicha tanlanadi: 10.1-formula. Keltirilgan yillik '
+          'xarajatlar (Z) mezoni 𝑍= 𝐸𝑛· 𝐾+ 𝐶eksp 𝐶eksp = 𝐶am + 𝐶isrof ( 𝐶isrof = 𝛥𝑊yil · 𝛽) Bu yerda: K — '
+          'kapital qo‘yilma (liniya va nimstansiya qurilish narxi); En — me’yoriy samaradorlik '
+          'koeffitsiyenti (0,12); Cam — amortizatsiya va ta’mirlash (~6–8% K dan); Cisrof — yillik energiya '
+          'isroflari qiymati (β — 1 kVt·soat narxi). Eng kichik Z ga ega variant g‘olib hisoblanadi! 10.2. '
+          'Zamonaviy raqamli energetika: ASKUE, SCADA va Smart Grid Bugungi O‘zbekiston elektr energetikasi '
+          'an’anaviy bir tomonlama tarmoqdan ikki tomonlama Aqlli tarmoq (Smart Grid) ga o‘tmoqda. Uning '
+          'to‘rtta tayanch texnologiyasi: Texnologiya Amaliy vazifasi va O‘zbekistondagi o‘rni ASKUE (Aqlli '
+          'hisoblagichlar) Elektr iste’molini masofadan real vaqtda o‘lchash, tijorat isroflarini '
+          '(o‘g‘irlikni) yo‘qotish va quyosh FES dan tarmoqqa sotilgan energiyani (ikki tomonlama) '
+          'hisoblash. SCADA / EMS Dispetcher markazidan barcha nimstansiyalar kuchlanishi, quvvati va '
+          'o‘chirgichlarini real vaqtda nazorat qilish va masofadan boshqarish tizimi. Taqsimlangan '
+          'generatsiya + BESS Iste’molchilar (prosumerlar) tomidagi quyosh FES lari va yirik BESS '
+          'akkumulyatorlari orqali kechki pik yuklamani yumshatish va tarmoq isrofini kamaytirish. Raqamli '
+          'nimstansiya (IEC 61850) Mis kabellar o‘rniga optik tolali aloqa va raqamli rele himoyasidan '
+          'foydalanib, avariyalarni bir necha millisoniyada aniqlash va izolyatsiyalash.',
+  'formulas': ['Z = E_n·K + C_am + ΔW_yil·β', 'E_n = 0,12']},
+ {'chapter': '10-dars. To‘rt energetika sohasi bog‘liqligi va 10.1–10.2 iqtisodiy samara masalalari',
+  'pages': (25, 25),
+  'text': 'To‘rtta energetika sohasining o‘zaro bog‘liqligi Ushbu 4 kitoblik majmuada o‘rgangan barcha '
+          'yo‘nalishlar aslida bitta yaxlit tizimdir: Issiqlik energetikasi (1-kitob) va Quyosh energetikasi '
+          '(2-kitob) energiya ishlab chiqaradi; Elektr energetikasi (4-kitob) uni sifatli va isrofsiz '
+          'yetkazib beradi; Energiya auditi (3-kitob) esa barcha bo‘g‘inlarda isrofni topib, tizimni '
+          'tejamkor qiladi! 10.1-amaliy masala. Ikki tarmoq variantini keltirilgan xarajat (Z) bo‘yicha '
+          'taqqoslash Sharti: 1-variant (radial): K1 = 40 mlrd so‘m, Cam,1 = 2,8 mlrd so‘m/yil, yillik isrof '
+          'ΔW1 = 3,5 mln kVt·soat. 2-variant (halqa): K2 = 44 mlrd so‘m, Cam,2 = 3,08 mlrd so‘m/yil, ΔW2 = '
+          '2,1 mln kVt·soat. En = 0,12 va β = 1 100 so‘m/kVt·soat bo‘lsa, qaysi variant foydali? Yechish: 1. '
+          '1-variant: Cisrof,1 = 3,5 mln × 1 100 = 3,85 mlrd so‘m. Z1 = 0,12 × 40 + 2,8 + 3,85 = 4,8 + 6,65 '
+          '= 11,45 mlrd so‘m/yil. 2. 2-variant: Cisrof,2 = 2,1 mln × 1 100 = 2,31 mlrd so‘m. Z2 = 0,12 × 44 '
+          '+ 3,08 + 2,31 = 5,28 + 5,39 = 10,67 mlrd so‘m/yil. Xulosa: 2-variant (halqa) qurilishi 4 mlrd '
+          'qimmatroq bo‘lsa-da, isrofi ancha kamligi uchun yiliga 0,78 mlrd so‘m arzon tushadi va g‘olib '
+          'tanlanadi! 10.2-amaliy masala. Tarmoq isrofini 2% ga kamaytirishning yillik iqtisodiy samarasi '
+          'Sharti: Tuman elektr tarmog‘i yiliga 200 mln kVt·soat energiya uzatadi. ASKUE va UKRM joriy etish '
+          'orqali umumiy isroflar 12% dan 10% ga tushirildi. Yiliga qancha elektr va pul tejaladi? (1 100 '
+          'so‘m/kVt·soat). Yechish: 1. Tejalgan energiya: 200 mln × 0,02 = 4,0 mln kVt·soat/yil. 2. '
+          'Iqtisodiy samara: 4,0 mln × 1 100 = 4,4 mlrd so‘m/yil (hamda 2 308 tonna CO₂ kamayishi!). 10-dars '
+          'bo‘yicha esda tuting Tarmoq variantlari faqat qurilish narxi (K) bilan emas, keltirilgan yillik '
+          'xarajat Z = E_n·K + C_am + C_isrof bilan taqqoslanadi. ASKUE, SCADA va raqamli nimstansiyalar '
+          '(IEC 61850) elektr tarmog‘ining ishonchliligi va shaffofligini oshiradi.',
+  'formulas': ['Z₁ = 11,45 mlrd', 'Z₂ = 10,67 mlrd', 'ΔZ = 0,78 mlrd so‘m/yil']},
+ {'chapter': '10-dars xulosasi va o‘zini tekshirish savollari (Smart Grid va ASKUE)',
+  'pages': (26, 26),
+  'text': 'Smart Grid an’anaviy stansiyalarni quyosh FES, BESS va aqlli iste’molchilar bilan yagona tizimga '
+          'birlashtiradi. O‘zini tekshirish savollari: 1. Nega qurilish narxi eng arzon tarmoq varianti har '
+          'doim ham iqtisodiy jihatdan eng foydali bo‘lavermaydi? 2. ASKUE tizimi quyosh paneli o‘rnatgan '
+          'xonadonlar uchun nima sababdan zarur? 3. Smart Grid ning an’anaviy elektr tarmog‘idan asosiy '
+          'farqi nimada?',
+  'formulas': []},
+ {'chapter': 'Yakuniy ilova A.1–A.2. Elektr energetikasi tezkor formulalar jadvali va O‘zbekiston me’yorlari '
+             '(PUE, GOST 32144-2013, IEC 61850)',
+  'pages': (27, 27),
+  'text': 'YAKUNIY ILOVA • TEZKOR MUHANDISLIK MA’LUMOTNOMASI Asosiy formulalar, standart qatorlar va '
+          'O‘zbekiston normalari Elektr tarmoqlarini loyihalash, hisoblash va ekspluatatsiya qilishda eng '
+          'ko‘p ishlatiladigan tezkor formulalar, standart qiymatlar hamda me’yoriy hujjatlar jamlanmasi. '
+          'A.1. Elektr energetikasi bo‘yicha tezkor formulalar jadvali Kattalik / Masala Formula / Standart '
+          'qiymat Amaliy izoh Uch fazali tok I = S / (√3 · Unom) = P / (√3 · U · cos φ) √3 ≈ 1,732; U = 0,4; '
+          '10; 35; 110 kV Quvvat uchburchagi S = √(P² + Q²); Q = P · tan φ cos φ = P / S (maqsad: ≥0,95) '
+          'Kondensator quvvati Qk = P · (tan φ1 − tan φ2) UKRM quvvatini tanlash Still formulasi Unom = 4,34 '
+          '· √(L + 16 · P) Optimal kuchlanish (kV) 2 ta transformator Snom ≥ Smax / 1,4 I va II toifa '
+          'nimstansiyalar (PUE) Iqtisodiy sim kesimi Fiqt = Inorm / jiqt AS sim: jiqt = 1,0–1,1 A/mm² '
+          'Kuchlanish yo‘qotilishi ΔU% = (P·R + Q·X) / U² × 100% 0,4 kV: ±5%; 110 kV: ≤10% Liniya aktiv '
+          'isrofi ΔP = (P² + Q²) / U² · R ΔW = ΔP · τ Uch fazali QT toki Iq (3) = Uo‘rt / (√3 · ZΣ) '
+          'O‘chirgich va RZA tanlash Keltirilgan xarajat Z = 0,12 · K + Cam + ΔW · β Eng kichik Z — optimal '
+          'variant A.2. Asosiy me’yoriy hujjatlar va metodik manbalar 1. A. O. Norqulov, F. M. Raximov, I. '
+          'B. Tog‘ayev, B. Ramazonov (2026). «Elektr tarmoqlari va tizimlari» fanidan kurs loyihalarini '
+          'bajarish bo‘yicha uslubiy ko‘rsatma. Navoiy: Navoiy davlat konchilik va texnologiyalar '
+          'universiteti. 2. PUE (Elektr qurilmalarini tuzish qoidalari): Iste’molchilarning ishonchlilik '
+          'toifalari, iqtisodiy tok zichligi, ruxsat etilgan qizish toklari, himoya va yerga ulash (RPE ≤ 4 '
+          'Ω) me’yorlari. 3. GOST 32144-2013: Umumiy maqsadli elektr ta’minoti tizimlarida elektr energiyasi '
+          'sifati me’yorlari (kuchlanish og‘ishi ±5%/±10%, chastota 50 Hz ±0,2 Hz). 4. IEC 60364 / IEC '
+          '61850: Past kuchlanishli elektr qurilmalari xavfsizligi hamda raqamli nimstansiyalar va Smart '
+          'Grid aloqa standartlari.',
+  'formulas': ['I = S/(√3·U_nom)',
+               'S = √(P²+Q²)',
+               'Q_k = P·(tan φ₁−tan φ₂)',
+               'U_nom = 4,34·√(L+16·P)',
+               'S_nom ≥ S_max/1,4',
+               'F_iqt = I_norm/j_iqt',
+               'ΔU% = (P·R+Q·X)/U²·100%',
+               'ΔP = (P²+Q²)/U²·R',
+               'I_q^(3) = U_o‘rt/(√3·Z_Σ)',
+               'Z = 0,12·K+C_am+ΔW·β']}]
 
 AUDIT_HANDBOOK_CHUNKS: list[dict[str, object]] = [
     {
