@@ -164,8 +164,8 @@ export const AuthorModal: React.FC<AuthorModalProps> = ({ open, onClose }) => {
         </button>
 
         {/* Portrait & Identity */}
-        <div className="flex flex-col items-center text-center">
-          <div className="mb-4 h-48 w-36 overflow-hidden rounded-2xl border-2 border-sky-400/70 bg-slate-900 shadow-lg shadow-sky-500/20">
+        <div className="flex flex-col items-center pt-4 text-center sm:pt-2">
+          <div className="mb-4 aspect-[3/4] w-36 overflow-hidden rounded-2xl border-2 border-sky-400/75 bg-slate-900 shadow-lg shadow-sky-500/20 ring-2 ring-sky-400/20 sm:w-40">
             <img
               src="/author-nurmuhammad.jpg"
               alt={c.name}
@@ -173,13 +173,13 @@ export const AuthorModal: React.FC<AuthorModalProps> = ({ open, onClose }) => {
             />
           </div>
 
-          <h2 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+          <h2 className="w-full px-4 text-center text-xl font-bold leading-snug tracking-tight text-white break-words sm:text-2xl">
             {c.name}
           </h2>
-          <p className="mt-1.5 text-sm font-medium text-sky-400">
+          <p className="mt-1.5 px-4 text-center text-sm font-medium text-sky-400 break-words">
             {c.roles}
           </p>
-          <p className="mt-1 text-xs text-slate-400">
+          <p className="mt-1 px-4 text-center text-xs text-slate-400">
             {c.copyright}
           </p>
         </div>

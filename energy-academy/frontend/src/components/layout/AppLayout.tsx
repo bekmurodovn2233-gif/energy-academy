@@ -50,18 +50,18 @@ export const AppLayout: React.FC<AppLayoutProps> = ({ children }) => {
 
         <footer className="border-t border-slate-200/80 bg-white/90 px-4 py-3 text-xs text-slate-600 backdrop-blur dark:border-slate-800/80 dark:bg-slate-900/90 dark:text-slate-400 lg:px-8">
           <div className="mx-auto flex w-full max-w-7xl flex-col items-center justify-between gap-2 sm:flex-row">
-            <p className="text-center sm:text-left">{footer.copyright}</p>
+            <p className="px-2 text-center break-words sm:px-0 sm:text-left">{footer.copyright}</p>
             <button
               type="button"
               onClick={() => setAuthorOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-sky-500/40 bg-sky-500/10 px-3 py-1 font-medium text-sky-700 transition hover:bg-sky-500/20 dark:text-sky-300"
+              className="inline-flex shrink-0 items-center gap-2 rounded-full border border-sky-500/40 bg-sky-500/10 px-3 py-1 font-medium text-sky-700 transition hover:bg-sky-500/20 dark:text-sky-300"
             >
               <img
                 src="/author-nurmuhammad.jpg"
                 alt="Bekmurodov Nurmuhammad"
-                className="h-5 w-5 rounded-full object-cover object-top"
+                className="h-6 w-6 shrink-0 rounded-full border border-sky-400/70 bg-slate-900 object-cover object-top"
               />
-              <Award className="h-3.5 w-3.5" />
+              <Award className="h-3.5 w-3.5 shrink-0" />
               <span>{footer.button}</span>
             </button>
           </div>

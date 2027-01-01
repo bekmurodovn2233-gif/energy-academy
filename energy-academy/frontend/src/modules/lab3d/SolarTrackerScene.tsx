@@ -16,12 +16,14 @@ const setCursor = (cursor: 'pointer' | 'auto') => {
   }
 };
 
-const ROW_Z = [-2.6, 0, 2.6];
-const COL_X = [-4.2, -2.0, 0.2, 2.4];
+const ROW_Z = [-2.85, 0, 2.85];
+const COL_X = [-4.6, -2.35, -0.1, 2.15];
 
 /**
- * Lab 2: Solar PV Power Plant 3D Scene (Diurnal Sun Arc + 3x4 Single-Axis Tracker Array + Inverter).
- * Tilts smoothly toward telemetry.effectiveTiltDeg and scales illumination with effectiveIrradianceWm2.
+ * Lab 2: Utility-Scale Solar PV Power Plant (Quyosh FES) 3D Scene.
+ * Features aluminum-framed PV cell-grid modules, concrete support piers,
+ * animated single-axis torque-tube trackers, galvanized cable trays,
+ * central grid-tie inverter station, and 20ft BESS battery storage container.
  */
 export const SolarTrackerScene: React.FC<SolarTrackerSceneProps> = ({
   params,
@@ -53,7 +55,7 @@ export const SolarTrackerScene: React.FC<SolarTrackerSceneProps> = ({
     onPointerOut: () => setCursor('auto'),
   });
 
-  const highlight = (id: string) => (selectedComponent === id ? '#38bdf8' : '#000000');
+  const highlight = (id: string) => (selectedComponent === id ? '#0284c7' : '#000000');
   const highlightIntensity = (id: string) => (selectedComponent === id ? 0.35 : 0);
 
   const irrFactor = Math.min(1, telemetry.effectiveIrradianceWm2 / 1000);
@@ -61,115 +63,235 @@ export const SolarTrackerScene: React.FC<SolarTrackerSceneProps> = ({
 
   return (
     <group>
-      {/* Solar farm gravel pad */}
-      <mesh position={[0, 0.04, 0]} receiveShadow>
-        <boxGeometry args={[15.5, 0.08, 10.0]} />
-        <meshStandardMaterial color="#1e293b" roughness={0.95} metalness={0.05} />
+      {/* Compacted gravel solar farm yard */}
+      <mesh position={[0.4, 0.05, 0]} receiveShadow>
+        <boxGeometry args={[17.2, 0.1, 10.6]} />
+        <meshStandardMaterial color="#d2cec4" roughness={0.95} metalness={0.02} />
+      </mesh>
+      {/* Concrete perimeter service road strip */}
+      <mesh position={[4.0, 0.105, 0]} receiveShadow>
+        <boxGeometry args={[1.3, 0.015, 10.4]} />
+        <meshStandardMaterial color="#a8b1bc" roughness={0.86} metalness={0.05} />
       </mesh>
 
       {/* 1. Diurnal Sun Source */}
       <group position={telemetry.sunPosition} {...selectProps('sun_source')}>
         <mesh>
-          <sphereGeometry args={[0.95, 24, 24]} />
+          <sphereGeometry args={[0.92, 28, 28]} />
           <meshStandardMaterial
-            color="#fde047"
-            emissive="#fbbf24"
+            color="#fef08a"
+            emissive="#f59e0b"
             emissiveIntensity={selectedComponent === 'sun_source' ? 2.8 : 2.1}
           />
         </mesh>
+        {/* Soft solar corona halo */}
+        <mesh>
+          <sphereGeometry args={[1.25, 20, 20]} />
+          <meshStandardMaterial color="#fde68a" transparent opacity={0.22} roughness={1} />
+        </mesh>
         <pointLight
-          color="#fde68a"
-          intensity={1.5 + telemetry.effectiveIrradianceWm2 / 450}
-          distance={36}
+          color="#fffbeb"
+          intensity={1.6 + telemetry.effectiveIrradianceWm2 / 420}
+          distance={38}
         />
       </group>
 
       {/* 2. 3x4 Single-Axis PV Tracker Array */}
-      <group position={[-0.6, 0.08, 0]} {...selectProps('pv_array')}>
-        {ROW_Z.map((zPos, rowIdx) =>
-          COL_X.map((xPos, colIdx) => {
-            const flatIdx = rowIdx * COL_X.length + colIdx;
-            return (
-              <group key={`${rowIdx}-${colIdx}`} position={[xPos, 0, zPos]}>
-                {/* Galvanized steel pedestal */}
-                <mesh position={[0, 0.65, 0]} castShadow>
-                  <cylinderGeometry args={[0.08, 0.1, 1.3, 12]} />
-                  <meshStandardMaterial color="#64748b" metalness={0.7} roughness={0.35} />
-                </mesh>
+      <group position={[-0.6, 0.1, 0]} {...selectProps('pv_array')}>
+        {ROW_Z.map((zPos, rowIdx) => (
+          <React.Fragment key={`row-${rowIdx}`}>
+            {/* Galvanized DC cable tray running along each tracker row to the inverter */}
+            <mesh position={[1.45, 0.06, zPos + 1.05]} castShadow receiveShadow>
+              <boxGeometry args={[11.2, 0.06, 0.18]} />
+              <meshStandardMaterial color="#94a3b8" metalness={0.75} roughness={0.35} />
+            </mesh>
+            {/* Red/Black DC home-run cables inside tray */}
+            <mesh position={[1.45, 0.1, zPos + 1.01]}>
+              <boxGeometry args={[11.1, 0.025, 0.035]} />
+              <meshStandardMaterial color="#dc2626" roughness={0.5} />
+            </mesh>
+            <mesh position={[1.45, 0.1, zPos + 1.09]}>
+              <boxGeometry args={[11.1, 0.025, 0.035]} />
+              <meshStandardMaterial color="#1e293b" roughness={0.5} />
+            </mesh>
 
-                {/* Rotating torque-tube + PV table */}
-                <group
-                  position={[0, 1.32, 0]}
-                  ref={(el) => {
-                    trackerRefs.current[flatIdx] = el;
-                  }}
-                >
-                  {/* Torque tube */}
-                  <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
-                    <cylinderGeometry args={[0.05, 0.05, 1.85, 10]} />
-                    <meshStandardMaterial color="#94a3b8" metalness={0.75} roughness={0.3} />
+            {COL_X.map((xPos, colIdx) => {
+              const flatIdx = rowIdx * COL_X.length + colIdx;
+              return (
+                <group key={`${rowIdx}-${colIdx}`} position={[xPos, 0, zPos]}>
+                  {/* Cast-in-place concrete foundation pier */}
+                  <mesh position={[0, 0.16, 0]} castShadow receiveShadow>
+                    <cylinderGeometry args={[0.2, 0.24, 0.32, 14]} />
+                    <meshStandardMaterial color="#9ca3af" roughness={0.9} metalness={0.05} />
                   </mesh>
-                  {/* Aluminum module frame */}
-                  <mesh position={[0, 0.08, 0]} castShadow receiveShadow>
-                    <boxGeometry args={[1.65, 0.06, 1.9]} />
-                    <meshStandardMaterial
-                      color="#cbd5e1"
-                      metalness={0.75}
-                      roughness={0.25}
-                      emissive={highlight('pv_array')}
-                      emissiveIntensity={highlightIntensity('pv_array')}
-                    />
+                  {/* Galvanized steel driven H-post */}
+                  <mesh position={[0, 0.78, 0]} castShadow>
+                    <boxGeometry args={[0.11, 1.15, 0.13]} />
+                    <meshStandardMaterial color="#94a3b8" metalness={0.78} roughness={0.3} />
                   </mesh>
-                  {/* Monocrystalline silicon PV cell surface */}
-                  <mesh position={[0, 0.12, 0]}>
-                    <boxGeometry args={[1.55, 0.02, 1.8]} />
-                    <meshStandardMaterial
-                      color="#1e3a8a"
-                      metalness={0.8}
-                      roughness={0.18}
-                      emissive="#1d4ed8"
-                      emissiveIntensity={0.08 + irrFactor * 0.35}
-                    />
+                  {/* Slew-drive tracker actuator housing */}
+                  <mesh position={[0, 1.32, 0]} castShadow>
+                    <boxGeometry args={[0.22, 0.22, 0.26]} />
+                    <meshStandardMaterial color="#334155" metalness={0.7} roughness={0.35} />
                   </mesh>
+
+                  {/* Rotating torque-tube + aluminum-framed PV module table */}
+                  <group
+                    position={[0, 1.44, 0]}
+                    ref={(el) => {
+                      trackerRefs.current[flatIdx] = el;
+                    }}
+                  >
+                    {/* Main galvanized torque tube */}
+                    <mesh rotation={[Math.PI / 2, 0, 0]} castShadow>
+                      <cylinderGeometry args={[0.055, 0.055, 2.05, 12]} />
+                      <meshStandardMaterial color="#cbd5e1" metalness={0.82} roughness={0.25} />
+                    </mesh>
+                    {/* Cross mounting purlins */}
+                    {[-0.65, 0.65].map((zPurlin) => (
+                      <mesh key={`p-${zPurlin}`} position={[0, 0.05, zPurlin]} castShadow>
+                        <boxGeometry args={[1.68, 0.04, 0.06]} />
+                        <meshStandardMaterial color="#94a3b8" metalness={0.8} roughness={0.3} />
+                      </mesh>
+                    ))}
+                    {/* Anodized aluminum outer frame */}
+                    <mesh position={[0, 0.1, 0]} castShadow receiveShadow>
+                      <boxGeometry args={[1.76, 0.055, 2.02]} />
+                      <meshStandardMaterial
+                        color="#e2e8f0"
+                        metalness={0.85}
+                        roughness={0.22}
+                        emissive={highlight('pv_array')}
+                        emissiveIntensity={highlightIntensity('pv_array')}
+                      />
+                    </mesh>
+                    {/* Monocrystalline silicon glass PV laminate */}
+                    <mesh position={[0, 0.132, 0]}>
+                      <boxGeometry args={[1.66, 0.016, 1.92]} />
+                      <meshPhysicalMaterial
+                        color="#102a68"
+                        metalness={0.65}
+                        roughness={0.14}
+                        clearcoat={0.75}
+                        clearcoatRoughness={0.12}
+                        emissive="#1d4ed8"
+                        emissiveIntensity={0.08 + irrFactor * 0.3}
+                      />
+                    </mesh>
+                    {/* Fine silver cell-grid busbar lines (X & Z) */}
+                    {[-0.55, 0, 0.55].map((xLine) => (
+                      <mesh key={`gx-${xLine}`} position={[xLine, 0.142, 0]}>
+                        <boxGeometry args={[0.015, 0.004, 1.92]} />
+                        <meshStandardMaterial color="#cbd5e1" metalness={0.85} roughness={0.25} />
+                      </mesh>
+                    ))}
+                    {[-0.64, -0.21, 0.21, 0.64].map((zLine) => (
+                      <mesh key={`gz-${zLine}`} position={[0, 0.142, zLine]}>
+                        <boxGeometry args={[1.66, 0.004, 0.015]} />
+                        <meshStandardMaterial color="#cbd5e1" metalness={0.85} roughness={0.25} />
+                      </mesh>
+                    ))}
+                  </group>
                 </group>
-              </group>
-            );
-          })
-        )}
+              );
+            })}
+          </React.Fragment>
+        ))}
+
+        {/* Main north-south collector cable tray into Inverter Skid */}
+        <mesh position={[5.35, 0.06, 0.5]} castShadow receiveShadow>
+          <boxGeometry args={[0.24, 0.06, 7.6]} />
+          <meshStandardMaterial color="#94a3b8" metalness={0.75} roughness={0.35} />
+        </mesh>
       </group>
 
-      {/* 3. Central Grid-Tie Inverter Station */}
-      <group position={[5.4, 0.08, 1.2]} {...selectProps('inverter')}>
-        {/* Concrete equipment skid */}
-        <mesh position={[0, 0.12, 0]} receiveShadow>
-          <boxGeometry args={[2.2, 0.24, 2.4]} />
-          <meshStandardMaterial color="#334155" roughness={0.85} />
+      {/* 3. Central Grid-Tie Inverter Station + BESS Container */}
+      <group position={[6.1, 0.1, 0.2]} {...selectProps('inverter')}>
+        {/* Reinforced concrete equipment pad */}
+        <mesh position={[0, 0.12, 0]} castShadow receiveShadow>
+          <boxGeometry args={[2.8, 0.24, 6.8]} />
+          <meshStandardMaterial color="#94a3b8" roughness={0.85} metalness={0.05} />
         </mesh>
-        {/* Main inverter cabinet */}
-        <mesh position={[0, 1.15, 0]} castShadow receiveShadow>
-          <boxGeometry args={[1.5, 1.85, 1.6]} />
-          <meshStandardMaterial
-            color="#475569"
-            metalness={0.6}
-            roughness={0.35}
-            emissive={highlight('inverter')}
-            emissiveIntensity={highlightIntensity('inverter')}
-          />
-        </mesh>
-        {/* DC combiner box */}
-        <mesh position={[-0.85, 0.95, 0]} castShadow>
-          <boxGeometry args={[0.28, 0.75, 0.65]} />
-          <meshStandardMaterial color="#64748b" metalness={0.65} roughness={0.35} />
-        </mesh>
-        {/* Live AC output LED bar */}
-        <mesh position={[0, 1.65, 0.82]}>
-          <boxGeometry args={[0.95, 0.14, 0.04]} />
-          <meshStandardMaterial
-            color="#10b981"
-            emissive="#10b981"
-            emissiveIntensity={inverterGlow}
-          />
-        </mesh>
+
+        {/* Central Inverter Cabinet (front side, z = 1.8) */}
+        <group position={[0, 0.24, 1.85]}>
+          <mesh position={[0, 1.0, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.65, 2.0, 1.85]} />
+            <meshStandardMaterial
+              color="#e2e8f0"
+              metalness={0.45}
+              roughness={0.35}
+              emissive={highlight('inverter')}
+              emissiveIntensity={highlightIntensity('inverter')}
+            />
+          </mesh>
+          {/* Top roof sun-canopy */}
+          <mesh position={[0, 2.08, 0]} castShadow>
+            <boxGeometry args={[1.82, 0.1, 2.02]} />
+            <meshStandardMaterial color="#475569" metalness={0.65} roughness={0.35} />
+          </mesh>
+          {/* Cooling louver grille */}
+          <mesh position={[-0.84, 1.0, 0]}>
+            <boxGeometry args={[0.04, 1.2, 1.1]} />
+            <meshStandardMaterial color="#334155" metalness={0.6} roughness={0.5} />
+          </mesh>
+          {/* DC Combiner Box */}
+          <mesh position={[-0.95, 0.95, 0.65]} castShadow>
+            <boxGeometry args={[0.3, 0.78, 0.52]} />
+            <meshStandardMaterial color="#cbd5e1" metalness={0.55} roughness={0.35} />
+          </mesh>
+          {/* Live AC Output Telemetry LED Bar */}
+          <mesh position={[0, 1.68, 0.94]}>
+            <boxGeometry args={[1.05, 0.14, 0.04]} />
+            <meshStandardMaterial
+              color="#10b981"
+              emissive="#10b981"
+              emissiveIntensity={inverterGlow}
+            />
+          </mesh>
+        </group>
+
+        {/* 20ft Industrial BESS (Battery Energy Storage System) Container (z = -1.35) */}
+        <group position={[0, 0.24, -1.35]}>
+          <mesh position={[0, 1.15, 0]} castShadow receiveShadow>
+            <boxGeometry args={[1.95, 2.3, 3.6]} />
+            <meshStandardMaterial
+              color="#f1f5f9"
+              metalness={0.42}
+              roughness={0.36}
+              emissive={highlight('inverter')}
+              emissiveIntensity={highlightIntensity('inverter')}
+            />
+          </mesh>
+          {/* Teal/Cyan BESS brand accent stripe */}
+          <mesh position={[-0.985, 1.75, 0]}>
+            <boxGeometry args={[0.02, 0.24, 3.55]} />
+            <meshStandardMaterial color="#0284c7" roughness={0.35} />
+          </mesh>
+          {/* Corrugated container ribs */}
+          {[-1.3, -0.65, 0, 0.65, 1.3].map((zRib) => (
+            <mesh key={`brib-${zRib}`} position={[-0.99, 1.0, zRib]}>
+              <boxGeometry args={[0.04, 1.85, 0.08]} />
+              <meshStandardMaterial color="#cbd5e1" metalness={0.5} roughness={0.4} />
+            </mesh>
+          ))}
+          {/* Roof HVAC thermal management units */}
+          {[-0.85, 0.85].map((zHvac) => (
+            <mesh key={`hvac-${zHvac}`} position={[0, 2.48, zHvac]} castShadow>
+              <boxGeometry args={[1.15, 0.36, 0.95]} />
+              <meshStandardMaterial color="#64748b" metalness={0.65} roughness={0.35} />
+            </mesh>
+          ))}
+          {/* BESS Status LED indicator */}
+          <mesh position={[-0.99, 1.98, 1.35]}>
+            <boxGeometry args={[0.04, 0.14, 0.45]} />
+            <meshStandardMaterial
+              color="#06b6d4"
+              emissive="#06b6d4"
+              emissiveIntensity={0.8 + irrFactor * 1.1}
+            />
+          </mesh>
+        </group>
       </group>
     </group>
   );

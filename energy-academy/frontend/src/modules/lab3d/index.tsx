@@ -3,6 +3,9 @@ import { Link } from 'react-router-dom';
 import {
   Activity,
   Box,
+  Camera,
+  ChevronLeft,
+  ChevronRight,
   Cpu,
   Flame,
   FolderOpen,
@@ -13,7 +16,9 @@ import {
   Sun,
   Thermometer,
   Trash2,
+  X,
   Zap,
+  ZoomIn,
 } from 'lucide-react';
 import { labsApi, type LabSession, type LabType } from '../../api/labs';
 import { extractApiError } from '../../api/client';
@@ -24,6 +29,7 @@ import { ModuleTabs } from '../../components/ui/ModuleTabs';
 import { useToast } from '../../components/ui/ToastProvider';
 import { useAuth } from '../../context/AuthContext';
 import { useI18n } from '../../i18n/I18nContext';
+import { GALLERY_UI_COPY, LAB_GALLERY_ITEMS } from './galleryData';
 import { LAB3D_COPY } from './i18n';
 import { LabCanvasShell } from './LabCanvasShell';
 import {
@@ -79,6 +85,7 @@ const Lab3DPage: React.FC = () => {
     DEFAULT_SUBSTATION_PARAMS
   );
   const [selectedComponent, setSelectedComponent] = useState<string | null>(null);
+  const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
 
   const [sessionTitle, setSessionTitle] = useState('');
   const [sessions, setSessions] = useState<LabSession[]>([]);
@@ -86,6 +93,26 @@ const Lab3DPage: React.FC = () => {
   const [saving, setSaving] = useState(false);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [sessionError, setSessionError] = useState<string | null>(null);
+
+  const galleryItems = LAB_GALLERY_ITEMS[activeLab];
+  const galleryUi = GALLERY_UI_COPY[lang] ?? GALLERY_UI_COPY.uz;
+
+  useEffect(() => {
+    if (lightboxIndex === null) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setLightboxIndex(null);
+      } else if (e.key === 'ArrowRight') {
+        setLightboxIndex((idx) => (idx === null ? null : (idx + 1) % galleryItems.length));
+      } else if (e.key === 'ArrowLeft') {
+        setLightboxIndex((idx) =>
+          idx === null ? null : (idx - 1 + galleryItems.length) % galleryItems.length
+        );
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [lightboxIndex, galleryItems.length]);
 
   const thermalTelemetry = useMemo(() => computeThermalLab(thermalParams), [thermalParams]);
   const solarTelemetry = useMemo(() => computeSolarLab(solarParams), [solarParams]);
@@ -125,6 +152,7 @@ const Lab3DPage: React.FC = () => {
   const handleLabChange = (nextLab: LabType) => {
     setActiveLab(nextLab);
     setSelectedComponent(null);
+    setLightboxIndex(null);
   };
 
   const handleResetParams = () => {
@@ -790,6 +818,146 @@ const Lab3DPage: React.FC = () => {
           </section>
         </div>
       </div>
+
+      {/* Real Plant & Equipment Photo Gallery */}
+      <section
+        className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70 sm:p-6"
+        data-testid="lab3d-photo-gallery"
+      >
+        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="flex items-center gap-2 text-base font-bold text-slate-900 dark:text-white">
+              <Camera className="h-4.5 w-4.5 text-cyan-500" />
+              {galleryUi.sectionTitle}
+            </h2>
+            <p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">
+              {galleryUi.sectionSubtitle}
+            </p>
+          </div>
+          <span className="inline-flex items-center self-start rounded-full border border-slate-200 bg-slate-100 px-2.5 py-0.5 font-mono text-[11px] font-semibold text-slate-600 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-300">
+            {galleryItems.length} HD
+          </span>
+        </div>
+
+        <div
+          className={`grid grid-cols-1 gap-4 sm:grid-cols-2 ${
+            galleryItems.length === 4 ? 'xl:grid-cols-4' : 'lg:grid-cols-3'
+          }`}
+        >
+          {galleryItems.map((item, idx) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => setLightboxIndex(idx)}
+              className="group flex flex-col overflow-hidden rounded-xl border border-slate-200 bg-slate-50 text-left transition-all hover:-translate-y-0.5 hover:border-cyan-500/60 hover:shadow-md dark:border-slate-800 dark:bg-slate-950/60 dark:hover:border-cyan-500/50"
+            >
+              <div className="relative aspect-[16/10] w-full overflow-hidden bg-slate-200 dark:bg-slate-800">
+                <img
+                  src={item.src}
+                  alt={item.title[lang] ?? item.title.uz}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+                <span className="absolute left-2.5 top-2.5 rounded-md bg-slate-950/75 px-2 py-0.5 font-mono text-[10px] font-semibold text-cyan-300 backdrop-blur-xs">
+                  {item.specBadge}
+                </span>
+                <span className="absolute right-2.5 bottom-2.5 inline-flex items-center gap-1 rounded-md bg-slate-950/75 px-2 py-1 text-[11px] font-medium text-white opacity-0 backdrop-blur-xs transition-opacity group-hover:opacity-100">
+                  <ZoomIn className="h-3.5 w-3.5" />
+                  {galleryUi.zoomHint}
+                </span>
+              </div>
+              <div className="flex flex-1 flex-col p-3.5">
+                <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
+                  {item.title[lang] ?? item.title.uz}
+                </h3>
+                <p className="mt-1 line-clamp-3 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+                  {item.description[lang] ?? item.description.uz}
+                </p>
+              </div>
+            </button>
+          ))}
+        </div>
+      </section>
+
+      {/* Full-Screen Gallery Lightbox */}
+      {lightboxIndex !== null && galleryItems[lightboxIndex] && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/92 p-4 backdrop-blur-md sm:p-6"
+          onClick={() => setLightboxIndex(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={galleryItems[lightboxIndex].title[lang] ?? galleryItems[lightboxIndex].title.uz}
+        >
+          <div
+            className="relative flex max-h-[94vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-slate-700/80 bg-slate-900 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {/* Top bar */}
+            <div className="flex items-center justify-between gap-3 border-b border-slate-800 px-4 py-3 sm:px-5">
+              <div className="flex min-w-0 items-center gap-2.5">
+                <span className="shrink-0 rounded-md bg-cyan-500/15 px-2 py-0.5 font-mono text-xs font-semibold text-cyan-300">
+                  {galleryItems[lightboxIndex].specBadge}
+                </span>
+                <h3 className="truncate text-sm font-semibold text-white sm:text-base">
+                  {galleryItems[lightboxIndex].title[lang] ?? galleryItems[lightboxIndex].title.uz}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setLightboxIndex(null)}
+                aria-label={galleryUi.closeLabel}
+                className="shrink-0 rounded-lg border border-slate-700 bg-slate-800 p-1.5 text-slate-300 transition hover:border-cyan-500 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            {/* Image viewport with Prev/Next controls */}
+            <div className="relative flex items-center justify-center bg-slate-950 px-2 py-3 sm:px-12">
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex((idx) =>
+                    idx === null ? null : (idx - 1 + galleryItems.length) % galleryItems.length
+                  )
+                }
+                aria-label={galleryUi.prevLabel}
+                className="absolute left-2 z-10 rounded-full border border-slate-700 bg-slate-900/85 p-2 text-slate-200 backdrop-blur transition hover:border-cyan-400 hover:text-white sm:left-3"
+              >
+                <ChevronLeft className="h-5 w-5" />
+              </button>
+
+              <img
+                src={galleryItems[lightboxIndex].src}
+                alt={galleryItems[lightboxIndex].title[lang] ?? galleryItems[lightboxIndex].title.uz}
+                className="max-h-[70vh] w-auto max-w-full rounded-lg object-contain"
+              />
+
+              <button
+                type="button"
+                onClick={() =>
+                  setLightboxIndex((idx) => (idx === null ? null : (idx + 1) % galleryItems.length))
+                }
+                aria-label={galleryUi.nextLabel}
+                className="absolute right-2 z-10 rounded-full border border-slate-700 bg-slate-900/85 p-2 text-slate-200 backdrop-blur transition hover:border-cyan-400 hover:text-white sm:right-3"
+              >
+                <ChevronRight className="h-5 w-5" />
+              </button>
+            </div>
+
+            {/* Caption footer */}
+            <div className="flex flex-col gap-1 border-t border-slate-800 px-4 py-3 text-xs text-slate-300 sm:flex-row sm:items-center sm:justify-between sm:px-5 sm:text-sm">
+              <p className="leading-relaxed">
+                {galleryItems[lightboxIndex].description[lang] ??
+                  galleryItems[lightboxIndex].description.uz}
+              </p>
+              <span className="shrink-0 font-mono text-xs text-slate-400">
+                {lightboxIndex + 1} / {galleryItems.length}
+              </span>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 };

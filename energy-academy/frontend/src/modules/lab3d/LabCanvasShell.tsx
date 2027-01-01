@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Canvas } from '@react-three/fiber';
 import { Grid, OrbitControls } from '@react-three/drei';
+import * as THREE from 'three';
 import { Maximize2, Minimize2, RotateCcw } from 'lucide-react';
 import type { ComponentRef } from 'react';
 import { WebGLErrorBoundary } from '../../components/ui/WebGLErrorBoundary';
@@ -14,15 +15,16 @@ export interface LabCanvasShellProps {
 }
 
 /**
- * Shared Three.js / R3F viewport with 100% offline procedural lighting (no CDN HDRIs),
- * OrbitControls, ground grid, camera reset, fullscreen toggle, WebGL context-loss recovery,
+ * Shared Three.js / R3F viewport with bright industrial daylight studio lighting
+ * (100% offline procedural PBR setup, no external HDRI CDN), soft shadows, OrbitControls,
+ * architectural ground grid, camera reset, fullscreen toggle, WebGL context-loss recovery,
  * and WebGLErrorBoundary protection.
  */
 export const LabCanvasShell: React.FC<LabCanvasShellProps> = ({
   children,
   resetCameraLabel,
   telemetryFallback,
-  cameraPosition = [11, 7.5, 11],
+  cameraPosition = [12.5, 8.2, 12.5],
 }) => {
   const { t } = useI18n();
   const containerRef = useRef<HTMLDivElement>(null);
@@ -67,15 +69,15 @@ export const LabCanvasShell: React.FC<LabCanvasShellProps> = ({
   return (
     <div
       ref={containerRef}
-      className={`relative w-full overflow-hidden rounded-2xl border border-slate-800 bg-slate-950 shadow-inner ${
-        isFullscreen ? 'h-screen rounded-none' : 'h-[340px] sm:h-[440px] lg:h-[500px]'
+      className={`relative w-full overflow-hidden rounded-2xl border border-slate-300/90 bg-gradient-to-b from-[#d9e7f4] to-[#c7d6e6] shadow-inner dark:border-slate-700/80 ${
+        isFullscreen ? 'h-screen rounded-none' : 'h-[360px] sm:h-[450px] lg:h-[520px]'
       }`}
     >
       <div className="absolute top-3 right-3 z-10 flex items-center gap-2">
         <button
           type="button"
           onClick={handleResetCamera}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-700 bg-slate-900/90 px-3 py-1.5 text-xs font-medium text-slate-200 backdrop-blur transition-colors hover:border-cyan-500/60 hover:text-white"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300/90 bg-white/85 px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-sm backdrop-blur transition-colors hover:border-cyan-500 hover:bg-white dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-100 dark:hover:border-cyan-400"
         >
           <RotateCcw className="h-3.5 w-3.5" />
           <span>{resetCameraLabel}</span>
@@ -84,14 +86,14 @@ export const LabCanvasShell: React.FC<LabCanvasShellProps> = ({
           type="button"
           onClick={() => void handleToggleFullscreen()}
           aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-700 bg-slate-900/90 p-1.5 text-slate-200 backdrop-blur transition-colors hover:border-cyan-500/60 hover:text-white"
+          className="inline-flex items-center justify-center rounded-lg border border-slate-300/90 bg-white/85 p-1.5 text-slate-800 shadow-sm backdrop-blur transition-colors hover:border-cyan-500 hover:bg-white dark:border-slate-700 dark:bg-slate-900/85 dark:text-slate-100 dark:hover:border-cyan-400"
         >
           {isFullscreen ? <Minimize2 className="h-3.5 w-3.5" /> : <Maximize2 className="h-3.5 w-3.5" />}
         </button>
       </div>
 
       {contextLost && (
-        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-slate-950/90 p-6 text-center backdrop-blur-sm">
+        <div className="absolute inset-0 z-20 flex flex-col items-center justify-center gap-3 bg-slate-900/85 p-6 text-center backdrop-blur-sm">
           <p className="text-sm font-semibold text-amber-400">{t.errors.webglTitle}</p>
           <button
             type="button"
@@ -113,9 +115,14 @@ export const LabCanvasShell: React.FC<LabCanvasShellProps> = ({
       >
         <Canvas
           key={canvasKey}
-          shadows
+          shadows="percentage"
           dpr={[1, 2]}
-          camera={{ position: cameraPosition, fov: 45 }}
+          gl={{
+            antialias: true,
+            toneMapping: THREE.ACESFilmicToneMapping,
+            toneMappingExposure: 1.04,
+          }}
+          camera={{ position: cameraPosition, fov: 44, near: 0.2, far: 120 }}
           onCreated={({ gl }) => {
             const dom = gl.domElement;
             const handleLost = (event: Event) => {
@@ -129,41 +136,66 @@ export const LabCanvasShell: React.FC<LabCanvasShellProps> = ({
             dom.addEventListener('webglcontextrestored', handleRestored, false);
           }}
         >
-          <color attach="background" args={['#090e1a']} />
-          <fog attach="fog" args={['#090e1a', 26, 55]} />
+          {/* Bright industrial daylight blue-gray studio atmosphere */}
+          <color attach="background" args={['#dbe7f3']} />
+          <fog attach="fog" args={['#dbe7f3', 32, 72]} />
 
-          {/* 100% offline procedural studio & industrial lighting */}
-          <ambientLight intensity={0.45} />
-          <hemisphereLight args={['#bae6fd', '#1e293b', 0.65]} />
+          {/* Bright 3-point + hemisphere industrial studio lighting */}
+          <ambientLight intensity={0.5} color="#f8fafc" />
+          <hemisphereLight args={['#e0f2fe', '#94a3b8', 0.85]} />
+
+          {/* Key sunlight with high-resolution soft shadows */}
           <directionalLight
-            position={[12, 18, 10]}
-            intensity={1.25}
+            position={[14, 22, 12]}
+            intensity={1.75}
+            color="#fffdf5"
             castShadow
-            shadow-mapSize-width={1024}
-            shadow-mapSize-height={1024}
+            shadow-mapSize-width={2048}
+            shadow-mapSize-height={2048}
+            shadow-camera-left={-15}
+            shadow-camera-right={15}
+            shadow-camera-top={15}
+            shadow-camera-bottom={-15}
+            shadow-camera-near={1}
+            shadow-camera-far={55}
+            shadow-bias={-0.0004}
+            shadow-normalBias={0.025}
           />
-          <pointLight position={[-8, 6, -6]} intensity={0.55} color="#38bdf8" />
+
+          {/* Cool sky fill light */}
+          <directionalLight position={[-14, 11, -10]} intensity={0.62} color="#bae6fd" />
+
+          {/* Subtle industrial rim light */}
+          <directionalLight position={[0, 8, -16]} intensity={0.42} color="#e2e8f0" />
+
+          {/* Ground apron receiving soft shadows */}
+          <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.02, 0]} receiveShadow>
+            <planeGeometry args={[90, 90]} />
+            <meshStandardMaterial color="#cfd8e3" roughness={0.94} metalness={0.03} />
+          </mesh>
 
           <Grid
-            position={[0, -0.01, 0]}
-            args={[32, 32]}
+            position={[0, -0.005, 0]}
+            args={[44, 44]}
             cellSize={1}
-            cellThickness={0.5}
-            cellColor="#1e293b"
+            cellThickness={0.55}
+            cellColor="#aebbc9"
             sectionSize={4}
-            sectionThickness={1}
-            sectionColor="#334155"
-            fadeDistance={34}
-            fadeStrength={1}
+            sectionThickness={1.0}
+            sectionColor="#8596aa"
+            fadeDistance={42}
+            fadeStrength={1.2}
           />
 
           <OrbitControls
             ref={controlsRef}
             makeDefault
             enableDamping
-            maxPolarAngle={Math.PI / 2.05}
-            minDistance={4}
-            maxDistance={28}
+            dampingFactor={0.06}
+            maxPolarAngle={Math.PI / 2.04}
+            minDistance={4.5}
+            maxDistance={30}
+            target={[0, 1.4, 0]}
           />
 
           {children}

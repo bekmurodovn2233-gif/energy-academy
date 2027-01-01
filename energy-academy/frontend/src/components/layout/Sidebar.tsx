@@ -250,7 +250,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ mobileOpen, onCloseMobile, onO
               <img
                 src="/author-nurmuhammad.jpg"
                 alt="Bekmurodov Nurmuhammad"
-                className="h-6 w-6 shrink-0 rounded-full border border-sky-400/60 object-cover object-top"
+                className="h-7 w-7 shrink-0 rounded-full border border-sky-400/70 bg-slate-900 object-cover object-top ring-1 ring-sky-400/25"
               />
               <span className="truncate">
                 {lang === 'ru' ? 'Об авторе' : lang === 'en' ? 'About Author' : 'Muallif haqida'}
