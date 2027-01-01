@@ -9,6 +9,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.core.deps import get_current_user, get_db
+from app.core.rate_limit import enforce_research_rate_limit
 from app.models.core import AIConversation, AIMessage, User
 from app.schemas.ai_tutor import (
     ChatRequest,
@@ -135,7 +136,11 @@ async def delete_conversation(
     return Response(status_code=status.HTTP_204_NO_CONTENT)
 
 
-@router.post("/chat", response_model=ChatResponse)
+@router.post(
+    "/chat",
+    response_model=ChatResponse,
+    dependencies=[Depends(enforce_research_rate_limit)],
+)
 async def chat_with_tutor(
     payload: ChatRequest,
     current_user: User = Depends(get_current_user),

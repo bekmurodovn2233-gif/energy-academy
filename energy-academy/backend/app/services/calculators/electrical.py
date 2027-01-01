@@ -111,7 +111,7 @@ def _select_cable(
     is_cu = conductor_material == "copper"
 
     # First try single cable run across standard IEC cross-sections
-    best_ampacity_candidate: tuple[float, int, float, float, float] | None = None
+    best_fallback: tuple[float, int, float, float, float] | None = None
     for mm2, cu_amp, al_amp in IEC_CABLE_TABLE:
         amp = cu_amp if is_cu else al_amp
         if amp >= required_ampacity:
@@ -124,8 +124,8 @@ def _select_cable(
                 parallel_count=1,
                 conductor_material=conductor_material,
             )
-            if best_ampacity_candidate is None:
-                best_ampacity_candidate = (mm2, 1, amp, dv, dv_pct)
+            if best_fallback is None or dv_pct < best_fallback[4]:
+                best_fallback = (mm2, 1, amp, dv, dv_pct)
             if dv_pct <= max_voltage_drop_pct:
                 return mm2, 1, amp, dv, dv_pct
 
@@ -145,24 +145,14 @@ def _select_cable(
             parallel_count=n_par,
             conductor_material=conductor_material,
         )
+        if best_fallback is None or dv_pct < best_fallback[4]:
+            best_fallback = (max_mm2, n_par, total_amp, dv, dv_pct)
         if dv_pct <= max_voltage_drop_pct:
             return max_mm2, n_par, total_amp, dv, dv_pct
 
-    # Fallback: return ampacity-compliant configuration even if line is too long for max voltage drop
-    if best_ampacity_candidate is not None:
-        return best_ampacity_candidate
-
-    total_amp = min_parallel * single_max_amp
-    dv, dv_pct = _compute_voltage_drop(
-        line_current_a=line_current_a,
-        line_length_km=line_length_km,
-        voltage_kv=voltage_kv,
-        cos_phi=cos_phi,
-        cable_mm2=max_mm2,
-        parallel_count=min_parallel,
-        conductor_material=conductor_material,
-    )
-    return max_mm2, min_parallel, total_amp, dv, dv_pct
+    # Fallback: return the lowest-voltage-drop ampacity-compliant configuration found
+    assert best_fallback is not None
+    return best_fallback
 
 
 def calculate_electrical(req: ElectricalCalcRequest) -> tuple[ElectricalOutputs, ElectricalCharts]:

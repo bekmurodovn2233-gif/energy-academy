@@ -61,12 +61,23 @@ apiClient.interceptors.request.use((config) => {
   return config;
 });
 
+export const AUTH_EXPIRED_EVENT = 'eea:auth-expired';
+
+function notifyAuthExpired(): void {
+  clearTokens();
+  try {
+    window.dispatchEvent(new CustomEvent(AUTH_EXPIRED_EVENT));
+  } catch {
+    // Ignore non-browser environments
+  }
+}
+
 let refreshPromise: Promise<string | null> | null = null;
 
 async function performTokenRefresh(): Promise<string | null> {
   const refreshToken = getRefreshToken();
   if (!refreshToken) {
-    clearTokens();
+    notifyAuthExpired();
     return null;
   }
 
@@ -83,8 +94,11 @@ async function performTokenRefresh(): Promise<string | null> {
     const { access_token, refresh_token } = response.data;
     setTokens(access_token, refresh_token);
     return access_token;
-  } catch {
-    clearTokens();
+  } catch (err) {
+    const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+    if (status === 401 || status === 403) {
+      notifyAuthExpired();
+    }
     return null;
   }
 }

@@ -29,6 +29,7 @@ from app.core.database import AsyncSessionLocal
 from app.models.research import (
     AgentActivityLog,
     ApprovalQueue,
+    DocumentChunk,
     ResearchDocument,
     ResearchJob,
     TranslationHistory,
@@ -641,11 +642,19 @@ class AgentOrchestrator:
             summary_uzbek=tr_result.translated_text[:1000],
             document_type=doc.document_type,
         )
-        chunks = chunk_text_by_pages(
-            [(1, "Approved Content", source_text)],
-            translated_text=tr_result.translated_text,
-        )
-        await self.kb_agent.index_document(db, payload, chunks, overwrite_chunks_if_exists=True)
+        existing_chunk_id = (
+            await db.execute(
+                select(DocumentChunk.id).where(DocumentChunk.document_id == doc.id).limit(1)
+            )
+        ).scalar_one_or_none()
+        if existing_chunk_id is not None:
+            await self.kb_agent.index_document(db, payload, [], overwrite_chunks_if_exists=False)
+        else:
+            chunks = chunk_text_by_pages(
+                [(1, "Approved Content", source_text)],
+                translated_text=tr_result.translated_text,
+            )
+            await self.kb_agent.index_document(db, payload, chunks, overwrite_chunks_if_exists=True)
 
         await self._log_activity(
             db,

@@ -139,7 +139,7 @@ export function computeThermalLab(params: ThermalLabParams): ThermalLabTelemetry
 
   // 50 Hz 2-pole grid-synchronized steam turbine runs at nominal 3000 RPM (+/- 15 RPM governor droop)
   const loadRatio = clamp(shaftPowerMw / 160.0, 0.2, 1.35);
-  const turbineRpm = clamp(3000 + (loadRatio - 1.0) * 18, 2985, 3015);
+  const turbineRpm = clamp(3000 - (loadRatio - 1.0) * 18, 2985, 3015);
 
   // Normalized furnace thermal glow intensity [0..1]
   const tempNorm = (steamTemp - 400) / 200;
@@ -185,9 +185,7 @@ export function computeSolarLab(params: SolarLabParams): SolarLabTelemetry {
 
   // Incidence angle between sun rays and panel normal
   const sunZenithDeg = 90.0 - sunElevationDeg;
-  const incidenceAngleDeg = params.trackingEnabled
-    ? Math.abs(sunZenithDeg - effectiveTiltDeg) * 0.35
-    : Math.abs(sunZenithDeg - effectiveTiltDeg);
+  const incidenceAngleDeg = Math.abs(sunZenithDeg - effectiveTiltDeg);
 
   const cosIncidence = Math.max(0.05, Math.cos((incidenceAngleDeg * Math.PI) / 180));
   const airMassAttenuation = clamp(Math.sin((sunElevationDeg * Math.PI) / 180) * 1.15, 0.12, 1.0);

@@ -12,8 +12,10 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy.orm import selectinload
 
 from app.agents.orchestrator import AgentOrchestrator
+from app.agents.verification_agent import classify_copyright_mode
 from app.core.config import settings
 from app.core.deps import get_current_user, get_db, require_roles
+from app.core.rate_limit import enforce_research_rate_limit
 from app.models.core import User
 from app.models.research import (
     AgentActivityLog,
@@ -62,29 +64,6 @@ from app.services.research_providers.base import global_rate_limit_tracker
 
 router = APIRouter(prefix="/research", tags=["research"])
 
-_OPEN_LICENSE_MARKERS = (
-    "cc-by",
-    "cc by",
-    "cc-by-4.0",
-    "cc-by-3.0",
-    "cc-by-sa",
-    "cc0",
-    "public domain",
-    "public-domain",
-    "mit",
-    "apache",
-)
-_RESTRICTIVE_LICENSE_MARKERS = (
-    "all rights reserved",
-    "all-rights-reserved",
-    "proprietary",
-    "cc-by-nd",
-    "cc-by-nc-nd",
-    "©",
-    "copyright",
-)
-
-
 _ORCHESTRATOR_SINGLETON: AgentOrchestrator | None = None
 
 
@@ -100,25 +79,26 @@ def _resolve_translation_copyright_mode(
     payload: TranslateRequest,
     doc: ResearchDocument | None,
 ) -> CopyrightMode:
-    """Enforce 3-tier copyright compliance gating for translation requests."""
+    """Enforce 3-tier copyright compliance gating via verification_agent.classify_copyright_mode."""
     if payload.is_copyrighted_book or payload.copyright_mode == "excerpt_only":
         return "excerpt_only"
 
-    lic_raw = (payload.license or (doc.license_info if doc else "") or "").strip().lower()
+    lic_raw = (payload.license or (doc.license_info if doc else "") or "").strip()
     if lic_raw:
-        # Check non-derivative / explicit restrictive markers first
-        if any(m in lic_raw for m in _RESTRICTIVE_LICENSE_MARKERS) and not any(
-            o in lic_raw for o in ("cc-by-4.0", "cc-by-3.0", "cc-by-sa", "cc0", "public domain", "public-domain", "mit", "apache")
-        ):
-            return "excerpt_only"
-        if any(o in lic_raw for o in _OPEN_LICENSE_MARKERS):
-            return "full_translation_permitted"
+        mode, _, _ = classify_copyright_mode(
+            is_oa=bool(doc and (doc.pdf_url or doc.copyright_mode != "excerpt_only")),
+            license_info=lic_raw,
+            pdf_url=doc.pdf_url if doc else None,
+            credibility_score=(
+                doc.credibility_score if (doc and doc.credibility_score is not None) else 0.85
+            ),
+        )
+        return mode  # type: ignore[return-value]
 
     if payload.copyright_mode == "needs_human_review":
         return "needs_human_review"
-    # Security fix: never allow client payload to bypass license verification
-    if payload.copyright_mode == "full_translation_permitted" and not lic_raw:
-        return "summary_only_copyrighted"
+    if payload.copyright_mode == "full_translation_permitted":
+        return "excerpt_only"
 
     if doc is not None and doc.copyright_mode in ("excerpt_only", "needs_human_review"):
         return doc.copyright_mode  # type: ignore[return-value]
@@ -198,7 +178,11 @@ def _doc_to_source_item(doc: ResearchDocument) -> ResearchSourceItem:
 # ---------------------------------------------------------------------------
 # 1. POST /api/v1/research/ask
 # ---------------------------------------------------------------------------
-@router.post("/ask", response_model=ResearchAskResponse)
+@router.post(
+    "/ask",
+    response_model=ResearchAskResponse,
+    dependencies=[Depends(enforce_research_rate_limit)],
+)
 async def ask_autonomous_research(
     payload: ResearchAskRequest,
     current_user: User = Depends(get_current_user),
@@ -319,7 +303,11 @@ async def ask_autonomous_research(
 # ---------------------------------------------------------------------------
 # 2. POST /api/v1/research/search
 # ---------------------------------------------------------------------------
-@router.post("/search", response_model=ResearchSearchResponse)
+@router.post(
+    "/search",
+    response_model=ResearchSearchResponse,
+    dependencies=[Depends(enforce_research_rate_limit)],
+)
 async def search_scientific_literature(
     payload: ResearchSearchRequest,
     current_user: User = Depends(get_current_user),
@@ -413,6 +401,7 @@ async def search_scientific_literature(
     "/jobs",
     response_model=ResearchJobResponse,
     status_code=status.HTTP_202_ACCEPTED,
+    dependencies=[Depends(enforce_research_rate_limit)],
 )
 async def create_research_job(
     payload: ResearchJobCreateRequest,
@@ -574,7 +563,11 @@ async def get_research_document(
 # ---------------------------------------------------------------------------
 # 7. POST /api/v1/research/translate
 # ---------------------------------------------------------------------------
-@router.post("/translate", response_model=TranslateResponse)
+@router.post(
+    "/translate",
+    response_model=TranslateResponse,
+    dependencies=[Depends(enforce_research_rate_limit)],
+)
 async def translate_engineering_text(
     payload: TranslateRequest,
     current_user: User = Depends(get_current_user),
@@ -781,7 +774,11 @@ async def list_translation_history(
 # ---------------------------------------------------------------------------
 # 9. POST /api/v1/research/kb/search
 # ---------------------------------------------------------------------------
-@router.post("/kb/search", response_model=KBSearchResponse)
+@router.post(
+    "/kb/search",
+    response_model=KBSearchResponse,
+    dependencies=[Depends(enforce_research_rate_limit)],
+)
 async def search_knowledge_base(
     payload: KBSearchRequest,
     _current_user: User = Depends(get_current_user),
@@ -831,7 +828,11 @@ async def search_knowledge_base(
 # ---------------------------------------------------------------------------
 # 10. POST /api/v1/research/tutor/query
 # ---------------------------------------------------------------------------
-@router.post("/tutor/query", response_model=RAGQueryResponse)
+@router.post(
+    "/tutor/query",
+    response_model=RAGQueryResponse,
+    dependencies=[Depends(enforce_research_rate_limit)],
+)
 async def query_rag_tutor(
     payload: RAGQueryRequest,
     _current_user: User = Depends(get_current_user),

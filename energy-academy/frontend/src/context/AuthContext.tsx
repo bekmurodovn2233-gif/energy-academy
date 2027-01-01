@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import axios from 'axios';
 import { Navigate, useLocation } from 'react-router-dom';
 import {
   authApi,
@@ -7,7 +8,13 @@ import {
   type UpdateProfilePayload,
   type User,
 } from '../api/auth';
-import { clearTokens, getAccessToken, getRefreshToken, setTokens } from '../api/client';
+import {
+  AUTH_EXPIRED_EVENT,
+  clearTokens,
+  getAccessToken,
+  getRefreshToken,
+  setTokens,
+} from '../api/client';
 import { isSupportedLanguage, useI18n } from '../i18n/I18nContext';
 
 interface AuthContextValue {
@@ -23,6 +30,11 @@ interface AuthContextValue {
 
 const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
+function isAuthRejection(err: unknown): boolean {
+  const status = axios.isAxiosError(err) ? err.response?.status : undefined;
+  return status === 401 || status === 403;
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const [user, setUser] = useState<User | null>(null);
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -37,6 +49,16 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
     [setLang]
   );
 
+  useEffect(() => {
+    const handleAuthExpired = () => {
+      setUser(null);
+    };
+    window.addEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
+    return () => {
+      window.removeEventListener(AUTH_EXPIRED_EVENT, handleAuthExpired);
+    };
+  }, []);
+
   const refreshUser = useCallback(async (): Promise<User | null> => {
     const token = getAccessToken();
     if (!token) {
@@ -48,9 +70,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(me);
       syncUserLanguage(me);
       return me;
-    } catch {
-      clearTokens();
-      setUser(null);
+    } catch (err) {
+      if (isAuthRejection(err)) {
+        clearTokens();
+        setUser(null);
+      }
       return null;
     }
   }, [syncUserLanguage]);
@@ -68,9 +92,11 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
           setUser(me);
           syncUserLanguage(me);
         }
-      } catch {
-        clearTokens();
-        if (active) setUser(null);
+      } catch (err) {
+        if (isAuthRejection(err)) {
+          clearTokens();
+          if (active) setUser(null);
+        }
       } finally {
         if (active) setIsLoading(false);
       }

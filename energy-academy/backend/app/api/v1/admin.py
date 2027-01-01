@@ -253,11 +253,19 @@ async def list_admin_users(
     return AdminUserListResponse(total=len(items), items=items)
 
 
+def _csv_safe(value: object) -> object:
+    """Neutralize spreadsheet formula injection in exported CSV text cells."""
+    if isinstance(value, str) and value and value[0] in ("=", "+", "-", "@", "\t", "\r"):
+        return f"'{value}"
+    return value
+
+
 @router.get("/users/export.csv")
 async def export_users_csv(db: AsyncSession = Depends(get_db)) -> StreamingResponse:
     """Export all users and their activity metrics as UTF-8 CSV for the Founder."""
     listing = await list_admin_users(q="", status_filter="all", role_filter="all", db=db)
     buf = io.StringIO()
+    buf.write("\ufeff")
     writer = csv.writer(buf)
     writer.writerow(
         [
@@ -278,11 +286,11 @@ async def export_users_csv(db: AsyncSession = Depends(get_db)) -> StreamingRespo
     for row in listing.items:
         writer.writerow(
             [
-                row.username,
-                row.full_name,
-                row.role,
+                _csv_safe(row.username),
+                _csv_safe(row.full_name),
+                _csv_safe(row.role),
                 "Faol" if row.is_active else "Bloklangan",
-                row.activity_status,
+                _csv_safe(row.activity_status),
                 row.login_count,
                 row.last_seen_at.isoformat() if row.last_seen_at else "",
                 row.lessons_completed,

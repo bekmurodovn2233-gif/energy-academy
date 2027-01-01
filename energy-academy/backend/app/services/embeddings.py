@@ -85,8 +85,17 @@ async def embed_text(
 ) -> list[float]:
     """Generate a 384-dim L2-normalized embedding via Gemini API when configured, else local encoder."""
     api_key = settings.GEMINI_API_KEY.strip()
+    cache_key = hashlib.sha256(
+        f"{'gemini' if api_key else 'local'}:{(text or '')[:8000]}".encode("utf-8")
+    ).hexdigest()
+    cached = embedding_cache.get(cache_key)
+    if cached is not None:
+        return list(cached)
+
     if not api_key:
-        return embed_text_local(text)
+        vec = embed_text_local(text)
+        embedding_cache.set(cache_key, vec)
+        return vec
 
     payload = {
         "model": "models/text-embedding-004",
@@ -109,11 +118,15 @@ async def embed_text(
                 norm = float(np.linalg.norm(arr))
                 if norm > 1e-12:
                     arr /= norm
-                return [float(x) for x in arr.tolist()]
+                vec = [float(x) for x in arr.tolist()]
+                embedding_cache.set(cache_key, vec)
+                return vec
         finally:
             if owns_client:
                 await http.aclose()
     except Exception:
         pass
 
-    return embed_text_local(text)
+    vec = embed_text_local(text)
+    embedding_cache.set(cache_key, vec)
+    return vec
