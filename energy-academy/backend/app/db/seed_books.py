@@ -2571,110 +2571,754 @@ ELECTRICAL_HANDBOOK_CHUNKS: list[dict[str, object]] = [{'chapter': 'So‘zboshi 
                'I_q^(3) = U_o‘rt/(√3·Z_Σ)',
                'Z = 0,12·K+C_am+ΔW·β']}]
 
-AUDIT_HANDBOOK_CHUNKS: list[dict[str, object]] = [
-    {
-        "chapter": "1-dars. Energiya auditi nima? Maqsadi, turlari va O‘zbekiston qonunchiligi",
-        "pages": (3, 5),
-        "text": (
-            "Energiya auditi YoER (elektr, gaz, issiqlik, suv) iste’moli va isrofini aniqlab, ECM rejasi va energetika pasporti beradi. "
-            "VMQ-690 (19.10.2024): 4 tur (Dastlabki, Davriy 3–5 yil, Navbatdan tashqari, Ekspress ≤2 oy); "
-            "majburiy chegara korxonalarda ≥500 t.sh.yo. yoki ≥250 t motor yoqilg‘isi, binolarda >200 m² (A–G toifalash). "
-            "O‘RQ-940 (12-modda): ESKO modeli (tejalgan energiya pulidan qoplash). VMQ-673: aholi uy-joy auditi 100% subsidiya."
-        ),
-        "formulas": ["E_yil ≥ 500 t.sh.yo.", "A_bino > 200 m²"],
-    },
-    {
-        "chapter": "2-dars. Energiya resurslari, o‘lchov birliklari va CO₂ emissiya hisobi",
-        "pages": (6, 8),
-        "text": (
-            "E = P·t; E_yil = P·k_yuk·t_yil. Konversiya: 1 Gkal = 1 163 kVt·soat = 4,1868 GJ = 0,14286 t.sh.yo.; "
-            "1 t.sh.yo. = 8 141 kVt·soat = 29,308 GJ; 1 m³ O‘zbekiston tabiiy gazi = 9,239 kVt·soat (33,26 MJ). "
-            "EUI = E_jami / A (kVt·soat/(m²·yil)). IGES 2024 CO₂ omili: elektr 0,577 kg/kVt·soat, tabiiy gaz 1,96 kg/m³."
-        ),
-        "formulas": ["E = P·t", "M_CO2 = (E_el·0,577 + V_gaz·1,96)/1000"],
-    },
-    {
-        "chapter": "3-dars. Energiya auditi bosqichlari va bazaviy ma’lumotlarni yig‘ish",
-        "pages": (9, 11),
-        "text": (
-            "6 bosqichli sikl (VMQ-690 / ISO 50002-1): Shartnoma → 3 yil (bino) / 5 yil (sanoat) statistika → O‘lchovlar → Balans → ECM → Hisobot va A–G pasport. "
-            "Hujjat haqqoniyligiga buyurtmachi, xulosaga auditor javobgar. Anomaliyalar («0,000 Gkal») taxmin qilinmaydi, aktda qayd etiladi. "
-            "Ob-havo normalizatsiyasi: E_norm = E_fakt · (HDD_me’yor / HDD_fakt)."
-        ),
-        "formulas": ["EnPI = E_davr / X", "E_norm = E_fakt · (HDD_me’yor / HDD_fakt)"],
-    },
-    {
-        "chapter": "4-dars. Instrumental tekshiruv va zamonaviy o‘lchov asboblari",
-        "pages": (12, 14),
-        "text": (
-            "7 ta kalibrlangan asbob: Teplovizor, Elektr sifat analizatori, Tutun gazi analizatori, Ultratovushli sarf o‘lchagich (quvurni kesmasdan), Pirometr, Lyuksmetr, Termoanemometr/gigrometr. "
-            "Teplovizor 4 oltin qoidasi: ΔT ≥ 10–15 °C, quyosh tushmasligi, shamol < 5 m/s, to‘g‘ri ε (g‘isht 0,92–0,95; yaltiroq metallda mat lenta). "
-            "Ventilyatsiya sarfi: L_havo = 3 600 · F · v."
-        ),
-        "formulas": ["δ = |X_o‘lch − X_haq|/X_haq · 100%", "L_havo = 3600 · F · v"],
-    },
-    {
-        "chapter": "5-dars. Bino to‘suvchi konstruksiyalarining issiqlik fizikasi (SHNQ 2.01.04)",
-        "pages": (15, 17),
-        "text": (
-            "R₀ = 1/8,7 + Σ(δ_i/λ_i) + 1/23; U = 1/R₀. SHNQ 2.01.04-18/25: zamonaviy izolyatsiya λ ≤ 0,06 Vt/(m·K). "
-            "Toshkent R₀ me’yorlari: devor 2,20–2,60, tom 3,20–3,60, Low-E deraza 0,55–0,70, pol 2,00–2,40 m²·K/Vt. "
-            "Tashqi izolyatsiya devorni iliq zonada saqlaydi va shudring nuqtasini (~10,7 °C) tashqariga chiqarib mog‘or oldini oladi; 10 sm bazalt paxta g‘isht devor yo‘qotishini 4,1 baravar (75%) kamaytiradi."
-        ),
-        "formulas": ["R_0 = 1/8,7 + Σ(δ_i/λ_i) + 1/23", "U = 1/R_0"],
-    },
-    {
-        "chapter": "6-dars. Binoning issiqlik balansi va issiqlik yo‘qotishlarini hisoblash",
-        "pages": (18, 20),
-        "text": (
-            "Tipik yo‘qotishlar: devor 35%, deraza/eshik 22%, tom 18%, ventilyatsiya/infiltratsiya 15%, pol/ko‘priklar 10%. "
-            "GSOP = (t_ich − t_is)·z_is (SHNQ 2.01.01-22: Nukus 3 334, Samarqand 2 421, Toshkent 2 341, Buxoro 2 180, Termiz 1 459 °C·sutka). "
-            "Yillik isitish: Q_yil = 0,024 · GSOP · (H_tr + H_vent) − Q_tush (H_vent ≈ 0,34·n·V)."
-        ),
-        "formulas": ["GSOP = (t_ich − t_is)·z_is", "Q_yil = 0,024·GSOP·(H_tr + H_vent) − Q_tush"],
-    },
-    {
-        "chapter": "7-dars. Elektr ta’minoti, yoritish, elektr motorlar va reaktiv quvvat auditi",
-        "pages": (21, 23),
-        "text": (
-            "Sanoatda 60–70% elektr yuritmalarga, jamoat binolarida 25–40% yoritishga ketadi. "
-            "LED chiroqlar 100–140 lm/Vt (35 000–50 000 soat, qoplanish 1–1,5 yil). "
-            "Kubik qonun (VFD): P_2/P_1 = (n_2/n_1)³ — tezlikni 20% kamaytirish quvvatni ~49% qisqartiradi. "
-            "cos φ < 0,92 bo‘lsa jarima xavfi tug‘iladi; UKRM orqali cos φ ≥ 0,95 ga ko‘tariladi."
-        ),
-        "formulas": ["P_2/P_1 = (n_2/n_1)³", "cos φ = P / √(P² + Q²)"],
-    },
-    {
-        "chapter": "8-dars. Isitish, shamollatish, konditsiyalash (HVAC) va qozonxona auditi",
-        "pages": (24, 26),
-        "text": (
-            "Tutun haroratini 20 °C pasaytirish qozon FIKini ~1% oshiradi; 1 mm quyqa 3–5% gaz isrofiga olib keladi. "
-            "Kondensatsion qozon (FIK 95–98%) uchun qaytish suvi < 55 °C bo‘lishi shart. Ob-havo avtomatikasi 10–15% gaz tejaydi. "
-            "Issiqlik nasosi COP = Q_issiq / E_elektr (SCOP 3,0 oddiy elektr qozondan 3 baravar tejamkor; O‘zbekistonda FES va VMQ-673 40% subsidiyasi bilan optimal)."
-        ),
-        "formulas": ["COP = Q_issiq / E_elektr", "C_1kVt·s = T_elektr / COP"],
-    },
-    {
-        "chapter": "9-dars. Energiya tejash tadbirlari (ECM), iqtisodiy tahlil va VMQ-673 subsidiyalari",
-        "pages": (27, 29),
-        "text": (
-            "ECM 3 toifasi: xarajatsiz (0–6 oy), kam xarajatli (1–3 yil: LED, izolyatsiya, VFD), kapital (4–10+ yil). "
-            "SPP = I_0 / S_yil; NPV = Σ[CF_t/(1+r)^t] − I_0 (NPV > 0 foydali). Tadbirlar o‘zaro ta’siri ketma-ket hisoblanadi (30% + 18% → 42,6%). "
-            "VMQ-673/277 subsidiyalari: uy-joy auditi 100%, quyosh/qozon 20%, issiqlik nasosi 40% (50 BHM gacha; 1 yilda yechilsa 100% qaytariladi)."
-        ),
-        "formulas": ["SPP = I_0 / S_yil", "NPV = Σ[CF_t/(1+r)^t] − I_0"],
-    },
-    {
-        "chapter": "10-dars. Bino energiya toifasi (A–G), energetika pasporti va hisobot tayyorlash",
-        "pages": (30, 32),
-        "text": (
-            "VMQ-690 (2-ilova) A–G toifalari δ = (E_fakt − E_etalon)/E_etalon · 100% bo‘yicha: A (<-40%), B (-40..-26%), C (-25..-11%), D (-10..+4%), E (+5..+14%), F (+15..+25%), G (>+25% mukammal ta’mir). "
-            "VMQ-690 58-bandi: hisobot va energetika pasporti Maxsus elektron platformada («Energonazorat») ro‘yxatdan o‘tgach audit yakunlanadi. "
-            "Doimiy nazorat uchun ISO 50001 (PDCA sikli) joriy etiladi."
-        ),
-        "formulas": ["δ = (E_fakt − E_etalon) / E_etalon · 100%"],
-    },
-]
+AUDIT_HANDBOOK_CHUNKS: list[dict[str, object]] = [{'chapter': 'So‘zboshi va qo‘llanmadan foydalanish tartibi (3-kitob: Energiya auditi)',
+  'pages': (2, 2),
+  'text': 'So‘zboshi va qo‘llanmadan foydalanish tartibi Ushbu o‘quv qo‘llanma energiya auditi sohasini '
+          'noldan boshlab o‘rganmoqchi bo‘lgan talabalar, boshlovchi energiya auditorlari va bino-inshootlar '
+          'muhandislari uchun tayyorlandi. Kitobning asosiy tamoyili — ortiqcha murakkabliksiz, har bir '
+          'muhandis bilishi shart bo‘lgan poydevor tushunchalar, aniq formulalar va O‘zbekiston qonunchiligi '
+          'talablarini yagona tizimda taqdim etishdir. Qo‘llanma sizning arxivingizdagi tasdiqlangan '
+          'manbalar — O‘RQ-940 (07.08.2024), VMQ-690 (19.10.2024), VMQ-673 (24.10.2025) va VMQ-277 '
+          '(03.06.2026), SHNQ 2.01.04-18/25, SHNQ 2.01.18-24, N. V. Pilipenko (ITMO, 2016), Ye. G. Malyavina '
+          '(AVOK, 2007), «Turar joy binolarining energiya auditi» (2026) hamda ISO 50002-1 / DIN EN 16247 '
+          'standartlari asosida tuzildi. Mundarija 1-dars Energiya auditi nima? Maqsadi, turlari va '
+          'O‘zbekiston qonunchiligi 3 2-dars Energiya resurslari, o‘lchov birliklari va CO₂ emissiya hisobi '
+          '6 3-dars Energiya auditi bosqichlari va bazaviy ma’lumotlarni yig‘ish 9 4-dars Instrumental '
+          'tekshiruv va zamonaviy o‘lchov asboblari 12 5-dars Bino to‘suvchi konstruksiyalarining issiqlik '
+          'fizikasi (SHNQ 2.01.04) 15 6-dars Binoning issiqlik balansi va issiqlik yo‘qotishlarini hisoblash '
+          '18 7-dars Elektr ta’minoti, yoritish, elektr motorlar va reaktiv quvvat auditi 21 8-dars Isitish, '
+          'shamollatish, konditsiyalash (HVAC) va qozonxona auditi 24 9-dars Energiya tejash tadbirlari '
+          '(ECM), iqtisodiy tahlil va VMQ-673 subsidiyalari 27 10-dars Bino energiya toifasi (A–G), '
+          'energetika pasporti va hisobot tayyorlash 30 Ilova Tezkor ma’lumotnoma: birliklar, formulalar va '
+          'O‘zbekiston standartlari 33 Kursning mantiqiy tuzilmasi 1–3-darslarda energiya auditining huquqiy '
+          'poydevori, birliklari va o‘tkazish tartibi bilan tanishasiz; 4–6-darslarda asbob-uskunalar, '
+          'teplovizor va bino issiqlik balansini hisoblashni o‘rganasiz; 7–10- darslarda elektr va HVAC '
+          'tizimlari, iqtisodiy qoplanish, VMQ-673 subsidiyalari hamda A–G toifali energetika pasportini '
+          'tuzishni amaliy misollarda o‘zlashtirasiz.',
+  'formulas': []},
+ {'chapter': '1-dars. Energiya auditi mohiyati va O‘zbekiston qonunchiligi (O‘RQ-940, VMQ-690, VMQ-673)',
+  'pages': (3, 3),
+  'text': '1-DARS • ENERGIYA AUDITIGA KIRISH Energiya auditi nima? Maqsadi, turlari va O‘zbekiston '
+          'qonunchiligi Dars maqsadi: Energiya auditining mohiyati, turlari (dastlabki, davriy, ekspress), '
+          'majburiy audit chegaralari va O‘zbekistonning asosiy qonunchilik hujjatlarini (O‘RQ-940, VMQ- '
+          '690, VMQ-673) sodda tilda o‘zlashtirish. 1.1. Energiya auditi nima va u nima uchun kerak? '
+          'Energiya auditi (energetika tekshiruvi) — bu bino, inshoot yoki sanoat korxonasida elektr '
+          'energiyasi, tabiiy gaz, issiqlik energiyasi va suv kabi yoqilg‘i-energetika resurslari (YoER) '
+          'qanday sarflanayotganini, qayerda behuda yo‘qotilayotganini aniqlash hamda ularni tejash bo‘yicha '
+          'iqtisodiy asoslangan yechimlar ishlab chiqish jarayonidir. Oddiy hayotiy misol bilan '
+          'tushuntirsak: energiya auditi bino yoki zavod uchun tibbiy diagnostika kabidir. Shifokor avval '
+          'tahlillar olib, kasallik sababini aniqlab, so‘ngra dori yozgani kabi, energiya auditori ham avval '
+          'hisoblagich ma’lumotlarini o‘rganadi, teplovizor va elektr analizatorlar bilan o‘lchovlar '
+          'o‘tkazadi, shundan keyingina «qaysi devorni izolyatsiya qilish yoki qaysi nasosni almashtirish '
+          'eng tez foyda beradi?» degan savolga aniq javob beradi. N. V. Pilipenko (ITMO, 2016) va xalqaro '
+          'ISO 50002 standartiga ko‘ra, sifatli energiya auditi uchta asosiy natija beradi: (1) obyektning '
+          'haqiqiy energiya iste’moli va isrof nuqtalari xaritasi; (2) energiya tejash tadbirlarining (ECM) '
+          'texnik-iqtisodiy ro‘yxati; (3) rasmiy energetika pasporti va energiya samaradorligi toifasi. 1.2. '
+          'Energiya auditining turlari (VMQ-690 bo‘yicha) O‘zbekiston Respublikasi Vazirlar Mahkamasining '
+          '2024-yil 19-oktabrdagi 690-son qarori (VMQ-690) bilan energiya auditi majburiy yoki ixtiyoriy '
+          'shaklda o‘tkazilishi hamda quyidagi 4 turga bo‘linishi belgilangan: Audit turi Qachon va nima '
+          'maqsadda o‘tkaziladi? Asosiy xususiyati Dastlabki audit Obyektda birinchi marta o‘tkaziladi; '
+          'bazaviy energiya sarfi va yo‘qotishlar baholanadi. Ilk energetika pasporti va 5 yillik tejash '
+          'rejasi tuziladi. Davriy audit Avvalgi audit tavsiyalarining bajarilishini va yangi '
+          'ko‘rsatkichlarni tekshirish uchun. Reja bo‘yicha muntazam (odatda 3–5 yilda bir marta) '
+          'yangilanadi. Navbatdan tashqari O‘zenergoinspeksiya talabi bilan yoki energiya sarfi keskin '
+          'oshganda, rekonstruksiyadan so‘ng. Sababni tezkor aniqlash va bartaraf etishga qaratiladi.',
+  'formulas': []},
+ {'chapter': '1-dars. Energiya auditining 4 turi, majburiy chegaralar (≥500 t.sh.yo., >200 m²) va ESKO '
+             'modeli',
+  'pages': (4, 4),
+  'text': 'Audit turi Qachon va nima maqsadda o‘tkaziladi? Asosiy xususiyati Ekspress audit Faqat bitta '
+          'energiya turi (masalan, faqat gaz) yoki alohida agregat/sex bo‘yicha qisqa tekshiruv. 2 oygacha '
+          'bajariladi; dastlabki/davriy audit o‘rnini bosmaydi. 1.3. O‘zbekistonning asosiy qonunchilik '
+          'bazasi (2024–2026) So‘nggi yillarda O‘zbekistonda energiya samaradorligi sohasida mutlaqo yangi '
+          'huquqiy tizim yaratildi. Har bir energiya auditori quyidagi to‘rtta asosiy hujjatni bilishi '
+          'shart: O‘RQ-940 (07.08.2024, 30.12.2025 tahr.): «Energiyani tejash, undan oqilona foydalanish va '
+          'energiya samaradorligini oshirish to‘g‘risida»gi Qonun. Majburiy audit, ESKO (energiya servis '
+          'kompaniyalari — 12-modda) shartnomalari va soliq/moliyaviy imtiyozlar (22-modda) asosini '
+          'belgilaydi. VMQ-690 (19.10.2024): Ikkita muhim Nizomni tasdiqlagan: (1-ilova) yillik iste’moli '
+          '500 t.sh.yo. (tonna shartli yoqilg‘i) va undan ortiq yoki 250 tonna va undan ortiq motor '
+          'yoqilg‘isi sarflaydigan yuridik shaxslar (Davlat energetika reyestri) uchun majburiy audit; '
+          '(2-ilova) foydalanish maydoni 200 m² dan ortiq bino va inshootlarning energiya auditi hamda A–G '
+          'toifalash tizimi (2024-yil 1- noyabrdan joriy etilgan). VMQ-673 (24.10.2025) va VMQ-277 '
+          '(03.06.2026): Energiya samaradorligi milliy agentligi platformasi orqali aholi uy-joylari '
+          'energiya auditi xarajatiga 100% davlat subsidiyasi, quyosh paneli/geliokollektor/qozonga 20%, '
+          'issiqlik nasosiga 40% (50 BHM gacha) subsidiya hamda «yashil ta’mir» krediti foiz '
+          'kompensatsiyasini joriy etgan. SHNQ 2.01.04-18 (va SHNQ 2.01.04-25) hamda SHNQ 2.01.18-24: '
+          'Binolarning issiqlik himoyasi va isitish-shamollatish uchun energiya sarfi me’yorlarini '
+          'belgilovchi asosiy shaharsozlik normalari. Vakolatli organlar va raqamli platformalar Sanoat va '
+          'yirik iste’molchilar auditi Energiya samaradorligi milliy agentligi (auditorlarni attestatsiya '
+          'qilish va Yagona reyestr) hamda O‘zenergoinspeksiya («Energonazorat» platformasi) nazorati '
+          'ostida; bino va inshootlar auditi esa Qurilish va uy-joy kommunal xo‘jaligi vazirligining Maxsus '
+          'elektron platformasi orqali ro‘yxatdan o‘tkaziladi. 1.4. ESKO (Energiya servis kompaniyasi) '
+          'modeli nima? Ko‘pgina korxona yoki maktab-shifoxonalarda energiya tejovchi uskunalar sotib '
+          'olishga boshlang‘ich mablag‘ yetishmaydi. O‘RQ-940 qonunining 12-moddasida mustahkamlangan ESKO '
+          '(Energy Service Company) modeli aynan shu muammoni hal qiladi: ESKO kompaniyasi energiya auditini '
+          'o‘tkazadi, uskunalarni o‘z hisobidan o‘rnatadi va xizmat haqini kelajakda tejalgan energiya puli '
+          'hisobidan (masalan, 3–5 yil davomida) qaytarib oladi. Natijada buyurtmachi byudjetidan katta '
+          'mablag‘ chiqarmasdan zamonaviy tizimga ega bo‘ladi.',
+  'formulas': ['≥500 t.sh.yo./yil', '≥250 t motor yoqilg‘isi', '>200 m²']},
+ {'chapter': '1-dars. Majburiy audit chegarasi (1.1-masala) va turar joy auditi (1.2-masala)',
+  'pages': (5, 5),
+  'text': '1.1-amaliy masala. Korxona majburiy energiya auditiga tushadimi? Sharti: O‘rta hajmli '
+          'to‘qimachilik korxonasi yiliga 2 400 000 kVt·soat elektr energiyasi va 180 000 m³ tabiiy gaz '
+          'iste’mol qiladi. Ushbu korxona VMQ-690 bo‘yicha majburiy energiya auditidan o‘tishi shartmi? (1 '
+          'kVt·soat ≈ 0,0001228 t.sh.yo. birlamchi ekvivalentda yoki VMQ-690 hisobida 1000 kVt·soat ≈ 0,1228 '
+          't.sh.yo. (issiq ekvivalent) / 0,30–0,34 t.sh.yo. (yoqilg‘i ekvivalenti); 1000 m³ tabiiy gaz ≈ '
+          '1,15 t.sh.yo.). Yechish (bevosita issiqlik ekvivalenti bo‘yicha): 1. Elektr energiyasi: 2 400 '
+          'ming kVt·soat × 0,1228 t.sh.yo./ming kVt·soat = 294,7 t.sh.yo. 2. Tabiiy gaz: 180 ming m³ × 1,15 '
+          't.sh.yo./ming m³ = 207,0 t.sh.yo. 3. Jami yillik iste’mol: 294,7 + 207,0 = 501,7 t.sh.yo./yil. '
+          'Xulosa: Yillik iste’mol 500 t.sh.yo. chegarasidan oshgani sababli korxona Davlat energetika '
+          'reyestriga kiritiladi va majburiy energiya auditidan o‘tishi shart. 1.2-amaliy masala. Turar joy '
+          'binosida audit majburiymi yoki ixtiyoriymi? Sharti: (a) Toshkent shahridagi 242 m² maydonli yakka '
+          'tartibdagi xususiy uy; (b) 1 850 m² maydonli yangi qurilgan 5 qavatli ko‘p kvartirali uy (MKD). '
+          'VMQ-690 va VMQ-673 bo‘yicha qaysi birida audit tartibi qanday qo‘llaniladi? Yechish: 1. 242 m² '
+          'yakka tartibdagi uy: VMQ-690 2-ilovasiga ko‘ra jismoniy shaxslar yakka tartibdagi uy-joylarini '
+          'ixtiyoriy ravishda auditdan o‘tkazadi. VMQ-673 bo‘yicha esa bunday audit xarajati davlat '
+          'tomonidan 100% subsidiya qilinadi (15 kun ichida bajariladi). 2. 1 850 m² yangi ko‘p kvartirali '
+          'uy: Foydalanish maydoni 200 m² dan katta bo‘lgan ko‘p kvartirali uy bo‘lgani uchun VMQ-690 ga '
+          'muvofiq energetika pasporti va A–G energiya samaradorligi toifasini olish majburiy tartibda '
+          'amalga oshiriladi. 1-dars bo‘yicha esda tuting Energiya auditi — isrofni aniq o‘lchash, tejash '
+          'chorasini iqtisodiy asoslash va energetika pasporti berish tizimi. Majburiy chegara (VMQ-690): '
+          'korxonalarda ≥500 t.sh.yo. yoki ≥250 t motor yoqilg‘isi; binolarda >200 m² maydon. Aholi '
+          'uy-joylari uchun VMQ-673 orqali energiya auditi 100% subsidiyalanadi. O‘zini tekshirish '
+          'savollari: 1. Dastlabki va ekspress energiya auditi bir-biridan nimasi bilan farq qiladi? 2. '
+          'VMQ-690 qaroriga ko‘ra qaysi korxonalar Davlat energetika reyestriga kiritiladi? 3. ESKO modeli '
+          'buyurtmachi uchun qanday moliyaviy qulaylik yaratadi?',
+  'formulas': ['1000 kVt·s ≈ 0,1228 t.sh.yo.', '1000 m³ gaz ≈ 1,15 t.sh.yo.']},
+ {'chapter': '2-dars. Quvvat va energiya farqi hamda yagona birliklar jadvali (kVt·soat, Gkal, m³ gaz, '
+             't.sh.yo.)',
+  'pages': (6, 6),
+  'text': '2-DARS • ENERGIYA BIRLIKLARI VA KONVERSIYA Energiya resurslari, o‘lchov birliklari va CO₂ '
+          'emissiya hisobi Dars maqsadi: Elektr, issiqlik va gaz iste’molini yagona o‘lchov birligiga '
+          '(kVt·soat, GJ, t.sh.yo.) o‘tkazish, quvvat va energiyani farqlash hamda O‘zbekiston tarmog‘i '
+          'bo‘yicha CO₂ tashlamalarini hisoblashni o‘rganish. 2.1. Quvvat (kVt) va energiya (kVt·soat) farqi '
+          'Boshlovchilar eng ko‘p adashtiradigan tushuncha — quvvat va energiya o‘rtasidagi farqdir. Quvvat '
+          '(P, o‘lchov birligi — Vt yoki kVt) uskuna ayni bir soniyada qancha ish bajarayotganini (avtomobil '
+          'tezligi — km/soat kabi) ko‘rsatadi. Energiya (E, o‘lchov birligi — kVt·soat yoki Joul) esa ma’lum '
+          'vaqt ichida sarflangan jami hajmni (bosib o‘tilgan masofa — km kabi) bildiradi. 2.1-formula. '
+          'Energiya, quvvat va ishlash vaqti bog‘liqligi 𝐸= 𝑃· 𝑡 𝐸yil = 𝑃· 𝑘yuk · 𝑡yil Bu yerda: E — '
+          'energiya (kVt·soat); P — nominal quvvat (kVt); t — ishlash vaqti (soat); kyuk — o‘rtacha '
+          'yuklanish koeffitsiyenti (masalan, 0,6–0,85). 2.2. Har xil resurslarni yagona birlikka o‘tkazish '
+          'Real auditda sizga elektr hisoblagichi kVt·soat da, markaziy isitish hisoblagichi Gkal '
+          '(gigakaloriya) da, tabiiy gaz hisoblagichi esa m³ (kub metr) da ma’lumot beradi. Ularni qo‘shib '
+          'binoning umumiy energiya balansini tuzish uchun barchasini yagona birlikka — kVt·soat, GJ yoki '
+          't.sh.yo. (tonna shartli yoqilg‘i) ga o‘tkazish shart. Shartli yoqilg‘i (t.sh.yo.) — yonish '
+          'issiqligi aniq 7 000 kkal/kg (29,308 MJ/kg) deb qabul qilingan etalon yoqilg‘idir. O‘zbekistonda '
+          'davlat hisobotlari va VMQ-690 chegaralari aynan t.sh.yo. da, bino solishtirma iste’moli (EUI) esa '
+          'kVt·soat/(m²·yil) da yuritiladi. Energiya birligi / Resurs kVt·soat ekvivalenti GJ (MJ) '
+          'ekvivalenti t.sh.yo. ekvivalenti 1 kVt·soat (elektr/issiqlik) 1,000 0,0036 GJ (3,6 MJ) 0,0001228 '
+          't.sh.yo. 1 Gkal (issiqlik energiyasi) 1 163,0 4,1868 GJ 0,14286 t.sh.yo. 1 m³ tabiiy gaz '
+          '(O‘zbekiston) 9,239* 0,03326 GJ (33,26 MJ) 0,001135 t.sh.yo. 1 t.sh.yo. (shartli yoqilg‘i) 8 '
+          '141,0 29,308 GJ 1,000 t.sh.yo. 1 tonna ko‘mir (o‘rtacha) 4 500–6 200 16,2–22,3 GJ 0,55–0,76 '
+          't.sh.yo.',
+  'formulas': ['E = P·t',
+               'E_yil = P·k_yuk·t_yil',
+               '1 Gkal = 1163 kVt·s',
+               '1 t.sh.yo. = 8141 kVt·s = 29,308 GJ']},
+ {'chapter': '2-dars. Birlamchi energiya, CO₂ emissiya omili (IGES 2024: 0,577 kg/kVt·s) va 2.1-masala (EUI)',
+  'pages': (7, 7),
+  'text': '*Izoh: «Turar joy binolarining energiya auditi» (2026) ekspert tahliliga ko‘ra, barcha boblararo '
+          'hisoblarda tabiiy gaz uchun yagona 9,239 kVt·soat/m³ (≈7 945 kkal/m³) ekvivalentidan foydalanish '
+          'jadval ziddiyatlarining oldini oladi. 2.3. Birlamchi va yakuniy energiya farqi Hisoblagichda '
+          'ko‘rinadigan energiya — yakuniy (iste’mol) energiyasidir. Lekin 1 kVt·soat elektr energiyasi '
+          'bizning rozetkamizga yetib kelguncha issiqlik elektr stansiyasida (IES) qariyb 2,5–2,8 '
+          'kVt·soatlik tabiiy gaz yoqiladi va tarmoqda 10–12% yo‘qotiladi. Shu sababli ekologik va davlat '
+          'miqyosidagi baholashda birlamchi energiya koeffitsiyenti (elektr uchun ~2,5–2,8; tabiiy gaz uchun '
+          '~1,1) hisobga olinadi. 2.4. Issiqxona gazlari (CO₂) tashlamasini hisoblash Har bir energiya '
+          'tejash tadbiri nafaqat pul tejaydi, balki atmosferaga chiqadigan karbonat angidrid (CO₂) '
+          'miqdorini kamaytiradi. O‘zbekiston elektr tarmog‘i asosan gazda ishlovchi IESlarga tayanganligi '
+          'sababli, IGES 2024 ma’lumotlariga ko‘ra elektr energiyasi uchun CO₂ emissiya omili 0,577 kg '
+          'CO₂/kVt·soat ni tashkil etadi. Tabiiy gaz yonishida esa har 1 m³ gazdan o‘rtacha 1,96 kg CO₂ '
+          '(yoki ~0,202 kg CO₂/kVt·soat) ajralib chiqadi. 2.2-formula. Yillik CO₂ tashlamasi va kamayishini '
+          'hisoblash 𝑀CO2 = 𝐸el · 0,577 + 𝑉gaz · 1,96 1000 (tonna CO₂/yil) Bu yerda: Eel — yillik elektr '
+          'sarfi (kVt·soat); Vgaz — yillik tabiiy gaz sarfi (m³). 2.1-amaliy masala. 242 m² uyning umumiy '
+          'energiya balansi va EUI ko‘rsatkichi Sharti: Toshkentdagi 242 m² maydonli turar joy yiliga 8 878 '
+          'kVt·soat elektr energiyasi va 4 200 m³ tabiiy gaz iste’mol qiladi. Uyning umumiy yakuniy energiya '
+          'sarfini (kVt·soat va t.sh.yo. da) hamda 1 m² ga to‘g‘ri keladigan solishtirma energiya '
+          'iste’molini (EUI) toping. Yechish: 1. Tabiiy gazning issiqlik ekvivalenti: Egaz = 4 200 m³ × '
+          '9,239 kVt·soat/m³ = 38 804 kVt·soat/yil. 2. Jami yakuniy energiya: Ejami = 8 878 + 38 804 = 47 '
+          '682 kVt·soat/yil. 3. t.sh.yo. ga o‘tkazish: 47 682 / 8 141 = 5,86 t.sh.yo./yil. 4. Solishtirma '
+          'iste’mol (EUI): 47 682 / 242 m² = 197,0 kVt·soat/(m²·yil). 2.2-amaliy masala. Yillik CO₂ '
+          'tashlamasini hisoblash Sharti: Yuqoridagi 242 m² uyning (8 878 kVt·soat elektr va 4 200 m³ gaz) '
+          'yillik CO₂ tashlamasi necha tonna bo‘ladi? Yechish:',
+  'formulas': ['M_CO2 = (E_el·0,577 + V_gaz·1,96)/1000', '1 m³ gaz = 9,239 kVt·s', 'EUI = E_jami / A']},
+ {'chapter': '2-dars. Yillik CO₂ tashlamasi (2.2-masala: 13,35 t CO₂/yil) va xulosa',
+  'pages': (8, 8),
+  'text': '1. Elektrdan CO₂: 8 878 × 0,577 = 5 123 kg = 5,12 t CO₂. 2. Gazdan CO₂: 4 200 × 1,96 = 8 232 kg = '
+          '8,23 t CO₂. 3. Jami: 5,12 + 8,23 = 13,35 tonna CO₂/yil. 2-dars bo‘yicha esda tuting 1 Gkal = 1 '
+          '163 kVt·soat; 1 t.sh.yo. = 8 141 kVt·soat = 29,308 GJ; 1 m³ tabiiy gaz = 9,239 kVt·soat. '
+          'O‘zbekiston elektr tarmog‘i uchun zamonaviy emissiya omili 0,577 kg CO₂/kVt·soat (IGES 2024). EUI '
+          '(kVt·soat/m²·yil) — turli o‘lchamdagi binolarni o‘zaro adolatli taqqoslashning bosh mezonidir. '
+          'O‘zini tekshirish savollari: 1. 2 kVt quvvatli isitkich kuniga 5 soat ishlasa, 30 kunda qancha '
+          'energiya sarflaydi? 2. 100 Gkal issiqlik energiyasi necha kVt·soat va necha t.sh.yo. ga teng? 3. '
+          'Nega elektr energiyasining CO₂ omili tabiiy gaznikidan (1 kVt·soat hisobida) qariyb 2,8 baravar '
+          'yuqori?',
+  'formulas': ['M_CO2 = 13,35 t/yil']},
+ {'chapter': '3-dars. Energiya auditining 6 bosqichli sikli (VMQ-690 / ISO 50002-1) va dastlabki hujjatlar '
+             'paketi',
+  'pages': (9, 9),
+  'text': '3-DARS • AUDIT METODOLOGIYASI VA BAZAVIY CHIZIQ Energiya auditi bosqichlari va bazaviy '
+          'ma’lumotlarni yig‘ish Dars maqsadi: VMQ-690 va ISO 50002-1 / DIN EN 16247 bo‘yicha audit '
+          'bosqichlarini ketma-ket o‘rganish, hujjatlar ro‘yxatini shakllantirish, so‘rovnoma o‘tkazish va '
+          'bazaviy chiziqni (baseline) to‘g‘ri qurish. 3.1. Energiya auditining tizimli bosqichlari Energiya '
+          'auditi tasodifiy ko‘rik emas, balki aniq tartibga solingan muhandislik jarayonidir. VMQ-690 '
+          '(1-ilova: korxonalar uchun 4 bosqich; 2-ilova: binolar uchun 6 bosqich) hamda xalqaro ISO 50002-1 '
+          '/ DIN EN 16247-1 standartlari o‘zaro to‘liq uyg‘unlashgan: 1-BOSQICH Shartnoma va audit dasturi '
+          '2-BOSQICH Hujjat va 3–5 yil statistika yig‘ish 3-BOSQICH Vizual ko‘rik va o‘lchovlar 4-BOSQICH '
+          'Energiya balansi va tahlil 5-BOSQICH ECM reja va iqtisodiy baho 6-BOSQICH Hisobot va Pasport '
+          '(A–G) 3.1-rasm. VMQ-690 va ISO 50002-1 standartlari bo‘yicha energiya auditining 6 bosqichli '
+          'sikli. 3.2. Dastlabki hujjatlar paketi (nimalarni so‘rash kerak?) Obyektga borishdan oldin '
+          'auditor buyurtmachidan asosiy texnik va moliyaviy hujjatlarni yig‘ib oladi. VMQ-690 ga ko‘ra, '
+          'hujjatlarning haqqoniyligiga buyurtmachi, tahlil va xulosaning to‘g‘riligiga esa energiya '
+          'auditori javobgardir. 1. Kadastr va arxitektura hujjatlari: Binoning umumiy va isitiladigan '
+          'maydoni (m²), qavatlar soni, qurilgan yili, devor va tom konstruksiyasi tarkibi. 2. Hisoblagich '
+          'ko‘rsatkichlari va shartnomalar: Binolar uchun kamida oxirgi 3 yil, sanoat korxonalari uchun '
+          'oxirgi 5 yil davomidagi oylik elektr, gaz, issiqlik va suv iste’moli fakturalari (akt- '
+          'sverkalar). 3. Uskunalar ro‘yxati (inventarizatsiya): Qozonlar, nasoslar, konditsionerlar, '
+          'liftlar, yoritish chiroqlari va elektr motorlarining nominal quvvati hamda ishlash rejimi. 4. '
+          'Foydalanish rejimi va so‘rovnoma: Binoda yashovchi yoki ishlovchilar soni, ish soatlari, qishda '
+          'qaysi xonalar sovib ketishi yoki yozda qizib ketishi bo‘yicha foydalanuvchilar bilan so‘rovnoma '
+          '(VMQ-690, 27-band). 3.3. Bazaviy chiziq (Baseline) va ma’lumotlardagi anomaliyalar Bazaviy chiziq '
+          '(Energy Baseline) — bu obyektning auditdan oldingi normal, o‘rtacha energiya iste’moli '
+          'darajasidir. Oylik ma’lumotlarni jadvalga solganda auditor ikki muhim qonuniyatni ko‘radi: (1) '
+          'bazaviy yuklama (baseload) — yil davomida ob-havodan qat’i nazar sarflanadigan energiya',
+  'formulas': []},
+ {'chapter': '3-dars. Bazaviy chiziq (Baseline), anomaliyalar, EnPI, HDD normalizatsiyasi va 3.1-masala',
+  'pages': (10, 10),
+  'text': '(yoritish, muzlatkich, server, issiq suv); (2) mavsumiy yuklama — qishda isitish, yozda sovutish '
+          'hisobiga keskin ortadigan qism. Amaliyotda ko‘p uchraydigan ma’lumot xatolari Real auditlarda '
+          '(masalan, 12 ta talabalar turar joyi — TTJ auditida aniqlanganidek) hisoblagichning ayrim oylarda '
+          '«0,000 Gkal» ko‘rsatib qolishi, bir nechta binoning bitta umumiy hisoblagichga ulanganligi, yoki '
+          'kadastr maydoni bilan amaldagi isitiladigan maydonning farq qilishi ko‘p uchraydi. Auditor bunday '
+          'anomaliyalarni taxmin bilan to‘ldirmasligi, balki aktda ochiq qayd etishi va o‘lchov asbobi bilan '
+          'tekshirishi shart. 3.4. Energiya iste’molining normalizatsiyasi Agar 2024-yil qishi juda sovuq, '
+          '2025-yil qishi esa iliq kelgan bo‘lsa, shunchaki ikki yilning gaz sarfini solishtirib «energiya '
+          'tejaldi» deb bo‘lmaydi. To‘g‘ri taqqoslash uchun iste’mol ob-havo (isitish daraja-sutkalari — '
+          'HDD) yoki ishlab chiqarish hajmi (mahsulot tonnasi, yashovchilar soni) bo‘yicha normalizatsiya '
+          'qilinadi. 3.1-formula. Solishtirma energiya ko‘rsatkichi (EnPI — Energy Performance Indicator) '
+          'EnPI = 𝐸davr 𝑋 𝐸norm = 𝐸fakt · HDDme’yor HDDfakt Bu yerda: X — ta’sir etuvchi omil (maydon m², '
+          'mahsulot tonnasi yoki talabalar soni); HDD — isitish davri daraja- sutkalari (°C·sutka). '
+          '3.1-amaliy masala. Bazaviy va mavsumiy yuklamani ajratish Sharti: O‘quv binosida may–sentabr '
+          '(isitishsiz) oylarida o‘rtacha oylik gaz sarfi issiq suv uchun 450 m³/oy ni tashkil etadi. Yillik '
+          'jami gaz sarfi esa 18 400 m³. Isitishga va issiq suvga ketgan yillik gaz ulushlarini ajrating. '
+          'Yechish: 1. Yillik bazaviy (issiq suv) gaz sarfi: 450 m³/oy × 12 oy = 5 400 m³/yil (29,3%). 2. '
+          'Isitishga sarflangan gaz: 18 400 − 5 400 = 13 000 m³/yil (70,7%). Xulosa: Gaz xarajatining 70% '
+          'dan ortig‘i isitishga ketmoqda — demak, auditda asosiy e’tibor bino qobig‘i va qozonxonaga '
+          'qaratilishi lozim.',
+  'formulas': ['EnPI = E_davr / X', 'E_norm = E_fakt · (HDD_me’yor / HDD_fakt)']},
+ {'chapter': '3-dars. Ob-havo bo‘yicha normalizatsiya (3.2-masala) va xulosa',
+  'pages': (11, 11),
+  'text': '3.2-amaliy masala. Ob-havo bo‘yicha normalizatsiya Sharti: Bino 2025-yil qishida (HDDfakt = 2 100 '
+          '°C·sutka) isitish uchun 63 000 kVt·soat sarfladi. Hududning ko‘p yillik me’yoriy ko‘rsatkichi '
+          'HDDme’yor = 2 400 °C·sutka. Me’yoriy qishda bu bino qancha issiqlik sarflagan bo‘lardi? Yechish: '
+          '3.1-formula bo‘yicha: Enorm = 63 000 × (2 400 / 2 100) = 63 000 × 1,143 = 72 000 kVt·soat/yil. '
+          '3-dars bo‘yicha esda tuting Bino auditida 3 yillik, sanoat auditida 5 yillik faktura va '
+          'hisoblagich ma’lumotlari yig‘iladi. Bazaviy yuklamani mavsumiy yuklamadan ajratish energiya '
+          'isrofining haqiqiy manbasini darhol ko‘rsatadi. Yillararo taqqoslashda albatta ob-havo (HDD) yoki '
+          'ishlab chiqarish hajmi bo‘yicha normalizatsiya qilinadi. O‘zini tekshirish savollari: 1. VMQ-690 '
+          'bo‘yicha hujjatlarning haqqoniyligiga kim, xulosaning to‘g‘riligiga kim javobgar? 2. Nega yozgi '
+          'oylardagi gaz yoki elektr sarfi bazaviy yuklamani aniqlashda muhim? 3. Hisoblagich ma’lumotida '
+          'bir oy «0» chiqib qolsa, auditor qanday yo‘l tutishi kerak?',
+  'formulas': ['E_norm = 63000 × (2400/2100) = 72000 kVt·s/yil']},
+ {'chapter': '4-dars. Instrumental tekshiruv va auditorning 7 ta asosiy o‘lchov asbobi',
+  'pages': (12, 12),
+  'text': '4-DARS • INSTRUMENTAL TEKSHIRUV Instrumental tekshiruv va zamonaviy o‘lchov asboblari Dars '
+          'maqsadi: Energiya auditorining asosiy o‘lchov asboblarini (teplovizor, elektr analizatori, gaz '
+          'analizatori, sarf o‘lchagich, lyuksmetr), ulardan foydalanish shartlarini va o‘lchov xatoligini '
+          'baholashni o‘rganish. 4.1. Nega faqat hujjatlar yetarli emas? Qog‘ozdagi loyiha hujjatlari bino '
+          'qanday qurilishi kerak bo‘lganini ko‘rsatadi, lekin amalda devor ichida bo‘shliq qolganmi, qozon '
+          'ortiqcha havo bilan yonyaptimi yoki elektr tarmog‘ida fazalar notekis yuklanganmi — buni faqat '
+          'instrumental o‘lchov asboblari aniqlab beradi. VMQ-690 talabiga ko‘ra, barcha o‘lchov vositalari '
+          'davlat metrologik qiyoslovidan (kalibrovkadan) o‘tgan bo‘lishi shart. 4.2. Energiya auditorining '
+          '7 ta asosiy asbobi O‘lchov asbobi Nimani o‘lchaydi? Qaysi yashirin nuqsonni fosh qiladi? '
+          'Teplovizor (infraqizil kamera) Sirt harorati taqsimoti (°C, termogramma) Issiqlik ko‘priklari, '
+          'izolyatsiya uzilishi, deraza tirqishlari, qizib ketgan elektr kontaktlari. Elektr sifat '
+          'analizatori U, I, P, Q, S, cos φ, garmonikalar (THD) Fazalar nomutanosibligi, past cos φ, tungi '
+          'parazit yuklamalar, kuchlanish og‘ishi. Tutun gazi analizatori O₂, CO, CO₂, NOₓ va tutun harorati '
+          '(°C) Qozonda noto‘g‘ri yoqilg‘i/havo nisbati, chala yonish va past FIK sababi. Ultratovushli sarf '
+          'o‘lchagich Quvur ichidagi suv/issiqlik tashuvchi tezligi (m³/soat) Quvurni kesmasdan turib nasos '
+          'unumdorligi va tarmoq muvozanatini tekshirish. Pirometr (kontaktsiz termometr) Nuqtaviy sirt '
+          'harorati (°C) Quvurlar (uzatish/qaytish), radiatorlar va podshipniklar haroratini tezkor '
+          'o‘lchash. Lyuksmetr Yoritilganlik darajasi (Lyuks, lk) Me’yordan past (ko‘zga zararli) yoki '
+          'ortiqcha (isrofli) yoritish zonalarini aniqlash. Termoanemometr va gigrometr Havo harorati, '
+          'tezligi (m/s) va nisbiy namlik (%) Ventilyatsiya kanali sarfi, xona mikroiqlimi va kondensat '
+          '(mog‘or) xavfi.',
+  'formulas': []},
+ {'chapter': '4-dars. Teplovizor 4 oltin qoidasi (Pilipenko), nisbiy xatolik δ va ventilyatsiya sarfi '
+             '(4.1-masala)',
+  'pages': (13, 13),
+  'text': '4.3. Teplovizion tekshiruvning oltin qoidalari Teplovizor eng ta’sirchan diagnostika vositasidir, '
+          'ammo noto‘g‘ri ob-havoda olingan surat mutlaqo yolg‘on natija beradi. Pilipenko (2016) va xalqaro '
+          'standartlarga ko‘ra, binoni teplovizorda to‘g‘ri suratga olish uchun to‘rtta shart bajarilishi '
+          'kerak: 1. Harorat farqi yetarli bo‘lishi: Ichki va tashqi havo harorati farqi kamida ΔT ≥ 10–15 '
+          '°C bo‘lishi kerak (O‘zbekistonda eng qulay davr — noyabr–fevral oylari). 2. To‘g‘ridan-to‘g‘ri '
+          'quyosh nuri tushmasligi: Tashqi tekshiruv ertalab quyosh chiqishidan oldin yoki bulutli kunda '
+          'o‘tkaziladi, aks holda quyosh qizdirgan devor «issiqlik yo‘qotayotgandek» ko‘rinadi. 3. Kuchli '
+          'shamol va yog‘ingarchilik yo‘qligi: Shamol tezligi 5 m/s dan past, devor quruq bo‘lishi lozim. 4. '
+          'Nurlanish koeffitsiyentini (ε) to‘g‘ri kiritish: G‘isht va suvoq uchun ε ≈ 0,92–0,95; bo‘yalmagan '
+          'yaltiroq metall (alyuminiy/po‘lat) uchun ε ≈ 0,10–0,25 — yaltiroq metallda teplovizor xato '
+          'ko‘rsatadi (lenta yopishtirib o‘lchanadi). 4.4. O‘lchov xatoliklarini baholash (Pilipenko usuli) '
+          'Har qanday asbobning o‘z aniqlik klassi bor. Auditor bitta nuqtada bir marta o‘lchab xulosa '
+          'chiqarmasdan, kamida 3–5 marta o‘lchab o‘rtacha qiymatni oladi va nisbiy xatolikni (δ) nazorat '
+          'qiladi: 4.1-formula. Nisbiy o‘lchov xatoligi va havo sarfi formulasi 𝛿= |𝑋o‘lch −𝑋haq| 𝑋haq · 100 '
+          '% 𝐿havo = 3600 · 𝐹· 𝑣 Bu yerda: Lhavo — ventilyatsiya kanali havo sarfi (m³/soat); F — kanal '
+          'ko‘ndalang kesim yuzasi (m²); v — termoanemometr bilan o‘lchangan o‘rtacha havo tezligi (m/s). '
+          '4.1-amaliy masala. Ventilyatsiya kanalidan chiqib ketayotgan havo sarfini o‘lchash Sharti: O‘quv '
+          'binosining chiqarish ventilyatsiyasi to‘g‘ri to‘rtburchak shaklda bo‘lib, o‘lchamlari 0,4 m × 0,5 '
+          'm. Termoanemometr kanal kesimida o‘rtacha v = 3,5 m/s tezlikni ko‘rsatdi. Soatlik havo sarfini '
+          '(m³/soat) toping. Yechish: 1. Kanal kesim yuzasi: F = 0,4 × 0,5 = 0,20 m². 2. Havo sarfi: Lhavo = '
+          '3 600 × 0,20 × 3,5 = 2 520 m³/soat. Amaliy baho: Agar loyiha bo‘yicha bu xonaga atigi 1 500 '
+          'm³/soat yetarli bo‘lsa, ortiqcha 1 020 m³/soat iliq havo tashqariga behuda haydalmoqda — chastota '
+          'o‘zgartirgich (VFD) o‘rnatish kerak.',
+  'formulas': ['δ = |X_o‘lch − X_haq|/X_haq · 100%', 'L_havo = 3600·F·v']},
+ {'chapter': '4-dars. Izolyatsiyasiz quvur issiqlik yo‘qotishi (4.2-masala) va xulosa',
+  'pages': (14, 14),
+  'text': '4.2-amaliy masala. Quvur izolyatsiyasiz qismidan issiqlik yo‘qotishini pirometr bilan baholash '
+          'Sharti: Qozonxonadagi izolyatsiyasiz po‘lat quvurning sirt harorati pirometr bilan o‘lchanganda '
+          'ts = 78 °C, xona harorati esa tx = 18 °C chiqdi. Quvur yuzasi A = 12 m², issiqlik berish '
+          'koeffitsiyenti α ≈ 11 Vt/(m²·K). Izolyatsiya qilingandan keyin sirt 28 °C ga tushsa, soatiga '
+          'qancha issiqlik tejaladi? Yechish: 1. Hozirgi yo‘qotish: Q1 = α · A · (ts1 − tx) = 11 × 12 × (78 '
+          '− 18) = 7 920 Vt (7,92 kVt). 2. Izolyatsiyadan keyin: Q2 = 11 × 12 × (28 − 18) = 1 320 Vt (1,32 '
+          'kVt). 3. Tejalgan quvvat: 7,92 − 1,32 = 6,60 kVt (bir mavsumda 3 600 soatda ≈ 23 760 kVt·soat '
+          'tejam!). 4-dars bo‘yicha esda tuting Barcha o‘lchov asboblari davlat qiyoslovidan (kalibrovkadan) '
+          'o‘tgan bo‘lishi shart. Teplovizion tekshiruv ΔT ≥ 10–15 °C da, quyosh tushmagan va shamolsiz '
+          'paytda o‘tkaziladi. Yaltiroq metall sirtlarda pirometr va teplovizor past ε tufayli xato '
+          'ko‘rsatadi — mat lenta qo‘llang. O‘zini tekshirish savollari: 1. Nega yozda tush paytida quyosh '
+          'tushib turgan tashqi devorni teplovizorda tekshirib bo‘lmaydi? 2. Qozonning tutun gazi tarkibini '
+          'qaysi asbob o‘lchaydi va qanday ko‘rsatkichlarni chiqaradi? 3. Ultratovushli sarf o‘lchagichning '
+          'quvurga o‘rnatiladigan oddiy hisoblagichdan asosiy afzalligi nimada?',
+  'formulas': ['Q = α·A·(t_s − t_x)']},
+ {'chapter': '5-dars. Bino qobig‘i issiqlik fizikasi: λ, R₀, U-qiymat va SHNQ 2.01.04-18/25 me’yorlari',
+  'pages': (15, 15),
+  'text': '5-DARS • BINO QOBIG‘I ISSIQLIK FIZIKASI Bino to‘suvchi konstruksiyalarining issiqlik fizikasi '
+          '(SHNQ 2.01.04) Dars maqsadi: Bino qobig‘i (devor, tom, pol, deraza) orqali issiqlik o‘tish '
+          'qarshiligi (R₀) va issiqlik o‘tkazuvchanlik koeffitsiyentini (U) hisoblash, SHNQ 2.01.04-18/25 '
+          'talablari bilan solishtirish hamda issiqlik ko‘priklarini aniqlash. 5.1. Issiqlik himoyasining '
+          'uchta asosiy kattaligi: λ, R₀ va U Binoni qishda issiq, yozda salqin saqlaydigan barcha tashqi '
+          'elementlar (devor, tom, deraza, eshik, pol) birgalikda bino qobig‘i (to‘suvchi konstruksiyalar) '
+          'deb ataladi. Qobiq sifatini baholash uchun atigi uchta fizik kattalikni bilish kifoya (Malyavina, '
+          '2007): Issiqlik o‘tkazuvchanlik koeffitsiyenti (λ, Vt/(m·K)): Materialning o‘zidan issiqlikni '
+          'qanchalik tez o‘tkazishi. λ qancha kichik bo‘lsa, material shuncha yaxshi issiqlik saqlaydi! '
+          'Masalan: temir-beton λ ≈ 1,70; pishgan g‘isht λ ≈ 0,58–0,70; bazalt paxta (minvata) yoki '
+          'penopolistirol (XPS) λ ≈ 0,035– 0,042 Vt/(m·K). Issiqlik uzatishga qarshilik (R₀, m²·K/Vt): Butun '
+          'devor qatlamlarining issiqlik chiqib ketishiga ko‘rsatadigan umumiy to‘sig‘i. R₀ qancha katta '
+          'bo‘lsa, bino shuncha issiq! Issiqlik uzatish koeffitsiyenti (U = 1/R₀, Vt/(m²·K)): Yevropa va '
+          'xalqaro standartlarda qo‘llaniladigan teskari kattalik. U qancha kichik bo‘lsa, issiqlik '
+          'yo‘qotilishi shuncha kam! 5.1-formula. Ko‘p qatlamli devorning issiqlik uzatishga qarshiligi (R₀) '
+          'va U- qiymati 𝑅0 = 1 𝛼ich + 𝑛 ∑ 𝑖= 1 𝛿𝑖 𝜆𝑖 + 1 𝛼tash 𝑈= 1 𝑅0 Bu yerda: αich = 8,7 Vt/(m²·K) '
+          '(ichki sirt); αtash = 23 Vt/(m²·K) (tashqi sirt); δi — har bir qatlam qalinligi (metrda!); λi — '
+          'qatlamning issiqlik o‘tkazuvchanligi. 5.2. SHNQ 2.01.04-18 / SHNQ 2.01.04-25 me’yorlari va '
+          'materiallar O‘zbekistonda binolarning issiqlik himoyasi SHNQ 2.01.04-2018 (hamda 2027-yil '
+          '8-yanvardan kuchga kiruvchi yangi SHNQ 2.01.04-25) bilan tartibga solinadi. Ushbu normaga ko‘ra, '
+          'zamonaviy issiqlik izolyatsiya materiallari uchun λ ≤ 0,06 Vt/(m·K) talabi hamda energiya '
+          'tejamkor 2–3 qavatli (Low-E qoplamali, GOST 24866-2014) oynalar qo‘llanilishi tavsiya etiladi. '
+          'Konstruksiya elementi Eski binolar (haqiqiy R₀) Tavsiya etilgan me’yor (Toshkent, R₀tal) '
+          'Yaxshilash chorasi Tashqi devor (38–40 sm g‘isht) 0,70–0,85 m²·K/Vt 2,20–2,60 m²·K/Vt 8–10 sm '
+          'bazalt paxta / XPS',
+  'formulas': ['R₀ = 1/8,7 + Σ(δ_i/λ_i) + 1/23', 'U = 1/R₀']},
+ {'chapter': '5-dars. SHNQ 2.01.04 jadvali, issiqlik ko‘priklari, shudring nuqtasi va tashqi izolyatsiya '
+             '(5.1-rasm)',
+  'pages': (16, 16),
+  'text': 'Konstruksiya elementi Eski binolar (haqiqiy R₀) Tavsiya etilgan me’yor (Toshkent, R₀tal) '
+          'Yaxshilash chorasi Tom / chordoq yopmasi 1,10–1,60 m²·K/Vt 3,20–3,60 m²·K/Vt 12–15 sm '
+          'mineral/bazalt paxta Derazalar 0,32–0,42 (eski yog‘och / 1 kam.) 0,55–0,70 m²·K/Vt 2 kamerali '
+          'Low-E + argon Pol (yer ustida/yerto‘la ustida) 0,60–1,00 m²·K/Vt 2,00–2,40 m²·K/Vt 5–8 sm XPS '
+          'plita 5.3. Issiqlik ko‘priklari va shudring nuqtasi Issiqlik ko‘prigi (thermal bridge) — bu '
+          'devorning qolgan qismiga qaraganda issiqlikni ancha tez o‘tkazib yuboradigan mahalliy zaif '
+          'nuqtadir. Eng ko‘p uchraydigan issiqlik ko‘priklari: izolyatsiyalanmagan temir-beton ustunlar '
+          '(kolonnalar), balkon plitalari, deraza romi atrofidagi bo‘shliqlar va poydevor tutashuv joylari. '
+          'Issiqlik ko‘prigi ichki sirtda haroratni pasaytirib yuboradi; sirt harorati shudring nuqtasidan '
+          '(masalan, xona 20 °C va 55% namlikda ≈ 10,7 °C) pastga tushsa, devor namlanib mog‘or bosadi. '
+          'ICHKI XONA +20 °C Suvoq 2 sm Pishgan g‘isht (40 sm) λ = 0,64 Vt/(m·K) Bazalt paxta 10 sm (λ=0,04) '
+          'TASHQI HAVO −10 °C Harorat egri chizig‘i: Asosiy tushish bazalt izolyatsiya qatlamida sodir '
+          'bo‘ladi G‘isht iliq zonada qoladi! 5.1-rasm. Tashqi tomondan 10 sm bazalt paxta bilan '
+          'izolyatsiyalangan g‘isht devor kesimi va harorat taqsimoti. Nega izolyatsiyani tashqi tomondan '
+          'qo‘yish afzal? Izolyatsiya tashqi tomondan qo‘yilganda asosiy g‘isht/beton devor iliq zonada '
+          'qoladi, qishda muzlab yorilmaydi va shudring nuqtasi xonadan uzoqda — tashqi qatlamda joylashadi. '
+          'Ichki izolyatsiya esa devorni sovuqda qoldirib, ichki mog‘or xavfini oshiradi. 5.1-amaliy masala. '
+          '40 sm g‘isht devorning izolyatsiyasiz va izolyatsiyali R₀ qiymati Sharti: 40 sm (0,40 m) pishgan '
+          'g‘isht devor (λ = 0,64 Vt/(m·K)) va 2 sm ichki suvoq (λ = 0,80 Vt/(m·K)). (1) Hozirgi R0 va U ni '
+          'toping. (2) Tashqarisiga 10 sm (0,10 m) bazalt paxta (λ = 0,040 Vt/(m·K)) qo‘yilsa, issiqlik '
+          'yo‘qotilishi necha baravar kamayadi?',
+  'formulas': ['λ ≤ 0,06 Vt/(m·K)']},
+ {'chapter': '5-dars. 40 sm g‘isht devor + 10 sm bazalt paxta (5.1-masala) va Low-E deraza (5.2-masala)',
+  'pages': (17, 17),
+  'text': 'Yechish: 1. Izolyatsiyasiz: R0,1 = 1/8,7 + 0,02/0,80 + 0,40/0,64 + 1/23 = 0,115 + 0,025 + 0,625 + '
+          '0,043 = 0,808 m²·K/Vt; U1 = 1 / 0,808 = 1,24 Vt/(m²·K). 2. 10 sm bazalt bilan: Qo‘shimcha '
+          'qarshilik Riz = 0,10 / 0,040 = 2,50 m²·K/Vt. Jami R0,2 = 0,808 + 2,50 = 3,308 m²·K/Vt; U2 = 1 / '
+          '3,308 = 0,30 Vt/(m²·K). 3. Samara: 3,308 / 0,808 = 4,1 baravar (devor orqali issiqlik '
+          'yo‘qotilishi 75% ga kamayadi!). 5.2-amaliy masala. Deraza almashtirishning soatlik quvvat tejami '
+          'Sharti: 242 m² uyda derazalar umumiy maydoni 30,72 m². Eski derazalar R0,1 = 0,38 m²·K/Vt, yangi '
+          '2 kamerali Low-E derazalar R0,2 = 0,65 m²·K/Vt. Tashqi harorat −5 °C, ichki harorat +20 °C (ΔT = '
+          '25 K) bo‘lganda issiqlik oqimi qanchaga kamayadi? Yechish: 1. Eski derazalar: Q1 = 30,72 × 25 / '
+          '0,38 = 2 021 Vt. 2. Yangi derazalar: Q2 = 30,72 × 25 / 0,65 = 1 182 Vt. 3. Tejam: 2 021 − 1 182 = '
+          '839 Vt (41,5% kamayish). 5-dars bo‘yicha esda tuting λ kichik = yaxshi izolyatsiya; R₀ katta = '
+          'issiq bino; U = 1/R₀ kichik = kam yo‘qotish. 10 sm bazalt paxta (R = 2,50) issiqlik saqlash '
+          'bo‘yicha qariyb 1,6 metr qalinlikdagi g‘isht devorga teng. Issiqlik ko‘priklarini bartaraf etish '
+          'ham energiyani tejaydi, ham devordagi mog‘orning oldini oladi. O‘zini tekshirish savollari: 1. '
+          'Devor qalinligini 2 baravar oshirsak, uning issiqlik qarshiligi R qanday o‘zgaradi? 2. Nega '
+          'tashqi izolyatsiya ichki izolyatsiyadan konstruktiv va gigiyenik jihatdan ustun? 3. Issiqlik '
+          'ko‘prigi nima va u binoning qaysi joylarida ko‘p uchraydi?',
+  'formulas': ['R₀,₁ = 0,808 → R₀,₂ = 3,308 m²·K/Vt (4,1×)']},
+ {'chapter': '6-dars. Binoning issiqlik balansi va issiqlik yo‘qotish tuzilmasi (6.1-rasm)',
+  'pages': (18, 18),
+  'text': '6-DARS • ISSIQLIK BALANSI Binoning issiqlik balansi va issiqlik yo‘qotishlarini hisoblash Dars '
+          'maqsadi: Binodan issiqlik qayerlardan chiqib ketishini (transmissiya va infiltratsiya), isitish '
+          'davri daraja-sutkalarini (GSOP/HDD) hamda yillik isitish energiyasi ehtiyojini SHNQ 2.01.18-24 '
+          'bo‘yicha hisoblashni o‘rganish. 6.1. Issiqlik qayerdan chiqib ketadi? Qishda bino ichidagi '
+          'haroratni +20 °C da ushlab turish uchun qozonxona yoki markaziy tarmoqdan beriladigan issiqlik '
+          'ikkita asosiy kanal orqali tashqariga chiqib ketadi: (1) transmissiya yo‘qotishlari (Qtr) — '
+          'devor, tom, deraza, eshik va pol orqali bevosita o‘tib ketadigan issiqlik; (2) infiltratsiya va '
+          'ventilyatsiya yo‘qotishlari (Qvent) — deraza tirqishlaridan kiradigan sovuq havo va shamollatish '
+          'orqali chiqib ketadigan iliq havo. 6.1-rasm. O‘zbekistondagi izolyatsiyalanmagan tipik turar joy '
+          'binosida issiqlik yo‘qotishlarining tarkibiy taqsimoti. 6.2. Isitish davri daraja-sutkalari (GSOP '
+          '/ HDD) tushunchasi Yillik isitish energiyasini hisoblash uchun har bir kunning ob-havosini '
+          'alohida hisoblab o‘tirmasdan, qulay iqlim ko‘rsatkichi — Isitish davri daraja-sutkalari (GSOP / '
+          'HDD) qo‘llaniladi. U isitish mavsumining davomiyligi (zis, sutka) va ichki-tashqi o‘rtacha '
+          'harorat farqining ko‘paytmasiga teng:',
+  'formulas': []},
+ {'chapter': '6-dars. GSOP formulasi, O‘zbekiston shaharlari iqlimi (SHNQ 2.01.01-22) va 6.1-masala',
+  'pages': (19, 19),
+  'text': '6.1-formula. Daraja-sutkalar (GSOP) va binoning yillik isitish balansi GSOP = (𝑡ich −𝑡is ) · 𝑧is '
+          '𝑄yil = 0,024 · GSOP · (𝐻tr + 𝐻vent ) −𝑄tush Bu yerda: 0,024 = 24 soat / 1000 (Vt dan kVt·soat ga '
+          'o‘tish koeffitsiyenti); Htr = Σ(Ai / R0,i) — transmissiya o‘tkazuvchanligi (Vt/K); Hvent = 0,28 · '
+          'cp · ρ · n · V ≈ 0,34 · n · V — ventilyatsiya o‘tkazuvchanligi (Vt/K); Qtush — ichki (odamlar, '
+          'jihozlar) va quyosh issiqlik tushumlari (kVt·soat/yil). 6.3. O‘zbekiston shaharlari uchun iqlimiy '
+          'parametrlar (SHNQ 2.01.01-22) O‘zbekiston hududi shimoldan janubga qarab keskin iqlimiy farqqa '
+          'ega. Nukusda isitish mavsumi qariyb 160 kun davom etsa, Termizda 100 kundan ham kam bo‘ladi. Shu '
+          'bois bino energiya me’yori har bir viloyatning GSOP qiymatiga bog‘lab olinadi: Shahar Isitish '
+          'davri, zis (sutka) O‘rtacha harorat, tis (°C) GSOP (tich=20 °C da, °C·sutka) Nukus '
+          '(Qoraqalpog‘iston) 158 −1,1 °C 3 334 Toshkent 133 +2,4 °C 2 341 Samarqand 136 +2,2 °C 2 421 '
+          'Buxoro 126 +2,7 °C 2 180 Termiz (Surxondaryo) 96 +4,8 °C 1 459 6.4. Ichki va quyosh issiqlik '
+          'tushumlari Binoni faqat qozon isitmaydi — ichkarida yashayotgan odamlar (har bir kishi tinch '
+          'holatda ~80– 100 Vt), yoritish chiroqlari, maishiy texnika va janubiy derazalardan tushadigan '
+          'quyosh nuri ham qo‘shimcha issiqlik beradi (Qtush). SHNQ 2.01.18-24 metodikasida ushbu tushumlar '
+          'foydalanish koeffitsiyenti (η ≈ 0,80–0,85) bilan ayirib tashlanadi va sof isitish ehtiyoji '
+          'olinadi. 6.1-amaliy masala. 242 m² uyning transmissiya issiqlik yo‘qotishini hisoblash Sharti: '
+          'Toshkentdagi 242 m² uyning elementlari: devor 198 m² (R0 = 0,81), tom 242 m² (R0 = 2,60), deraza '
+          '30,72 m² (R0 = 0,48), tashqi eshik 14,76 m² (R0 = 0,60), pol 242 m² (R0 = 1,40, pasaytirish '
+          'koeffitsiyenti 0,6). Umumiy transmissiya o‘tkazuvchanligi Htr va yillik transmissiya yo‘qotishini '
+          '(GSOP = 2 341) toping. Yechish: 1. Devor: 198 / 0,81 = 244,4 Vt/K; Tom: 242 / 2,60 = 93,1 Vt/K. '
+          '2. Deraza: 30,72 / 0,48 = 64,0 Vt/K; Eshik: 14,76 / 0,60 = 24,6 Vt/K.',
+  'formulas': ['GSOP = (t_ich − t_is)·z_is',
+               'Q_yil = 0,024·GSOP·(H_tr + H_vent) − Q_tush',
+               'H_vent ≈ 0,34·n·V']},
+ {'chapter': '6-dars. 242 m² uyning transmissiya, ventilyatsiya va qozon gaz sarfi (6.1–6.2 masalalar)',
+  'pages': (20, 20),
+  'text': '3. Pol: (242 / 1,40) × 0,6 = 103,7 Vt/K. 4. Jami: Htr = 244,4 + 93,1 + 64,0 + 24,6 + 103,7 = '
+          '529,8 Vt/K. 5. Yillik transmissiya yo‘qotishi: Qtr = 0,024 × 2 341 × 529,8 = 29 766 kVt·soat/yil. '
+          '6.2-amaliy masala. Ventilyatsiya yo‘qotishi va qozon gaz sarfini topish Sharti: Yuqoridagi uyning '
+          'hajmi V = 726 m³ (balandligi 3 m), havo almashinuv karraligi n = 0,5 soat⁻¹. Ichki va quyosh '
+          'tushumlari Qtush = 6 800 kVt·soat/yil, qozon FIKi ηqoz = 0,90. Yillik sof isitish ehtiyoji va '
+          'zarur tabiiy gaz hajmini toping. Yechish: 1. Ventilyatsiya o‘tkazuvchanligi: Hvent = 0,34 × 0,5 × '
+          '726 = 123,4 Vt/K. 2. Yillik ventilyatsiya yo‘qotishi: Qvent = 0,024 × 2 341 × 123,4 = 6 933 '
+          'kVt·soat/yil. 3. Sof isitish ehtiyoji: Qis = 29 766 + 6 933 − 6 800 = 29 899 kVt·soat/yil. 4. '
+          'Zarur tabiiy gaz: Vgaz = 29 899 / (9,239 × 0,90) = 3 596 m³/yil. 6-dars bo‘yicha esda tuting '
+          'Binodan issiqlik transmissiya (qobiq orqali) va ventilyatsiya/infiltratsiya (havo orqali) '
+          'yo‘qoladi. GSOP (daraja-sutka) hudud iqlimini bitta sonda ifodalaydi: Toshkentda ~2 341, Nukusda '
+          '~3 334 °C·sutka. Gaz sarfini hisoblashda albatta qozon FIKini (0,82–0,95) va issiq suv gazini '
+          'isitishdan ajratib oling. O‘zini tekshirish savollari: 1. Nega bir xil loyihadagi bino Nukusda '
+          'Termizga qaraganda 2 baravardan ko‘proq isitish energiyasi sarflaydi? 2. Xona haroratini qishda '
+          '+22 °C dan +20 °C ga tushirish isitish sarfini taxminan necha foizga kamaytiradi? 3. Deraza '
+          'tirqishlarini zichlash qaysi issiqlik yo‘qotish turini kamaytiradi?',
+  'formulas': ['H_tr = 529,8 Vt/K', 'Q_is = 29899 kVt·s/yil', 'V_gaz = 3596 m³/yil']},
+ {'chapter': '7-dars. Elektr tizimlari auditi, LED yoritish (100–140 lm/Vt) va elektr motorlarda VFD kubik '
+             'qonuni',
+  'pages': (21, 21),
+  'text': '7-DARS • ELEKTR TIZIMLARI AUDITI Elektr ta’minoti, yoritish, elektr motorlar va reaktiv quvvat '
+          'auditi Dars maqsadi: Elektr yuklama grafigini tahlil qilish, yoritishni LED ga o‘tkazish, elektr '
+          'motorlarda chastota o‘zgartirgich (VFD) samarasini hisoblash hamda reaktiv quvvat (cos φ) '
+          'kompensatsiyasini tushunish. 7.1. Elektr energiyasi qayerlarda isrof bo‘ladi? Binolar va sanoat '
+          'korxonalarida elektr energiyasi asosan to‘rt yo‘nalishda sarflanadi: elektr yuritmalar (nasos, '
+          'ventilyator, kompressor — sanoatda 60–70%), yoritish (jamoat binolarida 25–40%), '
+          'sovutish/konditsiyalash va texnologik/maishiy jihozlar. Elektr auditida auditor uchta asosiy '
+          'manbani tekshiradi: (1) eskirgan chiroqlar; (2) yarim yuklamada to‘liq tezlikda aylanayotgan '
+          'nasos va motorlar; (3) past quvvat koeffitsiyenti (cos φ) va fazalar nomutanosibligi. 7.2. '
+          'Yoritish tizimi auditi va LED modernizatsiyasi Chiroqning energiya samaradorligi uning yorug‘lik '
+          'berish ko‘rsatkichi (lyumen/Vatt — lm/Vt) bilan o‘lchanadi. Oddiy cho‘g‘lanma lampa iste’mol '
+          'qilgan elektrning 90% ini issiqlikka aylantirib, bor-yo‘g‘i 12–15 lm/Vt beradi. Zamonaviy sifatli '
+          'LED chiroqlar esa 100–140 lm/Vt beradi va bir xil yorug‘likni 6–8 baravar kam elektr bilan '
+          'yaratadi. Chiroq turi Yorug‘lik unumi (lm/Vt) Xizmat muddati (soat) Audit tavsiyasi Cho‘g‘lanma '
+          'lampa 10–15 1 000 Zudlik bilan LED ga almashtirish (qoplanish <1 yil) Lyuminessent (LBC/T8) 55–75 '
+          '8 000–10 000 LED naycha/panelga o‘tkazish (40–50% tejam) DRL / Natriy (ko‘cha) 50–90 12 000 '
+          'Ko‘cha LED chiroq + foto- relega almashtirish Zamonaviy LED 100–140 35 000–50 000 '
+          'Harakat/yorug‘lik datchiklari bilan qo‘llash 7.3. Elektr motorlar va chastota o‘zgartirgich (VFD) '
+          'siri Nasos va ventilyatorlar uchun tabiatning ajoyib qonuni — kubik qonun amal qiladi: agar nasos '
+          'aylanish tezligini (n) chastota o‘zgartirgich (VFD / ChO‘) yordamida atigi 20% ga kamaytirsangiz '
+          '(ya’ni 80% tezlikda ishlatsangiz), uning elektr quvvati 20% ga emas, balki 49% ga kamayadi! '
+          'Sababi quvvat tezlikning kubiga proporsionaldir:',
+  'formulas': []},
+ {'chapter': '7-dars. Kubik qonun, cos φ kompensatsiyasi (UKRM) va 7.1–7.2 amaliy masalalar (LED va 15 kVt '
+             'VFD)',
+  'pages': (22, 22),
+  'text': '7.1-formula. Nasos va ventilyatorlarning kubik qonuni hamda quvvat koeffitsiyenti 𝑃2 𝑃1 = 𝑛2 𝑛1 3 '
+          'cos𝜑= 𝑃 𝑆= 𝑃 √𝑃2 + 𝑄2 Bu yerda: P — aktiv quvvat (kVt, foydali ish); Q — reaktiv quvvat (kVAr, '
+          'magnit maydon uchun); S — to‘la quvvat (kVA). 7.4. Reaktiv quvvat va cos φ kompensatsiyasi Elektr '
+          'motorlar va transformatorlar ishlashi uchun aktiv quvvatdan (P) tashqari magnit maydon '
+          'yaratadigan reaktiv quvvat (Q) ham oladi. Agar cos φ < 0,92 bo‘lsa, kabel va transformatorlardan '
+          'ortiqcha tok oqib, qiziydi va energiya ta’minoti korxonasi reaktiv energiya uchun jarima (ustama) '
+          'qo‘llaydi. Yechim oddiy: avtomatik kondensator qurilmasi (UKRM) o‘rnatilib, cos φ ≥ 0,95 ga '
+          'ko‘tariladi — bu tadbir odatda 1–1,5 yilda o‘zini to‘liq qoplaydi. 7.1-amaliy masala. O‘quv '
+          'binosida 200 ta chiroqni LED ga almashtirish Sharti: Universitet korpusida 200 dona 36 Vt li eski '
+          'lyuminessent chiroq (ballast bilan 42 Vt) kuniga 8 soat, yiliga 260 kun yonadi. Ularni 18 Vt li '
+          'LED chiroqlarga almashtirish (1 donasi 65 000 so‘m) yiliga qancha elektr va pul tejaydi? (II '
+          'guruh tarifi: 1 100 so‘m/kVt·soat). Yechish: 1. Quvvat farqi: ΔP = 200 × (42 − 18) Vt = 4 800 Vt '
+          '= 4,8 kVt. 2. Yillik elektr tejami: ΔE = 4,8 kVt × (8 × 260 soat) = 4,8 × 2 080 = 9 984 '
+          'kVt·soat/yil. 3. Yillik pul tejami: 9 984 × 1 100 = 10,98 mln so‘m/yil. 4. Xarajat va qoplanish: '
+          '200 × 65 000 = 13,0 mln so‘m; SPP = 13,0 / 10,98 = 1,18 yil (14 oy)! 7.2-amaliy masala. 15 kVt li '
+          'nasosga chastota o‘zgartirgich (VFD) o‘rnatish Sharti: Isitish tizimidagi 15 kVt quvvatli '
+          'sirkulyatsiya nasosi yiliga 3 500 soat ishlaydi. VFD o‘rnatib uning o‘rtacha aylanish tezligini '
+          '80% ga (n2/n1 = 0,80) tushirsak, yiliga qancha elektr tejaladi? Yechish: 1. Yangi quvvat: P2 = 15 '
+          '× (0,80)³ = 15 × 0,512 = 7,68 kVt (samaradorlik tuzatmasi bilan ~8,1 kVt). 2. Yillik tejam: (15 − '
+          '8,1) × 3 500 = 24 150 kVt·soat/yil (1 100 so‘mda ≈ 26,6 mln so‘m/yil). 7-dars bo‘yicha esda '
+          'tuting LED chiroqlarga o‘tish va harakat datchiklari o‘rnatish eng tez qoplanadigan (1–1,5 yil) '
+          'elektr chorasidir.',
+  'formulas': ['P₂/P₁ = (n₂/n₁)³', 'cos φ = P / √(P² + Q²)']},
+ {'chapter': '7-dars xulosasi: LED, VFD (−49% quvvat) va cos φ ≥ 0,95',
+  'pages': (23, 23),
+  'text': 'Kubik qonun: nasos/ventilyator tezligini 20% kamaytirish elektr sarfini qariyb 45–49% '
+          'qisqartiradi. cos φ ni 0,95 dan yuqori ushlab turish tarmoq yo‘qotishlari va reaktiv energiya '
+          'jarimalarini bartaraf etadi. O‘zini tekshirish savollari: 1. Nega lyuminessent chiroq quvvatini '
+          'hisoblashda faqat lampa (36 Vt) emas, ballast (drossel) yo‘qotishi ham qo‘shiladi? 2. Nasos '
+          'sarfini jo‘mrak (zadvijka) bilan bo‘g‘ish va VFD bilan boshqarish o‘rtasida qanday farq bor? 3. '
+          'Kondensator qurilmasi (UKRM) korxona elektr tarmog‘ida qaysi ko‘rsatkichni yaxshilaydi?',
+  'formulas': []},
+ {'chapter': '8-dars. Qozonxona auditi (eski vs kondensatsion 95–98% FIK) va isitishda 4 arzon tejash usuli',
+  'pages': (24, 24),
+  'text': '8-DARS • ISSIQLIK TA’MINOTI VA HVAC AUDITI Isitish, shamollatish, konditsiyalash (HVAC) va '
+          'qozonxona auditi Dars maqsadi: Qozonxona FIKi va tutun gazi yo‘qotishlarini baholash, isitish '
+          'tarmog‘ini gidravlik muvozanatlash, konditsioner va issiqlik nasoslarining COP/EER '
+          'ko‘rsatkichlarini to‘g‘ri hisoblashni o‘rganish. 8.1. Qozonxona auditi: issiqlik qayerda '
+          'yo‘qoladi? Ko‘pgina bino va korxonalarda energiya xarajatining 60–75% qismi qozonxona hissasiga '
+          'to‘g‘ri keladi. Qozonning haqiqiy foydali ish koeffitsiyenti (FIK, ηqoz) pasportdagidan 8–15% '
+          'past bo‘lishi odatiy holdir. Asosiy yo‘qotish — tutun gazlari bilan chiqib ketadigan issiqlik '
+          '(q2). Oddiy muhandislik qoidasi: tutun gazi haroratini har 20 °C ga pasaytirish qozon FIKini '
+          'qariyb 1% ga oshiradi! Qozon turi Amaldagi FIK Tutun harorati Auditda tekshiriladigan asosiy '
+          'nuqta Eski cho‘yan / po‘lat qozon 72–80% 200–280 °C Quyqa (nakip), ortiqcha havo (O₂ > 7%), '
+          'izolyatsiya Zamonaviy an’anaviy gaz qozoni 88–92% 120–160 °C Gorelka sozlashi (O₂ = 2– 4%), '
+          'ob-havo avtomatikasi Kondensatsion gaz qozoni 95–98%* 45–65 °C Qaytish suvi <55 °C bo‘lishi '
+          '(kondensatsiya rejimi) *Pastki yonish issiqligi bo‘yicha shartli FIK 102–107% deb yoziladi; '
+          'yuqori yonish issiqligi bo‘yicha esa fizik chegarada 95–98% ni tashkil etadi. 8.2. Isitish '
+          'tizimidagi eng arzon tejash usullari 1. Ob-havoga bog‘liq avtomatika (pogodozavisimiy '
+          'regulyator): Tashqarida havo +10 °C ga iliganda ham qozon suvni 75 °C da haydab tursa, xonalar '
+          'haddan tashqari qizib, odamlar derazani ochib qo‘yadi. Avtomatika tashqi haroratga qarab suv '
+          'haroratini pasaytiradi va 10–15% gaz tejaydi. 2. Gidravlik balanslash va termostatik klapanlar: '
+          'Ko‘p qavatli binolarda birinchi qavat issiq, oxirgi qavat sovuq bo‘lishi muvozanat yo‘qligidan '
+          'dalolat beradi. Balanslash klapanlari va radiator termostatlari issiqlikni barcha xonalarga teng '
+          'taqsimlaydi. 3. Quvur va armatura izolyatsiyasi: Yerto‘la va qozonxonadagi ochiq quvurlarni 30–50 '
+          'mm mineral paxta yoki kauchuk bilan o‘rash 1–2 yilda o‘zini qoplaydi. 4. Qozon ichki yuzasini '
+          'quyqadan (nakip) tozalash: Atigi 1 mm quyqa qatlami issiqlik o‘tishini keskin yomonlashtirib, '
+          'yoqilg‘i sarfini 3–5% ga oshirib yuboradi.',
+  'formulas': ['1 mm quyqa → +3–5% gaz isrofi', 't_qayt < 55 °C']},
+ {'chapter': '8-dars. Issiqlik nasoslari (COP/EER), O‘zbekiston progressiv tariflari va 8.1–8.2 amaliy '
+             'masalalar',
+  'pages': (25, 25),
+  'text': '8.3. Konditsioner va issiqlik nasoslari: COP va EER Konditsioner va issiqlik nasoslari elektrdan '
+          'issiqlik «yaratmaydi», balki issiqlikni bir joydan ikkinchi joyga ko‘chiradi. Shu sababli '
+          'ularning samaradorligi FIK bilan emas, balki COP (isitish koeffitsiyenti) va EER (sovutish '
+          'koeffitsiyenti) bilan o‘lchanadi. Agar issiqlik nasosining COP = 3,5 bo‘lsa, u 1 kVt·soat elektr '
+          'sarflab uyga 3,5 kVt·soat issiqlik olib kiradi. 8.1-formula. Issiqlik nasosi COP ko‘rsatkichi va '
+          'qozon bilan iqtisodiy solishtirish COP = 𝑄issiq 𝐸elektr 𝐶1 kVt·s = 𝑇elektr COP Bu yerda: C1 kVt·s '
+          '— 1 kVt·soat issiqlikning tannarxi (so‘m/kVt·soat); Telektr — elektr energiyasi tarifi '
+          '(so‘m/kVt·soat). O‘zbekiston tariflarida muhim ogohlantirish! Aholi uy-joylarida tabiiy gaz va '
+          'elektrning progressiv (bosqichli) tariflari qo‘llaniladi. Elektr sarfi yuqori bosqichga (1 600–2 '
+          '200 so‘m/kVt·soat) chiqib ketsa, issiqlik nasosining elektr to‘lovi kutilganidan keskin oshib '
+          'ketishi mumkin! Shuning uchun O‘zbekistonda issiqlik nasosini quyosh FES bilan birgalikda (yoki '
+          'gazsiz hududlarda, VMQ-673 ning 40% subsidiyasi bilan) o‘rnatish iqtisodiy jihatdan eng to‘g‘ri '
+          'yechimdir. 8.1-amaliy masala. Eski qozonni kondensatsion qozonga almashtirish tejami Sharti: Bino '
+          'isitish ehtiyoji Qis = 120 000 kVt·soat/yil. Eski qozon FIKi η1 = 0,78; yangi kondensatsion qozon '
+          'FIKi η2 = 0,95. Yiliga necha m³ tabiiy gaz tejaladi? Yechish: 1. Eski qozon gazi: V1 = 120 000 / '
+          '(9,239 × 0,78) = 16 652 m³/yil. 2. Yangi qozon gazi: V2 = 120 000 / (9,239 × 0,95) = 13 672 '
+          'm³/yil. 3. Tejalgan gaz: 16 652 − 13 672 = 2 980 m³/yil (17,9% tejam!). 8.2-amaliy masala. '
+          'Issiqlik nasosi va elektr qozonni taqqoslash Sharti: Gaz tarmog‘i yetib bormagan hududda bino '
+          'yiliga 30 000 kVt·soat issiqlik talab qiladi. Oddiy elektr qozon (FIK = 0,98) va havo-suv '
+          'issiqlik nasosi (o‘rtacha mavsumiy SCOP = 3,0) qancha elektr sarflaydi? Yechish: 1. Oddiy elektr '
+          'qozon: 30 000 / 0,98 = 30 612 kVt·soat/yil. 2. Issiqlik nasosi: 30 000 / 3,0 = 10 000 '
+          'kVt·soat/yil. 3. Tejam: 20 612 kVt·soat/yil (elektr xarajati 3 baravar kamayadi!).',
+  'formulas': ['COP = Q_issiq / E_elektr', 'C_1kVt·s = T_elektr / COP']},
+ {'chapter': '8-dars xulosasi: tutun harorati (−20 °C → +1% FIK), quyqa va issiqlik nasosi',
+  'pages': (26, 26),
+  'text': '8-dars bo‘yicha esda tuting Tutun haroratini 20 °C ga pasaytirish qozon FIKini ~1% oshiradi; 1 mm '
+          'quyqa esa 3–5% gaz isrofiga olib keladi. Ob-havo avtomatikasi, gidravlik balanslash va quvur '
+          'izolyatsiyasi eng arzon issiqlik tejash choralaridir. Issiqlik nasosi oddiy elektr isitkichdan 3 '
+          'baravar tejamkor, lekin O‘zbekistonda progressiv elektr tarifini albatta hisobga oling. O‘zini '
+          'tekshirish savollari: 1. Kondensatsion qozon yuqori FIKda ishlashi uchun qaytish suvi harorati '
+          'necha gradusdan past bo‘lishi kerak? 2. Nega ko‘p qavatli binoda gidravlik balanslashsiz birinchi '
+          'qavat issiq, oxirgi qavat sovuq bo‘ladi? 3. COP = 3,5 degani fizik jihatdan nimani anglatadi?',
+  'formulas': []},
+ {'chapter': '9-dars. Energiya tejash tadbirlarining (ECM) 3 toifasi va SPP grafigi (9.1-rasm)',
+  'pages': (27, 27),
+  'text': '9-DARS • ECM VA IQTISODIY TAHLIL Energiya tejash tadbirlari (ECM), iqtisodiy tahlil va VMQ-673 '
+          'subsidiyalari Dars maqsadi: Energiya tejash tadbirlarini (ECM) xarajat darajasiga ko‘ra saralash, '
+          'oddiy qoplanish muddati (SPP) va sof joriy qiymatni (NPV) hisoblash hamda O‘zbekistonning VMQ-673 '
+          'davlat subsidiya mexanizmini amalda qo‘llash. 9.1. Energiya tejash tadbirlarining (ECM) 3 toifasi '
+          'Yaxshi energiya auditori buyurtmachiga faqat qimmatbaho rekonstruksiyani emas, balki uch '
+          'bosqichli, real bajariladigan Energiya tejash tadbirlari (ECM — Energy Conservation Measures) '
+          'rejasini taklif etadi: 1. Xarajatsiz va tashkiliy choralar (0–6 oy): Xona haroratini sozlash, '
+          'tungi/dam olish kunlari keraksiz chiroq va uskunalarni o‘chirish, eshiklarga prujina (dovodchik) '
+          'qo‘yish, qozon rejimini sozlash (5–10% tejam). 2. Kam xarajatli, tez qoplanadigan choralar (1–3 '
+          'yil): LED yoritish, quvur izolyatsiyasi, VFD o‘rnatish, reaktiv quvvat kompensatsiyasi (UKRM), '
+          'deraza zichlagichlari (10–25% tejam). 3. Kapital (investitsion) choralar (4–10+ yil): Tashqi '
+          'devor va tomni to‘liq izolyatsiyalash, derazalarni Low-E ga almashtirish, quyosh FES va issiqlik '
+          'nasosi o‘rnatish (25–50% tejam). 9.1-rasm. O‘zbekiston sharoitida asosiy energiya tejash '
+          'tadbirlarining (ECM) o‘rtacha oddiy qoplanish muddati (SPP). 9.2. Iqtisodiy baholashning asosiy '
+          'ko‘rsatkichlari: SPP va NPV Har bir ECM tadbirining foydaliligini buyurtmachiga isbotlash uchun '
+          'ikkita asosiy moliyaviy ko‘rsatkich hisoblanadi: Oddiy qoplanish muddati (SPP) — sarflangan pul '
+          'necha yilda qaytishini',
+  'formulas': []},
+ {'chapter': '9-dars. Iqtisodiy baholash (SPP, NPV), VMQ-673/277 subsidiyalari (100%/20%/40%) va tadbirlar '
+             'o‘zaro ta’siri',
+  'pages': (28, 28),
+  'text': 'ko‘rsatadi; Sof joriy qiymat (NPV) — pulning vaqt bo‘yicha qiymatini (diskont stavkasi r) '
+          'inobatga olib, loyihaning butun xizmat muddatidagi sof foydasini ko‘rsatadi. 9.1-formula. Oddiy '
+          'qoplanish muddati (SPP) va Sof joriy qiymat (NPV) SPP = 𝐼0 𝑆yil NPV = 𝑁 ∑ 𝑡= 1 CF𝑡 ( 1 + 𝑟) 𝑡−𝐼0 '
+          'Bu yerda: I0 — boshlang‘ich investitsiya (subsidiyani ayirgandan keyingi sof xarajat, so‘m); Syil '
+          '— yillik pul tejami (so‘m/yil); CFt — t-yildagi sof pul oqimi; r — diskont stavkasi; N — xizmat '
+          'muddati (yil). Agar NPV > 0 bo‘lsa, loyiha iqtisodiy jihatdan foydali! 9.3. O‘zbekistonda VMQ-673 '
+          'va VMQ-277 davlat subsidiyalari (2025–2026) Vazirlar Mahkamasining 2025-yil 24-oktabrdagi 673-son '
+          '(VMQ-673) va 2026-yil 3-iyundagi 277-son (VMQ-277) qarorlari aholi uy-joylarida energiya tejash '
+          'tadbirlarining qoplanish muddatini keskin qisqartirdi: Yo‘nalish / Uskuna Subsidiya miqdori '
+          'Asosiy shartlar va cheklovlar Uy-joy energiya auditi 100% 15 kun ichida bajariladi; xulosa 3 yil '
+          'amal qiladi; narx: T = t0·(A/100)0,8. Quyosh paneli, geliokollektor, qozon 20% Energiya '
+          'samaradorligi milliy agentligi platformasi orqali audit xulosasi asosida. Issiqlik nasosi 40% 50 '
+          'BHM gacha chegarada; uskuna 1 yil ichida yechib olinsa subsidiya 100% qaytariladi. «Yashil '
+          'ta’mir» krediti Foiz kompens. Uy-joyni izolyatsiyalash va energiya tejamkor ta’mirlash uchun '
+          'imtiyozli kredit foiz qoplamasi. Tadbirlarning o‘zaro ta’sirini unutmang! Agar siz bir vaqtda ham '
+          'binoni izolyatsiya qilsangiz (issiqlik talabini 30% kamaytiradi), ham eski qozonni '
+          'almashtirsangiz (FIKni 18% oshiradi), umumiy tejam 30% + 18% = 48% emas, balki ketma-ket '
+          'hisoblanadi: qolgan 70% issiqlikning 18% i tejaladi, jami 30% + 12,6% = 42,6%! Auditor har doim '
+          'tadbirlarni o‘zaro ta’sirini hisobga olib, eng arzonidan boshlab ketma-ket hisoblaydi. 9.1-amaliy '
+          'masala. VMQ-673 subsidiyasi bilan quyosh FES qoplanish muddati Sharti: Xonadonga 5 kVt quvvatli '
+          'quyosh FES o‘rnatish narxi 32,5 mln so‘m. VMQ-673 bo‘yicha 20% subsidiya olinadi. FES yiliga 7 '
+          '500 kVt·soat ishlab chiqarib, yiliga 6,75 mln so‘m iqtisodiy',
+  'formulas': ['SPP = I₀ / S_yil', 'NPV = Σ CF_t/(1+r)^t − I₀', 'T = t₀·(A/100)^0,8']},
+ {'chapter': '9-dars. VMQ-673 subsidiyali FES SPP (9.1-masala: 4,81 → 3,85 yil) va NPV (9.2-masala: +1,71 '
+             'mln)',
+  'pages': (29, 29),
+  'text': 'foyda beradi. Subsidiyasiz va subsidiyali SPP ni taqqoslang. Yechish: 1. Subsidiyasiz SPP: 32,5 / '
+          '6,75 = 4,81 yil. 2. 20% subsidiya miqdori: 32,5 × 0,20 = 6,5 mln so‘m; xonadon xarajati: 32,5 − '
+          '6,5 = 26,0 mln so‘m. 3. Subsidiyali SPP: 26,0 / 6,75 = 3,85 yil (qariyb 1 yil tezroq qoplanadi!). '
+          '9.2-amaliy masala. Oddiy NPV baholash (3 yillik loyiha) Sharti: Quvur izolyatsiyasi loyihasi I0 = '
+          '12 mln so‘m turadi va 3 yil davomida har yili CF = 6 mln so‘m gaz tejaydi. Diskont stavkasi r = '
+          '15% (0,15). Loyihaning NPV qiymatini toping. Yechish: 1. 1-yil: 6 / 1,15 = 5,22 mln; 2-yil: 6 / '
+          '1,15² = 4,54 mln; 3-yil: 6 / 1,15³ = 3,95 mln so‘m. 2. Jami diskontlangan tushum: 5,22 + 4,54 + '
+          '3,95 = 13,71 mln so‘m. 3. NPV = 13,71 − 12,0 = +1,71 mln so‘m (> 0) — loyiha moliyaviy jihatdan '
+          'foydali! 9-dars bo‘yicha esda tuting ECM rejasini har doim xarajatsiz va tez qoplanadigan (1–3 '
+          'yil) choralardan boshlab tartiblang. Bir nechta tadbir birga qo‘llanganda ularning o‘zaro ta’siri '
+          '(ketma-ket qisqarish) hisobga olinishi shart. VMQ-673 orqali uy-joy auditi 100%, quyosh/qozon '
+          '20%, issiqlik nasosi 40% subsidiyalanadi. O‘zini tekshirish savollari: 1. Oddiy qoplanish muddati '
+          '(SPP) nima uchun uzoq muddatli loyihalarda NPV o‘rnini to‘liq bosa olmaydi? 2. VMQ-673 bo‘yicha '
+          'subsidiya bilan o‘rnatilgan uskuna 1 yil ichida yechib olinsa qanday chora ko‘riladi? 3. Nega '
+          'avval binoni izolyatsiya qilib, so‘ngra yangi qozon quvvatini tanlash to‘g‘riroq?',
+  'formulas': ['SPP = 3,85 yil', 'NPV = +1,71 mln > 0']},
+ {'chapter': '10-dars. VMQ-690 (2-ilova) bo‘yicha bino energiya toifasi (A–G) va og‘ish indeksi δ',
+  'pages': (30, 30),
+  'text': '10-DARS • TOIFALASH, PASPORT VA ISO 50001 Bino energiya toifasi (A–G), energetika pasporti va '
+          'hisobot tayyorlash Dars maqsadi: VMQ-690 2-ilovasi bo‘yicha binoga A–G energiya samaradorligi '
+          'toifasini berish, energetika pasporti va yakuniy hisobot tuzilmasini bilish hamda ISO 50001 '
+          'energiya menejmentiga o‘tish yo‘lini tushunish. 10.1. Bino energiya samaradorligi toifasi (A–G) '
+          'qanday aniqlanadi? 2024-yil 1-noyabrdan boshlab O‘zbekistonda maydoni 200 m² dan ortiq barcha '
+          'bino va inshootlar uchun VMQ-690 (2-ilova) asosida yagona A, B, C, D, E, F, G energiya '
+          'samaradorligi toifalash tizimi joriy etilgan. Toifa binoning haqiqiy yillik energiya iste’moli '
+          '(Efakt) uning SHNQ 2.01.18-24 bo‘yicha etalon (me’yoriy) iste’molidan (Eetalon) necha foizga '
+          'og‘ishiga qarab aniqlanadi: 10.1-formula. Energiya iste’moli og‘ish kattaligi (δ, %) 𝛿= 𝐸fakt '
+          '−𝐸etalon 𝐸etalon · 100% Manfiy og‘ish (−%) — bino me’yordan kamroq energiya sarflaydi (samarador: '
+          'A, B, C). Musbat og‘ish (+%) — bino me’yordan ko‘proq sarflaydi (isrofli: E, F, G). 10.1-rasm. '
+          'O‘zbekiston Respublikasi VMQ-690 (2-ilova) bo‘yicha bino va inshootlarning A–G energiya '
+          'samaradorligi shkalasi.',
+  'formulas': ['δ = (E_fakt − E_etalon)/E_etalon · 100%']},
+ {'chapter': '10-dars. A–G toifalar jadvali, 6 bo‘limli yakuniy hisobot va energetika pasporti (VMQ-690 '
+             '58-band)',
+  'pages': (31, 31),
+  'text': 'Toifa Og‘ish kattaligi (δ, %) VMQ-690 (2-ilova) rasmiy tavsiyasi A −40% dan ko‘proq Iqtisodiy '
+          'rag‘batlantirish mumkin bo‘lgan eng samarador bino B −40% dan −26% gacha Iqtisodiy '
+          'rag‘batlantirish mumkin bo‘lgan energiya samarador bino C −25% dan −11% gacha Iqtisodiy '
+          'rag‘batlantirish mumkin bo‘lgan energiya samarador bino D −10% dan +4% gacha Normal iste’mol E '
+          '+5% dan +14% gacha Bino va inshootlarda issiqlik yo‘qotishlarini kamaytirish zarur F +15% dan '
+          '+25% gacha Bino va inshootlarda issiqlik yo‘qotishlarini kamaytirish zarur G +25% dan ko‘proq '
+          'Bino va inshootlarni mukammal ta’mirlash yoki rekonstruksiya qilish talab etiladi 10.2. Yakuniy '
+          'hisobot va energetika pasporti tuzilmasi VMQ-690 ning 58-bandiga ko‘ra, hisobot va energetika '
+          'pasporti Maxsus elektron platformada (korxonalar uchun «Energonazorat» da) ro‘yxatdan '
+          'o‘tkazilmaguncha energiya auditi yakunlangan hisoblanmaydi. Sifatli hisobot 6 ta asosiy bo‘limdan '
+          'iborat bo‘ladi: 1. Boshqaruv xulosasi (Executive Summary): Rahbarlar uchun 1–2 betlik qisqa '
+          'xulosa — jami sarf, energiya toifasi, jami tejash potensiali (kVt·soat va so‘m) va umumiy '
+          'qoplanish muddati. 2. Obyekt tavsifi va bazaviy iste’mol: Kadastr ma’lumotlari, 3–5 yillik '
+          'faktura tahlili va energiya balansi. 3. Instrumental tekshiruv natijalari: Teplogrammalar, elektr '
+          'analizator, gaz analizator va mikroiqlim o‘lchov bayonnomalari. 4. Muhandislik tizimlari tahlili: '
+          'Bino qobig‘i (R0), isitish/HVAC, elektr va yoritish bo‘yicha nomuvofiqliklar sabablari. 5. '
+          'Tashkiliy-texnik tadbirlar rejasi (ECM): Har bir chora bo‘yicha fizik tejam, pul tejami, '
+          'investitsiya, SPP, NPV va CO₂ kamayishi jadvali. 6. Energetika pasporti: Tasdiqlangan shakl '
+          'bo‘yicha bino/korxonaning rasmiy energetik ko‘rsatkichlari va A–G toifasi. 10.3. Auditdan so‘ng: '
+          'ISO 50001 energiya menejmentiga o‘tish Energiya auditi — bu bir martalik «suratcha» '
+          '(diagnostika). Tejalgan natijani yillar davomida saqlab qolish uchun korxona va yirik muassasalar '
+          'xalqaro ISO 50001 energiya menejmenti tizimini (PDCA sikli: Rejalashtir → Bajar → Tekshir → '
+          'Takomillashtir) joriy etadi. Auditda topilgan bazaviy chiziq (baseline) va EnPI ko‘rsatkichlari '
+          'ISO 50001 ning tayyor poydevori bo‘lib xizmat qiladi.',
+  'formulas': []},
+ {'chapter': '10-dars. TTJ energiya toifasi (10.1-masala: G → C) va umumiy ECM paketi SPP (10.2-masala: 1,43 '
+             'yil)',
+  'pages': (32, 32),
+  'text': '10.1-amaliy masala. Binoning VMQ-690 energiya toifasini aniqlash Sharti: Talabalar turar joyining '
+          '(TTJ) haqiqiy solishtirma energiya iste’moli Efakt = 212 kVt·soat/(m²·yil), SHNQ 2.01.18-24 '
+          'bo‘yicha etalon me’yori esa Eetalon = 160 kVt·soat/(m²·yil). (1) Binoning hozirgi toifasini '
+          'aniqlang. (2) ECM tadbirlari bilan iste’mol 132 kVt·soat/(m²·yil) ga tushirilsa, bino qaysi '
+          'toifaga o‘tadi? Yechish: 1. Hozirgi holat: δ1 = (212 − 160) / 160 × 100% = +32,5% → «G» toifa '
+          '(+25% dan ko‘proq — mukammal ta’mir zarur). 2. ECM dan keyin: δ2 = (132 − 160) / 160 × 100% = '
+          '−17,5% → «C» toifa (−25% dan −11% gacha — energiya samarador bino!). 10.2-amaliy masala. Yakuniy '
+          'audit xulosasi uchun jami tejash paketini yig‘ish Sharti: Auditda 3 ta tadbir tanlandi: (1) LED '
+          'yoritish — 13 mln so‘m, tejam 11 mln/yil; (2) Quvur izolyatsiyasi — 12 mln so‘m, tejam 8 mln/yil; '
+          '(3) Ob-havo avtomatikasi — 25 mln so‘m, tejam 16 mln/yil. Paketning umumiy qoplanish muddatini '
+          'toping. Yechish: 1. Jami investitsiya: 13 + 12 + 25 = 50 mln so‘m. 2. Jami yillik tejam: 11 + 8 + '
+          '16 = 35 mln so‘m/yil. 3. Umumiy SPP: 50 / 35 = 1,43 yil (17 oy) — rahbariyat tasdiqlashi uchun '
+          'juda jozibador paket! 10-dars bo‘yicha esda tuting VMQ-690 toifalari (A–G) haqiqiy iste’molning '
+          'SHNQ 2.01.18 etalonidan foiz og‘ishi (δ, %) bo‘yicha beriladi. Hisobot va energetika pasporti '
+          'Maxsus elektron platformada ro‘yxatdan o‘tkazilgach qonuniy kuchga kiradi. Audit natijalarini '
+          'doimiy nazorat qilish uchun ISO 50001 (PDCA) tizimiga o‘tiladi. O‘zini tekshirish savollari: 1. '
+          'Og‘ish kattaligi δ = −15% bo‘lgan bino VMQ-690 bo‘yicha qaysi toifaga kiradi? 2. Energetika '
+          'pasporti elektron platformada ro‘yxatdan o‘tgandan keyin unga o‘zgartirish kiritish mumkinmi? 3. '
+          'Energiya auditi bilan ISO 50001 energiya menejmenti o‘rtasidagi asosiy farq nimada?',
+  'formulas': ['δ₁ = +32,5% (G)', 'δ₂ = −17,5% (C)', 'SPP = 1,43 yil']},
+ {'chapter': 'Yakuniy ilova A.1–A.2. Energiya auditi tezkor formulalar jadvali va qonunchilik (O‘RQ-940, '
+             'VMQ-690, VMQ-673)',
+  'pages': (33, 33),
+  'text': 'YAKUNIY ILOVA • TEZKOR MUHANDISLIK MA’LUMOTNOMASI Asosiy birliklar, formulalar va O‘zbekiston '
+          'me’yoriy hujjatlari Ushbu yakuniy sahifa dala tekshiruvi va hisobot tayyorlash jarayonida '
+          'energiya auditori eng ko‘p murojaat qiladigan aniq koeffitsiyentlar, formulalar va qonun '
+          'hujjatlarini bitta joyda jamlaydi. A.1. Tezkor formulalar va konversiya jadvali Ko‘rsatkich '
+          'Formula / Qiymat Amaliy izoh Asosiy konversiya 1 Gkal = 1 163 kVt·soat = 4,1868 GJ Issiqlik '
+          'hisoblagichini kVt·soat ga o‘tkazish Shartli yoqilg‘i 1 t.sh.yo. = 8 141 kVt·soat = 29,308 GJ '
+          'VMQ-690 majburiy chegara: ≥500 t.sh.yo. Tabiiy gaz ekvivalenti 1 m³ = 9,239 kVt·soat (33,26 MJ) '
+          'Bino balansi uchun yagona qiymat CO₂ emissiya omili Elektr: 0,577 kg/kVt·s; Gaz: 1,96 kg/m³ '
+          'O‘zbekiston tarmog‘i (IGES 2024) Issiqlik qarshiligi R0 = 1/8,7 + Σ(δi/λi) + 1/23; U = 1/R0 R0 '
+          'katta = issiq bino (SHNQ 2.01.04) Daraja-sutka (GSOP) GSOP = (tich − tis) · zis Toshkent: 2 341; '
+          'Nukus: 3 334 °C·sutka Kubik qonun (VFD) P2 / P1 = (n2 / n1)³ Tezlik −20% → quvvat ~−49% Issiqlik '
+          'nasosi COP = Qissiq / Eelektr Odatda SCOP = 2,8–3,8 Oddiy qoplanish (SPP) SPP = I0 / Syil (yil) '
+          'Tez qoplanish: ≤3–5 yil Bino og‘ish indeksi δ = (Efakt − Eetalon) / Eetalon × 100% A (<−40%) dan '
+          'G (>+25%) gacha A.2. Qo‘llanmada tayanilgan asosiy hujjatlar va adabiyotlar 1. O‘RQ-940 '
+          '(07.08.2024, 30.12.2025 tahr.): «Energiyani tejash, undan oqilona foydalanish va energiya '
+          'samaradorligini oshirish to‘g‘risida»gi O‘zbekiston Respublikasi Qonuni. 2. VMQ-690 (19.10.2024): '
+          '«Yoqilg‘i-energetika resurslari iste’molchilarini hamda bino va inshootlarni energiya iste’molini '
+          'energiya auditidan o‘tkazish tartiblarini belgilash to‘g‘risida»gi Vazirlar Mahkamasi Qarori. 3. '
+          'VMQ-673 (24.10.2025) va VMQ-277 (03.06.2026): Aholi uy-joylari energiya auditi (100% subsidiya), '
+          'quyosh/qozon (20%) va issiqlik nasosi (40%) subsidiya hamda «yashil ta’mir» tartibi.',
+  'formulas': ['1 Gkal = 1163 kVt·s',
+               '1 t.sh.yo. = 8141 kVt·s',
+               '1 m³ gaz = 9,239 kVt·s',
+               'R₀ = 1/8,7 + Σ(δ/λ) + 1/23',
+               'P₂/P₁ = (n₂/n₁)³',
+               'SPP = I₀/S_yil',
+               'δ = (E_fakt−E_etalon)/E_etalon·100%']},
+ {'chapter': 'Yakuniy ilova A.2 davomi. Qurilish issiqlik texnikasi (SHNQ 2.01.04 / 2.01.18) va xalqaro '
+             'standartlar (ISO 50001 / 50002)',
+  'pages': (34, 34),
+  'text': '4. SHNQ 2.01.04-18 / SHNQ 2.01.04-25: «Qurilish issiqlik texnikasi»; SHNQ 2.01.18-24: «Binolar va '
+          'inshootlarni isitish, shamollatish va konditsiyalash uchun energiya sarfi me’yorlari»; SHNQ '
+          '2.01.01-22: «Qurilish iqlimshunosligi». 5. N. V. Pilipenko (2016). Energeticheskoye obsledovaniye '
+          'zdaniy i soorujeniy. Energoaudit. Sankt- Peterburg: ITMO Universiteti. 6. Ye. G. Malyavina '
+          '(2007). Teplopoteri zdaniya: spravochnoye posobiye. Moskva: AVOK-PRESS. 7. Xalqaro standartlar: '
+          'ISO 50002-1 (Energy audits), DIN EN 16247-1/2 (Energy audits — Buildings), ISO 50001 (Energy '
+          'management systems).',
+  'formulas': []}]
 
 HANDBOOK_CHUNKS_BY_BOOK_ID: dict[str, list[dict[str, object]]] = {
     "ea-uz-thermal-01": THERMAL_HANDBOOK_CHUNKS,
