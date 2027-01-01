@@ -3418,7 +3418,44 @@ async def seed_open_books(session: AsyncSession) -> dict[str, int]:
         else:
             existing.uzbek_title = book["title"]
             existing.summary_uzbek = book["summary_uz"]
+            existing.chapter_page_refs = [
+                {"chapter": str(c["chapter"]), "pages": f"{c['pages'][0]}-{c['pages'][1]}"}
+                for c in book_chunks
+            ]
             existing.is_indexed = True
+
+            existing_chunk_count = int(
+                (
+                    await session.execute(
+                        select(func.count(DocumentChunk.id)).where(
+                            DocumentChunk.document_id == existing.id
+                        )
+                    )
+                ).scalar_one()
+                or 0
+            )
+            if existing_chunk_count != len(book_chunks):
+                await session.execute(
+                    delete(DocumentChunk).where(DocumentChunk.document_id == existing.id)
+                )
+                for idx, ch in enumerate(book_chunks):
+                    ch_text = f"{ch['chapter']}. {ch['text']}"
+                    p_start, p_end = ch["pages"]
+                    session.add(
+                        DocumentChunk(
+                            document_id=existing.id,
+                            chunk_index=idx,
+                            chapter_title=str(ch["chapter"]),
+                            page_start=int(p_start),
+                            page_end=int(p_end),
+                            content_original=ch_text,
+                            content_uzbek=str(ch["text"]),
+                            formulas=list(ch["formulas"]),
+                            tables=[],
+                            embedding=_deterministic_embedding(ch_text),
+                            search_tsv=func.to_tsvector("simple", ch_text),
+                        )
+                    )
             updated += 1
 
     await session.commit()
