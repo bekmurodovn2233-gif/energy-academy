@@ -1130,118 +1130,851 @@ THERMAL_HANDBOOK_CHUNKS: list[dict[str, object]] = [{'chapter': "So'zboshi va qo
           'uch tilli lug‘ati (5 000 atama, RU–EN–UZ, Toshkent, 2026).',
   'formulas': []}]
 
-SOLAR_HANDBOOK_CHUNKS: list[dict[str, object]] = [
-    {
-        "chapter": "1-dars. Quyosh energetikasi, quyosh radiatsiyasi (GHI/DNI/DHI/POA) va O‘zbekiston salohiyati",
-        "pages": (3, 5),
-        "text": (
-            "Quyosh doimiysi 1361 W/m², standart sinov sharoiti (STC) 1000 W/m², AM 1,5, 25 °C. "
-            "Irradiance (W/m²) oniy quvvat, Irradiation (kVt·soat/m²) jami energiya. "
-            "FES hisobida qiya panel tekisligiga tushadigan POA (H_POA) ishlatiladi. "
-            "O‘zbekistonda 300+ quyoshli kun, 1 kWp FES yiliga 1 360–1 666 kVt·soat beradi (Toshkent 33°/180° — 1 542, Farg‘ona 1 465, Samarqand 1 585, Buxoro 1 615, Navoiy 1 630, Qashqadaryo/Surxondaryo 1 660). "
-            "Kunlik generatsiya: E_kun = P_nom · PSH · PR (O‘zbekistonda PR = 0,78–0,82)."
-        ),
-        "formulas": ["E_kun = P_nom·PSH·PR", "E_yil = P_nom·Y_sol"],
-    },
-    {
-        "chapter": "2-dars. Quyosh elementining ishlashi: fotoeffekt, p-n o‘tish va I–V xarakteristika",
-        "pages": (6, 8),
-        "text": (
-            "95%+ panellar kremniydan (Si, n-tur fosfor, p-tur bor) tayyorlanadi; bitta element 0,55–0,68 V DC beradi. "
-            "Asosiy nuqtalar: Voc, Isc, MPP (Vmp, Imp), to‘ldirish koeffitsiyenti FF = (Vmp·Imp)/(Voc·Isc) ≈ 0,76–0,83, FIK η = Pmax/(S·E)·100% ≈ 21–23,5%. "
-            "Harorat +1 °C oshganda Voc −0,26–0,30%, Pmax −0,30–0,36% pasayadi (yozda 65–70 °C da −12–16%). "
-            "Qishda −15 °C da Voc keskin ko‘tariladi: Voc(T) = Voc[1 + (T − 25)·β_T/100] (+11,2%)."
-        ),
-        "formulas": ["FF = (Vmp·Imp)/(Voc·Isc)", "η = Pmax/(S·E)·100%", "Voc(T) = Voc[1 + (T - 25)·β_T/100]"],
-    },
-    {
-        "chapter": "3-dars. Quyosh panellari turlari (PERC, N-type TOPCon, HJT, Half-Cut, Bifacial) va datasheet",
-        "pages": (9, 11),
-        "text": (
-            "O‘zbekiston issiq iqlimi uchun eng optimal tanlov — N-type TOPCon Half-Cut (FIK 22,0–23,2%, γ_P = −0,29 %/°C, 1-yil −1%, keyin −0,40%/yil, 30 yil kafolat). "
-            "Half-Cut ichki qarshilikni 4 barobar kamaytiradi. Bifacial faqat 0,8–1,2 m balandda +5–15% albedo beradi. "
-            "STC (1000 W/m², 25 °C) vs NOCT/NMOT (800 W/m², 20 °C, 1 m/s). Pasport parametrlari: V_sys = 1500 V DC, I_max_fuse = 25–30 A, 3 ta baypas diod (hot-spot himoyasi), 5400 Pa qor / 2400 Pa shamol, IP68."
-        ),
-        "formulas": ["V_sys = 1500 V DC", "I_max_fuse = 25-30 A"],
-    },
-    {
-        "chapter": "4-dars. Panel joylashuvi: qiyalik burchagi, azimut va 21-dekabr soya hisobi",
-        "pages": (12, 14),
-        "text": (
-            "O‘zbekistonda panellar qat’iy janubga (180°) qaratiladi (±20–30° yo‘qotish 2–4%, shimol 35–45%). "
-            "Optimal qiyalik: β_opt = 0,568·φ + 14,5° (Toshkentda nazariy 38°, amalda 30–33°; yozgi 15–20°; qishki Off-Grid 55–60°). "
-            "Qatorlararo masofa 21-dekabr 09:00–15:00 bo‘yicha d = h/tan(α) + L·cos(β) dan topiladi. "
-            "Bitta soya butun ketma-ket string quvvatini 30–60% tushiradi va hot-spot chaqiradi."
-        ),
-        "formulas": ["β_opt = 0,568·φ + 14,5°", "d = h/tan(α) + L·cos(β)"],
-    },
-    {
-        "chapter": "5-dars. Invertorlar va FES tizimlari: On-Grid, Off-Grid, Gibrid va string hisobi",
-        "pages": (15, 17),
-        "text": (
-            "Invertor (FIK 97–98,8%) DC→AC 220/380 V 50 Hz o‘zgartirish, MPPT, anti-islanding va monitoring (FusionSolar, Solarman, iSolarCloud) bajaradi. "
-            "On-Grid tarmoq o‘chganda xavfsizlik uchun o‘chadi; Gibrid 10–20 ms da akkumulyatorga (UPS) o‘tadi. "
-            "String hisobi: N_max = ⌊V_max_inv / Voc(T_min)⌋, N_min = ⌈V_MPPT_min / Vmp(T_max)⌉. "
-            "Optimal DC/AC nisbati 115–130% (maks 150%); bitta MPPT dagi parallel stringlar bir xil bo‘lishi shart (farq ≤ 5%)."
-        ),
-        "formulas": ["N_max = ⌊V_max_inv / Voc(T_min)⌋", "N_min = ⌈V_MPPT_min / Vmp(T_max)⌉"],
-    },
-    {
-        "chapter": "6-dars. Akkumulyatorlar va BESS (LiFePO4, DOD, C-rate, BMS va 4S arxitektura)",
-        "pages": (18, 20),
-        "text": (
-            "LiFePO4 (LFP) 5 000–6 500+ sikl, DOD 80–90%, FIK 95%, 0,5C–1C va ichki BMS (CAN/RS485) bilan GEL/AGM dan ustun. "
-            "Uy-joy gibrid LV 48 V / 51,2 V; sanoat BESS HV 160–800 V/1500 V va 4S arxitektura (BMU/BCU → PCS → EMSU → EMS/Cloud). "
-            "Sig‘im: C = E_tungi / (U · DOD · η); DC avtomat I_avt = 1,25 · P_max / U. "
-            "LiFePO4 da Float Charge va Equalization o‘chirilishi shart."
-        ),
-        "formulas": ["C = E_tungi / (U·DOD·η)", "I_avt = 1,25·P_max/U"],
-    },
-    {
-        "chapter": "7-dars. Kabellar (PV1-F / H1Z2Z2-K), elektr himoyasi (gPV, SPD) va yerga ulash (PUE)",
-        "pages": (21, 22),
-        "text": (
-            "DC liniyada faqat IEC 62930 / EN 50618 1500 V DC UV quyosh kabeli (4–6 mm²) ishlatiladi. "
-            "Kuchlanish tushishi: ΔU = 2·L·I·ρ / S (ρ_Cu ≈ 0,020); me’yor DC ≤ 2% (yaxshisi ≤ 1%), AC ≤ 3%, jami ≤ 5%. "
-            "DC yoy o‘chmagani uchun oddiy AC avtomat taqiqlanadi! gPV saqlagich (IEC 60269-6): 1,5·Isc ≤ In ≤ Imax_fuse. "
-            "DC SPD (IEC 61643-31): Uc ≥ 1,15·Voc(T_min). Yerga ulash (PUE): R_PE ≤ 4 Ω."
-        ),
-        "formulas": ["ΔU = 2·L·I·ρ/S", "1,5·Isc ≤ In ≤ Imax_fuse", "Uc ≥ 1,15·Voc(T_min)", "R_PE ≤ 4 Ω"],
-    },
-    {
-        "chapter": "8-dars. O‘zbekistonda FES qonunchiligi, tariflar, soliq imtiyozi va tarmoqqa ulash",
-        "pages": (23, 25),
-        "text": (
-            "PQ-57 va VMQ-247 («Quyoshli xonadon»): aholi tarmoqqa uzatgan 1 kVt·soat uchun 1 000 so‘m soliqsiz subsidiya. "
-            "VMQ-243 (01.06.2026): yuridik shaxslar II guruh 1 100 so‘m, ortiqcha elektrni sotish 80% = 880 so‘m/kVt·soat (10 yillik shartnoma). "
-            "O‘RQ-1014: 3 yil (≤100 kW) yoki 10 yil (≥25% BESS bilan) mol-mulk va yer solig‘idan ozod. "
-            "VMQ-610/555: ≤20 kW soddalashtirilgan; transformator chegarasi P_FES_max ≤ S_tr · cos φ · 0,40."
-        ),
-        "formulas": ["P_FES_max ≤ S_tr·cosφ·0,40"],
-    },
-    {
-        "chapter": "9-dars. FES loyihalash, PVsyst, PR koeffitsiyenti va iqtisodiy baholash (LCOE / SPB)",
-        "pages": (26, 28),
-        "text": (
-            "5 bosqich: Site Survey → Uskuna tanlash → PVsyst/PV*SOL simulyatsiya → Ishchi loyiha (SLD/AutoCAD) → TEA. "
-            "PR = E_AC / (P_nom · H_POA) · 100% (O‘zbekistonda 80–85% a’lo, 75–80% me’yoriy, 65–75% pasaygan, <65% nosozlik). "
-            "PVsyst ehtimolliklari: P50, P75 ≈ 0,96·P50, P90 ≈ 0,91·P50. "
-            "Korxona 100 kWp On-Grid FES SPB ≈ 3,5–4,5 yil, 20 yillik LCOE ≈ 270 so‘m/kVt·soat."
-        ),
-        "formulas": ["PR = E_AC/(P_nom·H_POA)·100%", "LCOE = (CAPEX + ΣOPEX)/ΣE_AC", "SPB = CAPEX/F_yil"],
-    },
-    {
-        "chapter": "10-dars. FES ni sinovdan o‘tkazish (IEC 62446-1), texnik xizmat (O&M) va xavfsizlik",
-        "pages": (29, 31),
-        "text": (
-            "O‘z DSt/IEC 62446-1:2021 bo‘yicha 5 majburiy test: vizual/MC4 (turli markalarni aralashtirmaslik), R_PE ≤ 4 Ω, qutblilik va string Voc farqi ≤ 5%, R_iso > 1 MΩ, tok + teplovizor. "
-            "Panellarni yuvish: salqin payt (ΔT ≤ 10 °C, termoshok oldini olish), pH 6,5–8,5, bosim ≤ 0,7 MPa (7 bar), yumshoq neylon cho‘tka. "
-            "Yong‘in #1 sababi — bo‘sh MC4 va DC klemmalar. O‘chirish tartibi: avval AC avtomat, keyin DC uzgich."
-        ),
-        "formulas": ["R_PE ≤ 4 Ω", "R_iso > 1 MΩ", "ΔT ≤ 10 °C", "p ≤ 0,7 MPa"],
-    },
-]
-
+SOLAR_HANDBOOK_CHUNKS: list[dict[str, object]] = [{'chapter': "So'zboshi va qo'llanmadan foydalanish tartibi (2-sahifa)",
+  'pages': (2, 2),
+  'text': 'So‘zboshi va qo‘llanmadan foydalanish tartibi Ushbu o‘quv qo‘llanma «Quyosh '
+          'energetikasi» sohasini noldan boshlab o‘rganmoqchi bo‘lgan talabalar, boshlovchi '
+          'muhandislar va quyosh fotoelektrik stansiyalari (FES) bilan ishlashni xohlovchilar '
+          'uchun tayyorlandi. Kitobning asosiy tamoyili — ortiqcha murakkabliksiz, har bir '
+          'muhandis bilishi zarur bo‘lgan poydevor qonuniyatlar, aniq formulalar va O‘zbekiston '
+          'sharoitidagi real qoidalarni yagona tizimda taqdim etishdir. Qo‘llanma sizning '
+          'arxivingizdagi tasdiqlangan manbalar — PhD Z. T. Kenjayev (ToshDTU REM / '
+          '«Eltech-malaka», 2026), Delft Texnologiya Universiteti (*Solar Energy*, 2014), I. '
+          'Moukhtar va boshq. (Springer, 2021), A. I. Anarbayev (2015), *PVsyst 8* qo‘llanmasi '
+          'hamda O‘zbekistonning amaldagi PQ-57, O‘RQ-1014, VMQ-243, VMQ-247, ShNQ 2.04.15-23 va '
+          'O‘z DSt/IEC 62446- 1:2021 hujjatlari asosida jamlandi. Mundarija 1-dars Quyosh '
+          'energetikasi nima? Quyosh radiatsiyasi va O‘zbekiston salohiyati 2-dars Quyosh '
+          'elementining ishlashi: fotoeffekt, p-n o‘tish va I–V xarakteristika 3-dars Quyosh '
+          'panellari turlari va texnik pasportini (datasheet) o‘qish 4-dars Panel joylashuvi: '
+          'qiyalik burchagi, azimut va soya hisobi 5-dars Invertorlar va FES tizimlari: On-Grid, '
+          'Off-Grid, Gibrid va string hisobi 6-dars Akkumulyatorlar va BESS (energiya saqlash '
+          'tizimlari) asoslari 7-dars Kabellar, elektr himoyasi va yerga ulash (PUE va IEC '
+          '60364-7-712) 8-dars O‘zbekistonda FES qonunchiligi, tariflar, soliq imtiyozlari va '
+          'tarmoqqa ulash 9-dars FES loyihalash, PVsyst, PR koeffitsiyenti va iqtisodiy baholash '
+          '(LCOE) 10-dars FES ni sinovdan o‘tkazish (IEC 62446-1), texnik xizmat (O&M) va '
+          'xavfsizlik Ilova Tezkor ma’lumotnoma: asosiy formulalar, standartlar va manbalar '
+          'ro‘yxati Kursning mantiqiy tuzilmasi 1–4-darslarda quyosh nuri qanday qilib panelda '
+          'tokka aylanishi va panellarni to‘g‘ri joylashtirishni, 5–7-darslarda invertor, BESS '
+          'akkumulyatorlari, kabellar va himoya tizimini hisoblashni, 8–10-darslarda esa '
+          'O‘zbekiston qonunchiligi, loyihalash, sinov va ekspluatatsiya amaliyotini '
+          'bosqichma-bosqich o‘rganasiz.',
+  'formulas': []},
+ {'chapter': '1-dars. Quyosh energetikasi nima? Quyosh radiatsiyasi va O‘zbekiston salohiyati '
+             '(3-sahifa)',
+  'pages': (3, 3),
+  'text': 'Quyosh energetikasi nima? Quyosh radiatsiyasi va O‘zbekiston salohiyati Dars maqsadi: '
+          'Quyosh energiyasining ikki asosiy yo‘nalishini (PV va issiqlik/CSP) farqlash, nurlanish '
+          'turlarini (GHI, DNI, DHI, POA) tushunish hamda O‘zbekiston hududlarining quyosh '
+          'generatsiya salohiyatini hisoblash. 1.1. Quyosh energetikasining asosiy yo‘nalishlari '
+          'Quyosh — Yer yuzidagi eng ulkan qayta tiklanuvchi energiya manbaidir. Delft Texnologiya '
+          'Universiteti (2014) va I. Moukhtar (Springer, 2021) darsliklarida ko‘rsatilganidek, '
+          'quyosh nuridan foydalanish ikki yirik yo‘nalishga bo‘linadi: Fotoelektrik energetika '
+          '(PV / FES — eng ommabop): Yarimo‘tkazgichli quyosh panellari yorug‘lik energiyasini '
+          'harakatlanuvchi qismlarsiz, shovqinsiz va yoqilg‘isiz to‘g‘ridan-to‘g‘ri elektr '
+          'energiyasiga aylantiradi. Xonadon tomida (3–15 kW) ham, yirik sanoat stansiyalarida '
+          '(5–500 MW) ham keng qo‘llaniladi. Quyosh issiqlik energetikasi (Kollektorlar va CSP): '
+          'Quyosh nuri suvni isitish (uy-joy quyosh kollektorlari) yoki ko‘zgular yordamida bir '
+          'nuqtaga jamlab bug‘ hosil qilish va bug‘ turbinasini aylantirish (CSP — '
+          'konsentratsiyalangan quyosh stansiyalari) uchun ishlatiladi. Ushbu qo‘llanmada asosiy '
+          'e’tibor O‘zbekistonda eng jadal rivojlanayotgan quyosh fotoelektrik stansiyalari (FES) '
+          'va ularning energiya saqlash tizimlariga (BESS) qaratiladi. 1.2. Quyosh nurlanishi va '
+          'uning tarkibiy qismlari Yer atmosferasi chegarasiga yetib keladigan quyosh nurlanishi '
+          'o‘rtacha 1361 W/m² (quyosh doimiysi) ni tashkil etadi. Nurlar atmosferadan o‘tayotganda '
+          'bulutlar, chang va gazlar tomonidan qisman yutiladi hamda sochiladi. Natijada ochiq '
+          'kunda Yer yuzasiga maksimal ~1000 W/m² quvvat yetib keladi. Aynan shu qiymat (1000 '
+          'W/m², havo massasi AM 1,5, harorat 25 °C) butun dunyoda quyosh panellarini sinashning '
+          'standart sharoiti (STC) qilib olingan. Muhandislik hisoblarida va PVsyst dasturida '
+          'ikkita tushunchani aniq ajratish shart: nurlanish quvvati (Irradiance, W/m²) — ayni '
+          'lahzadagi quvvat zichligi; insolyatsiya / nurlanish energiyasi (Irradiation, '
+          'kVt·soat/m²) — ma’lum vaqt (kun yoki yil) davomida to‘plangan jami energiya. Belgi '
+          'To‘liq nomi Oddiy tushuntirish va qayerda ishlatiladi? GHI Global Horizontal '
+          'Irradiation Gorizontal (tekis yer) yuzaga tushadigan umumiy quyosh energiyasi (to‘g‘ri '
+          '+ sochilgan). Hududning umumiy iqlim pasporti. DNI Direct Normal Irradiation Quyosh '
+          'diskidan to‘g‘ri (sochilmasdan) keladigan tik nur. Trekkerli FES va CSP stansiyalari '
+          'uchun asosiy ko‘rsatkich.',
+  'formulas': []},
+ {'chapter': '1-dars. Quyosh energetikasi nima? Quyosh radiatsiyasi va O‘zbekiston salohiyati '
+             '(4-sahifa)',
+  'pages': (4, 4),
+  'text': 'Belgi To‘liq nomi Oddiy tushuntirish va qayerda ishlatiladi? DHI Diffuse Horizontal '
+          'Irradiation Osmon va bulutlardan sochilib keladigan yorug‘lik. Bulutli kunlarda panel '
+          'faqat DHI hisobiga ishlaydi. POA (HPOA) Plane of Array Irradiation Qiya o‘rnatilgan '
+          'panel tekisligiga tushadigan real jami nurlanish (to‘g‘ri + sochilgan + yerdan qaytgan '
+          'albedo). FES hisobida aynan POA ishlatiladi! 1.3. O‘zbekistonning quyosh salohiyati '
+          'O‘zbekiston yiliga 300 dan ortiq quyoshli kunga ega bo‘lib, quyosh energetikasi uchun '
+          'dunyodagi eng qulay hududlardan biridir. Z. T. Kenjayev (ToshDTU REM, 2026) va Global '
+          'Solar Atlas ma’lumotlariga ko‘ra, O‘zbekiston hududlarida 1 kWp o‘rnatilgan quyosh '
+          'stansiyasi yiliga o‘rtacha 1 360 dan 1 666 kVt·soatgacha elektr energiyasi ishlab '
+          'chiqaradi (Toshkent shahrida optimal 33° qiyalik va 180° janubiy yo‘nalishda — 1 542 '
+          'kVt·soat/kWp·yil). 1.1-rasm. O‘zbekiston hududlarida 1 kWp quvvatli tarmoqqa ulangan '
+          'FES ning yillik solishtirma ishlab chiqarishi. 1.4. «Pik quyosh soatlari» (PSH) '
+          'tushunchasi Boshlovchilar uchun eng qulay hisob usuli — pik quyosh soatlari (PSH — Peak '
+          'Sun Hours). Agar bir kun davomida panel tekisligiga jami 5,2 kVt·soat/m² quyosh '
+          'energiyasi tushsa, bu panel xuddi 5,2 soat davomida 1000 W/m² (1 kW/m²) maksimal '
+          'nurlanish ostida ishlagandek bo‘ladi. Ya’ni PSH (soat/kun) = HPOA (kVt·soat/m²·kun)! '
+          '1.1-formula. FES ning taxminiy kunlik va yillik elektr energiyasi ishlab chiqarishi '
+          '𝐸kun = 𝑃nom · PSH · PR 𝐸yil = 𝑃nom · 𝑌sol bu yerda: Pnom — o‘rnatilgan FES quvvati '
+          '(kWp); PSH — kunlik pik quyosh soatlari (soat/kun); PR — tizim unumdorlik '
+          'koeffitsiyenti (O‘zbekiston issiq iqlimida odatda 0,78–0,82); Ysol — hududning yillik '
+          'solishtirma generatsiyasi (Toshkentda ≈ 1542 kVt·soat/kWp·yil).',
+  'formulas': []},
+ {'chapter': '1-dars. Quyosh energetikasi nima? Quyosh radiatsiyasi va O‘zbekiston salohiyati '
+             '(5-sahifa)',
+  'pages': (5, 5),
+  'text': '1.1-amaliy masala. Toshkentdagi 10 kWp xonadon FES ning yillik generatsiyasi Sharti: '
+          'Toshkent shahridagi xonadon tomiga quvvati Pnom = 10 kWp bo‘lgan quyosh stansiyasi '
+          'optimal burchakda (33°, janub) o‘rnatildi. 1) Stansiya bir yilda o‘rtacha qancha elektr '
+          'energiyasi ishlab chiqaradi? 2) Yozgi kunda PSH = 6,8 soat va PR = 0,78 bo‘lsa, bir '
+          'kunlik ishlab chiqarish qancha bo‘ladi? Yechish: 1. Yillik ishlab chiqarish (Toshkent '
+          'Ysol = 1542 kVt·soat/kWp·yil): Eyil = 10 · 1542 = 15 420 kVt·soat/yil (oyiga o‘rtacha '
+          '~1 285 kVt·soat). 2. Yozgi bir kunlik ishlab chiqarish: Ekun = 10 · 6,8 · 0,78 = 53,0 '
+          'kVt·soat/kun. 1.2-amaliy masala. Oylik elektr iste’moliga qarab kerakli FES quvvatini '
+          'topish Sharti: Samarqanddagi kichik korxona yiliga E = 38 000 kVt·soat elektr '
+          'energiyasi iste’mol qiladi. Hududning solishtirma generatsiyasi Ysol = 1 585 '
+          'kVt·soat/kWp·yil. Yillik iste’molni to‘liq qoplash uchun qancha quvvatli FES kerak? '
+          'Yechish: 1. Kerakli nominal quvvat: Pnom = E / Ysol = 38 000 / 1 585 ≈ 23,97 kWp. 2. '
+          'Amaliy tanlov: standart 25 kWp quvvatli tarmoqqa ulangan FES loyihalanadi. 1-dars '
+          'bo‘yicha esda tuting Nurlanish quvvati (W/m²) — oniy kattalik, insolyatsiya '
+          '(kVt·soat/m²) — ma’lum vaqtdagi jami energiyadir. FES hisobida gorizontal GHI emas, '
+          'balki qiya panel tekisligiga tushadigan HPOA ishlatiladi. O‘zbekistonda 1 kWp FES '
+          'yiliga hududga qarab 1 360–1 666 kVt·soat (Toshkentda 1 542 kVt·soat) energiya beradi. '
+          'O‘zini tekshirish savollari: 1. GHI va POA nurlanishlari bir-biridan nimasi bilan farq '
+          'qiladi? 2. Nega yozgi kunda 10 kWp stansiya 10 × 6,8 = 68 kVt·soat emas, balki ~53 '
+          'kVt·soat beradi? 3. Buxoroda o‘rnatilgan 20 kWp FES bir yilda taxminan qancha elektr '
+          'ishlab chiqaradi?',
+  'formulas': ['hiqaradi? 2) Yozgi kunda PSH = 6',
+               'soat va PR = 0',
+               'unlik ishlab chiqarish: Ekun = 10 · 6']},
+ {'chapter': '2-dars. Quyosh elementining ishlashi: fotoeffekt, p-n o‘tish va I–V xarakteristika '
+             '(6-sahifa)',
+  'pages': (6, 6),
+  'text': 'Quyosh elementining ishlashi: fotoeffekt, p-n o‘tish va I–V xarakteristika Dars '
+          'maqsadi: Quyosh nuri kremniy plastinkasida qanday qilib doimiy tok (DC) hosil '
+          'qilishini, I–V va P–V egri chiziqlarining asosiy nuqtalarini (Voc, Isc, MPP, FF, η) '
+          'hamda haroratning panel kuchlanishiga ta’sirini tushunish. 2.1. Quyosh nuri qanday '
+          'qilib elektr tokiga aylanadi? Zamonaviy quyosh panellarining 95 foizdan ortig‘i kremniy '
+          '(Si) yarimo‘tkazgichidan tayyorlanadi (Delft TU, 2014). Oddiy qilib tushuntirganda, '
+          'bitta quyosh elementi (yacheyka) ikki yupqa qatlamning birlashmasidan — p–n o‘tishdan '
+          'iborat: yuqori qatlam ortiqcha elektronlarga ega (n-tur, fosfor qo‘shilgan), pastki '
+          'qatlam esa bo‘sh o‘rinlar — kovaklarga ega (p-tur, bor qo‘shilgan). Quyosh nuri '
+          'zarralari (fotonlar) kremniyga urilganda elektronlarni atomdan uzib chiqaradi (ichki '
+          'fotoeffekt). Ikki qatlam chegarasidagi ichki elektr maydon elektronlarni bir tomonga '
+          '(yuqoriga), kovaklarni ikkinchi tomonga (pastga) ajratib yuboradi. Agar yuqori va '
+          'pastki metall kontaktlarni tashqi yuklamaga (masalan, lampochka yoki invertorga) '
+          'ulasak, zanjir bo‘ylab doimiy elektr toki (DC) oqa boshlaydi! Bitta kremniy elementi '
+          'atigi 0,55–0,68 V kuchlanish beradi, shuning uchun 60, 72 yoki 144 ta element ketma-ket '
+          'ulanib bitta quyosh panelini (40–50 V) hosil qiladi. Quyosh fotonlari n-qatlam (− '
+          'elektronlar) p-qatlam (+ kovaklar) Tashqi yuklama (DC tok oqimi) e⁻ → 1 ta kremniy '
+          'element ≈ 0,6 V 2.1-rasm. Kremniy quyosh elementida p–n o‘tish orqali doimiy tok (DC) '
+          'hosil bo‘lish sxemasi. 2.2. I–V va P–V xarakteristika: 4 ta asosiy nuqta Quyosh '
+          'panelining «pasport yuragi» — uning tok-kuchlanish (I–V) va quvvat-kuchlanish (P– V) '
+          'egri chiziqlaridir. Har bir quyosh panelida to‘rtta asosiy elektr kattalik mavjud: Salt '
+          'yurish kuchlanishi (Voc, V): Panelga hech narsa ulanmagan (ochiq zanjir, I = 0) '
+          'holatdagi eng katta kuchlanish. Invertorning maksimal kirish kuchlanishini tekshirishda '
+          'ishlatiladi! Qisqa tutashuv toki (Isc, A): Panelning plyus va minus simlari bevosita '
+          'tutashtirilgandagi (V = 0) eng katta tok. Saqlagich va kabellarni tanlashda '
+          'ishlatiladi. Maksimal quvvat nuqtasi (MPP — Vmp, Imp): Panel eng ko‘p quvvat (Pmax = '
+          'Vmp · Imp) beradigan oltin nuqta. Zamonaviy invertorlar ichidagi MPPT kontrolleri '
+          'panelni doim aynan shu nuqtada ushlab turadi. To‘ldirish koeffitsiyenti (FF) va FIK '
+          '(η): FF panel sifatini ko‘rsatadi (sifatli kremniy panellarda 0,76–0,83), η esa panelga '
+          'tushgan quyosh nurining necha foizi elektrga aylanganini bildiradi',
+  'formulas': ['I = 0) holatdagi eng katta kuchlanish. Invertorn']},
+ {'chapter': '2-dars. Quyosh elementining ishlashi: fotoeffekt, p-n o‘tish va I–V xarakteristika '
+             '(7-sahifa)',
+  'pages': (7, 7),
+  'text': '(zamonaviy panellarda 21–23,5 %). 2.1-formula. To‘ldirish koeffitsiyenti (FF), FIK (η) '
+          'va harorat tuzatmasi FF = 𝑉𝑚𝑝· 𝐼𝑚𝑝 𝑉𝑜𝑐· 𝐼𝑠𝑐 𝜂= 𝑃max 𝑆· 𝐸· 100 % 𝑉𝑜𝑐(𝑇) = 𝑉𝑜𝑐[1 + ( 𝑇−25 '
+          ') 𝛽𝑇 100 ] bu yerda: S — panel yuzasi (m²); E = 1000 W/m² (STC nurlanish); T — element '
+          'harorati (°C); βT — kuchlanishning harorat koeffitsiyenti (manfiy qiymat, odatda −0,25 '
+          'dan −0,30 %/°C gacha). 2.3. Nega yozda issiq havoda quyosh paneli quvvati pasayadi? '
+          'Boshlovchilar ko‘pincha «havo qancha issiq bo‘lsa, quyosh paneli shuncha ko‘p tok '
+          'beradi» deb o‘ylashadi. Aslida buning aksi! Quyosh paneliga issiqlik emas, yorug‘lik '
+          'kerak. Harorat 25 °C dan har +1 °C ga oshganda panelning kuchlanishi (Voc) taxminan '
+          '0,26–0,30 % ga, quvvati (Pmax) esa 0,30– 0,36 % ga pasayadi. O‘zbekistonning yozgi '
+          'jaziramasida havo +42 °C bo‘lganda, tomdagi qora panel 65–70 °C gacha qiziydi va uning '
+          'quvvati pasportdagidan 12–16 % kamayadi. Aksincha, qishki sovuqda (−15 °C) kuchlanish '
+          'keskin ko‘tariladi — agar loyihachi buni hisobga olmasa, qishki sovuq tongda invertor '
+          'yonib ketishi mumkin! 2.2-rasm. 550 Wp quyosh panelining 25 °C (STC) va 65 °C '
+          '(O‘zbekiston yozi) sharoitidagi I–V va P–V egri chiziqlari. 2.1-amaliy masala (Kenjayev '
+          'kursi asosida). Panel FIK va FF ni tekshirish Sharti: 550 Wp quyosh panelining pasport '
+          'ko‘rsatkichlari: Voc = 49,83 V, Isc = 13,80 A, Vmp = 41,80 V, Imp = 13,16 A. Panel '
+          'o‘lchamlari 2,278 m × 1,134 m. To‘ldirish koeffitsiyenti (FF) va FIK (η) ni hisoblang.',
+  'formulas': ['pasport ko‘rsatkichlari: Voc = 49', 'Isc = 13', 'Vmp = 41', 'Imp = 13']},
+ {'chapter': '2-dars. Quyosh elementining ishlashi: fotoeffekt, p-n o‘tish va I–V xarakteristika '
+             '(8-sahifa)',
+  'pages': (8, 8),
+  'text': 'Yechish: 1. Nominal quvvatni tekshiramiz: Pmax = 41,80 · 13,16 = 550,1 W. 2. To‘ldirish '
+          'koeffitsiyenti: FF = 550,1 / (49,83 · 13,80) = 550,1 / 687,65 = 0,800 (80,0 %) — juda '
+          'sifatli ko‘rsatkich. 3. Panel yuzasi: S = 2,278 · 1,134 = 2,583 m². 4. FIK (STC, E = '
+          '1000 W/m²): η = 550,1 / (2,583 · 1000) · 100 % = 21,3 %. 2.2-amaliy masala. Qishki '
+          'sovuqda (−15 °C) kuchlanish o‘sishini hisoblash Sharti: Yuqoridagi panel uchun Voc = '
+          '49,83 V (25 °C da) va harorat koeffitsiyenti βT = −0,28 %/ °C. Qishda T = −15 °C '
+          'sovuqda bitta panelning salt yurish kuchlanishi qanchaga ko‘tariladi? Yechish: 1. '
+          'Harorat farqi: T − 25 = −15 − 25 = −40 °C. 2. 2.1-formuladan: Voc(−15 °C) = 49,83 · [1 '
+          '+ (−40 · (−0,28)) / 100] = 49,83 · (1 + 0,112) = 55,41 V. Xulosa: Qishki sovuqda bitta '
+          'panel kuchlanishi +5,58 V ga (11,2 % ga) oshdi! 18 ta panel ketma- ket ulangan stringda '
+          'bu +100 V ortiqcha kuchlanish deganidir. 2-dars bo‘yicha esda tuting Quyosh paneli '
+          'ichki fotoeffekt hisobiga doimiy tok (DC) ishlab chiqaradi; yorug‘lik kuchi tokni (I), '
+          'harorat esa kuchlanishni (V) boshqaradi. Issiq havoda panel kuchlanishi va quvvati '
+          'pasayadi, qishki sovuqda esa Voc ko‘tariladi. Sifatli zamonaviy panelda FF ≈ 0,78–0,82 '
+          'va η ≈ 21–23 % bo‘ladi. O‘zini tekshirish savollari: 1. Voc va Vmp kuchlanishlari qaysi '
+          'ish rejimlarida o‘lchanadi? 2. Nega yozda +42 °C issiqda panel quvvati bahordagi +20 °C '
+          'quyoshli kundan kamroq bo‘lishi mumkin? 3. Agar panel yuzasi 2,6 m² va quvvati 585 Wp '
+          'bo‘lsa, uning FIK nechaga teng?',
+  'formulas': ['l quvvatni tekshiramiz: Pmax = 41',
+               'o‘ldirish koeffitsiyenti: FF = 550',
+               'rsatkich. 3. Panel yuzasi: S = 2',
+               'E = 1000 W/m²): η = 550',
+               'Yuqoridagi panel uchun Voc = 49',
+               'va harorat koeffitsiyenti βT = −0']},
+ {'chapter': '3-dars. Quyosh panellari turlari va texnik pasportini (datasheet) o‘qish (9-sahifa)',
+  'pages': (9, 9),
+  'text': 'Quyosh panellari turlari va texnik pasportini (datasheet) o‘qish Dars maqsadi: '
+          'Zamonaviy quyosh panellari texnologiyalarini (PERC, N-type TOPCon, HJT, Bifacial, '
+          'Half-Cut) farqlash, STC va NOCT sharoitlari farqini bilish hamda har qanday panel '
+          'pasportini mustaqil o‘qiy olish. 3.1. Zamonaviy quyosh panellari texnologiyalari '
+          'Bozorda 10 yil oldin ko‘k rangli polikristall panellar hukmron bo‘lgan bo‘lsa, bugungi '
+          'kunda O‘zbekiston bozorida deyarli to‘liq yuqori samarali monokristall panellar '
+          '(550–710 Wp) ishlatilmoqda. Ularni tanlashda 4 ta asosiy atamani bilish kifoya: PERC '
+          '(P-type): Yaqin yillargacha eng keng tarqalgan monokristall texnologiya (FIK 20,5–21,5 '
+          '%). Narxi arzonroq, lekin dastlabki yilda degradatsiyasi (LID) biroz yuqoriroq (2 %). '
+          'N-type TOPCon (bugungi asosiy standart): Fosforli n-tur kremniy asosida yaratilgan '
+          'zamonaviy panellar (FIK 22,0–23,2 %). Harorat koeffitsiyenti yaxshiroq (−0,29 %/°C), '
+          'birinchi yilgi yo‘qotishi atigi 1 %, 30 yillik kafolatga ega va O‘zbekistonning issiq '
+          'iqlimida yiliga 3–5 % ko‘proq energiya beradi. HJT (Getero-o‘tish): Eng past harorat '
+          'yo‘qotishi (−0,24 %/°C) va eng yuqori FIK (23–24 %), lekin narxi qimmatroq. Half-Cut '
+          '(yarim kesilgan) va Bifacial (ikki tomonlama): Half-Cut texnologiyasida har bir '
+          'yacheyka ikkiga bo‘linadi — bu ichki qarshilik va qizishni 4 barobar kamaytiradi, soya '
+          'tushganda esa panelning faqat yarmi o‘chadi. Bifacial (ikki oynali) panellar esa orqa '
+          'tomoni bilan ham yerdan qaytgan nur (albedo) hisobiga +5 dan +15 % gacha qo‘shimcha '
+          'elektr ishlab chiqaradi! Texnologiya FIK (η) Harorat (γP) Degradatsiya O‘zbekiston '
+          'sharoitida tavsiya Polikristall (eski) 16–18 % −0,40 %/°C 0,7 %/yil Yangi loyihalarda '
+          'qo‘llanilmaydi Mono PERC (P-type) 20,5–21,5 % −0,35 %/°C 0,55 %/yil Byudjet loyihalar '
+          'uchun maqbul N-type TOPCon 22,0–23,2 % −0,29 %/°C 0,40 %/yil Eng optimal tanlov (narx / '
+          'sifat) Bifacial TOPCon 22,5–23,5 % −0,29 %/°C 0,40 %/yil Ochiq yer, tekis oq tom va '
+          'naveslar uchun eng yaxshi',
+  'formulas': []},
+ {'chapter': '3-dars. Quyosh panellari turlari va texnik pasportini (datasheet) o‘qish (10-sahifa)',
+  'pages': (10, 10),
+  'text': '3.2. STC va NOCT (NMOT) — pasportdagi ikki ustun nimani anglatadi? Har bir quyosh '
+          'panelining texnik pasportida (datasheet) elektr parametrlari ikkita ustunda beriladi: '
+          'STC va NOCT (yoki NMOT). STC (Standard Test Conditions): Laboratoriya sharoiti — '
+          'nurlanish 1000 W/m², element harorati 25 °C, AM 1,5. Panelning «550 Wp» yoki «600 Wp» '
+          'nomi aynan STC bo‘yicha beriladi. NOCT / NMOT (Nominal Operating Cell Temperature): '
+          'Real tabiat sharoitiga yaqin ko‘rsatkich — nurlanish 800 W/m², havo harorati 20 °C, '
+          'shamol 1 m/s. Bu sharoitda 600 Wp panel real ravishda taxminan 450–455 W beradi. '
+          'Shuning uchun hech qachon STC quvvatini real doimiy quvvat deb adashtirmang! 3.3. Panel '
+          'pasportidagi muhim mexanik va himoya parametrlari Elektr parametrlaridan tashqari, '
+          'pasportning pastki qismidagi 4 ta parametrni tekshirish xavfsizlik uchun juda muhim '
+          '(O‘z DSt/IEC 61215 va 61730): 1. Maksimal tizim kuchlanishi (Vsys): Zamonaviy '
+          'panellarda 1500 V DC (eski modellarda 1000 V). String kuchlanishi qishda ham bundan '
+          'oshmasligi shart. 2. Maksimal ketma-ket saqlagich nominali (Imax_fuse): Odatda 25 A '
+          'yoki 30 A — parallel stringlar soni 3 tadan oshganda har bir stringga shu qiymatdan '
+          'oshmaydigan gPV saqlagich qo‘yiladi. 3. Baypas diodlar soni: Standart panellarda 3 ta '
+          '(ulash qutisida — junction box). Soya tushgan qismni chetlab o‘tib, panel qizib '
+          'kuyishini (hot-spot) oldini oladi. 4. Mexanik yuklama va himoya darajasi: Old yuza '
+          '(qor) 5400 Pa, orqa yuza (shamol) 2400 Pa; ulash qutisi IP68 (chang va suvdan to‘liq '
+          'himoya). Bifacial panelni qachon olish foydasiz? Agar panel qora shifer yoki profnastil '
+          'tomga bor-yo‘g‘i 5–10 sm balandlikda yopishtirib o‘rnatilsa, uning orqa tomoniga '
+          'yorug‘lik tushmaydi va bifacial qo‘shimcha effekti 0–1 % ga tushib qoladi. Ikki '
+          'tomonlama panel faqat yerdan kamida 0,8–1,2 m balandda (ochiq maydon, naves, oq '
+          'membrana tom) o‘rnatilganda o‘zini to‘liq oqlaydi. 3.1-amaliy masala. 25 yillik '
+          'degradatsiya hisobi (PERC vs N-type TOPCon) Sharti: Ikkita 600 Wp panelni '
+          'solishtiramiz: A — P-type PERC (1-yil −2 %, keyingi yillar −0,55 %/yil); B — N-type '
+          'TOPCon (1-yil −1 %, keyingi yillar −0,40 %/yil). 25-yil oxirida har bir panelning '
+          'qoldiq quvvati necha foiz va necha vatt bo‘ladi? Yechish:',
+  'formulas': []},
+ {'chapter': '3-dars. Quyosh panellari turlari va texnik pasportini (datasheet) o‘qish (11-sahifa)',
+  'pages': (11, 11),
+  'text': '1. PERC (A): Jami pasayish = 2 % + 24 · 0,55 % = 2 + 13,2 = 15,2 % → Qoldiq: 84,8 % '
+          '(600 · 0,848 = 508,8 W). 2. TOPCon (B): Jami pasayish = 1 % + 24 · 0,40 % = 1 + 9,6 = '
+          '10,6 % → Qoldiq: 89,4 % (600 · 0,894 = 536,4 W). Xulosa: 25-yilga kelib N-type TOPCon '
+          'paneli PERC dan qariyb 28 W (5,4 %) ko‘proq quvvat saqlab qoladi. 3.2-amaliy masala. '
+          'Tom maydoniga nechta panel sig‘ishini hisoblash Sharti: Tekis qiya tomning foydali '
+          'o‘lchami 12 m × 6 m (72 m²). Tanlangan 585 Wp panel o‘lchami 2,278 m × 1,134 m. '
+          'Panellar orasida 2 sm montaj oralig‘i va chetlardan 0,5 m xavfsizlik zonasi '
+          'qoldiriladi. Tomga nechta panel sig‘adi va jami quvvat qancha bo‘ladi? Yechish: 1. '
+          'Foydali uzunlik: 12 − 2·0,5 = 11,0 m; foydali eni: 6 − 2·0,5 = 5,0 m. 2. Panellarni '
+          'vertikal (portret) joylashtirsak: eni bo‘ylab 5,0 / (2,278 + 0,02) = 2 qator; uzunlik '
+          'bo‘ylab 11,0 / (1,134 + 0,02) = 9 ta panel. 3. Jami panellar soni: 2 · 9 = 18 ta panel. '
+          '4. Jami o‘rnatilgan quvvat: 18 · 585 W = 10 530 W = 10,53 kWp. 3-dars bo‘yicha esda '
+          'tuting O‘zbekistonning issiq iqlimi uchun bugungi kunda eng maqbul texnologiya — N-type '
+          'TOPCon Half-Cut panellaridir. STC (1000 W/m², 25 °C) — solishtirish uchun laboratoriya '
+          'quvvati; NOCT (800 W/m², 20 °C) — real ishlashga yaqin quvvat. Har doim pasportdan Vsys '
+          '(1500 V), Imax_fuse, baypas diodlar (3 ta) va IP68 himoya darajasini tekshiring. O‘zini '
+          'tekshirish savollari: 1. Half-Cut (yarim kesilgan) panelning oddiy panelga nisbatan '
+          'asosiy afzalligi nimada? 2. Nega 600 Wp panel NOCT ustunida 450 W atrofida '
+          'ko‘rsatiladi? 3. Baypas diodlar buzilsa, panelda qanday xavfli hodisa yuz berishi '
+          'mumkin?',
+  'formulas': ['PERC (A): Jami pasayish = 2 % + 24 · 0',
+               'TOPCon (B): Jami pasayish = 1 % + 24 · 0',
+               'W = 10 530 W = 10']},
+ {'chapter': '4-dars. Panel joylashuvi: qiyalik burchagi, azimut va soya hisobi (12-sahifa)',
+  'pages': (12, 12),
+  'text': 'Panel joylashuvi: qiyalik burchagi, azimut va soya hisobi Dars maqsadi: O‘zbekiston '
+          'hududlari uchun optimal qiyalik burchagi va janubiy azimutni hisoblash, qatorlararo '
+          'soya tushmaslik masofasini (21-dekabr qoidasi) aniqlash hamda soyaning stringga '
+          'ta’sirini tushunish. 4.1. Azimut va optimal qiyalik burchagi (βopt) Quyosh paneli yil '
+          'davomida eng ko‘p energiya yig‘ishi uchun u quyosh nurlariga imkon qadar tik qaragan '
+          'bo‘lishi kerak. Buni ikkita burchak belgilaydi: Azimut (yo‘nalish): O‘zbekiston '
+          'Shimoliy yarimsharda joylashgani uchun panellar qat’iy janubga (180°) qaratib '
+          'o‘rnatiladi. Agar tom konstruksiyasi tufayli janubdan ±20°–30° chetga chiqilsa, yillik '
+          'yo‘qotish bor-yo‘g‘i 2–4 % ni tashkil etadi; lekin shimolga (0°) o‘rnatish 35–45 % '
+          'yo‘qotishga olib keladi. Qiyalik burchagi (β): Panelning gorizontal yuzaga nisbatan '
+          'egilish burchagi. Z. T. Kenjayev kursida O‘zbekiston kengliklari (φ = 37°–44°) uchun '
+          'yillik maksimal generatsiya beradigan empirik formula keltirilgan: 4.1-formula. Yillik '
+          'optimal qiyalik burchagi va qatorlararo soya masofasi 𝛽opt = 0,568 · 𝜑+ 14,5° 𝑑= ℎ '
+          'tan𝛼+ 𝐿· cos𝛽 bu yerda: φ — joyning geografik kengligi (Toshkent uchun 41,3°); h = L · '
+          'sin β — qatorning vertikal balandligi (m); L — panel (yoki stol) uzunligi (m); α — '
+          '21-dekabr soat 09:00 yoki 15:00 dagi quyosh balandlik burchagi (°); d — bir qator '
+          'boshidan keyingi qator boshigacha masofa (qadam, m). Amaliyotda qiyalik burchagi '
+          'stansiyaning maqsadiga qarab ham tanlanadi: (1) Yillik maksimal energiya (tarmoqqa '
+          'ulangan On-Grid FES) uchun β ≈ 30°–35° (Toshkentda 33°); (2) Faqat yozgi yuklama '
+          '(konditsioner, sug‘orish nasoslari) uchun β ≈ 15°–20°; (3) Avtonom qishki tizimlar '
+          '(Off- Grid) uchun β ≈ φ + 15° ≈ 55°–60° (qor ham tez sirpanib tushadi). 4.2. '
+          'Qatorlararo masofa va 21-dekabr qoidasi Yerga yoki tekis tomga bir necha qator panellar '
+          'o‘rnatilganda, oldingi qator orqadagi qatorga soya solmasligi kerak. Eng uzun soya '
+          'yilning eng qisqa kuni — 21-dekabrda tushadi. Muhandislik standartlariga ko‘ra, '
+          '21-dekabr soat 09:00 dan 15:00 gacha (quyoshning asosiy ish soatlarida) qatorlar '
+          'bir-biriga umuman soya solmasligi kerak.',
+  'formulas': ['torlararo soya masofasi 𝛽opt = 0',
+               'h = L · sin β — qatorning vertikal balandligi (m']},
+ {'chapter': '4-dars. Panel joylashuvi: qiyalik burchagi, azimut va soya hisobi (13-sahifa)',
+  'pages': (13, 13),
+  'text': '21-dekabr quyosh nuri (burchak α) L β h = L·sinβ 2-qator Qator qadami d = L·cosβ + '
+          'h/tanα Soya uzunligi = h / tanα 4.1-rasm. Qiya o‘rnatilgan quyosh panellari qatorlari '
+          'orasidagi soyasiz masofa (d) sxemasi. 4.3. Soyaning halokatli ta’siri va oldini olish '
+          'Ko‘pchilik «10 ta paneldan bittasining 10 foiziga soya tushsa, quvvat ham 10 foiz '
+          'kamayadi» deb o‘ylaydi. Bu katta xato! Panellar ketma-ket (string) ulangani uchun bitta '
+          'soyaga tushgan element butun zanjir tokini bo‘g‘ib qo‘yadi — xuddi bog‘ shlangini bir '
+          'joydan bosib qo‘ygandek! Natijada bitta daraxt yoki mo‘ri soyasi butun string quvvatini '
+          '30–60 % ga tushirib yuborishi va soyali yacheykani qizdirib (hot-spot) shikastlashi '
+          'mumkin. O‘zbekiston shahri Kenglik φ (°) Optimal βopt (°) Amaliy montaj tavsiyasi '
+          'Termiz (Surxondaryo) 37,2° 35,6° (amaliy 30– 33°) Yozgi yuklama ko‘p bo‘lsa 25– 30° '
+          'Buxoro / Samarqand 39,7° 37,0° (amaliy 30– 35°) Janub (180°), changga qarshi ≥ 20° '
+          'Toshkent / Farg‘ona 41,3° 38,0° (amaliy 33– 35°) Global Solar Atlas bo‘yicha 33° '
+          'optimal Nukus (Qoraqalpog‘iston) 42,5° 38,6° (amaliy 35– 38°) Kuchli shamol yuklamasini '
+          'hisobga olish shart 4.1-amaliy masala. Tekis tomda 2 qator panel orasidagi masofani '
+          'hisoblash Sharti: Toshkentdagi tekis tomga uzunligi L = 2,28 m bo‘lgan panellar β = 30° '
+          'burchakda o‘rnatilmoqda. 21-dekabr soat 10:00 (va 14:00) da quyosh balandligi α = 20° '
+          '(tan 20° = 0,364; sin 30° = 0,50; cos 30° = 0,866). Qatorlararo minimal qadam d va sof '
+          'bo‘sh oraliqni toping. Yechish: 1. Panelning vertikal balandligi: h = 2,28 · sin 30° = '
+          '2,28 · 0,50 = 1,14 m. 2. Panelning gorizontal proyeksiyasi: L · cos 30° = 2,28 · 0,866 '
+          '= 1,97 m. 3. Soya uzunligi (sof bo‘sh oraliq): h / tan 20° = 1,14 / 0,364 = 3,13 m. 4. '
+          'Qatorlararo umumiy qadam: d = 1,97 + 3,13 = 5,10 m. Amaliy maslahat: Agar tom kichik '
+          'bo‘lsa, qiyalikni 30° dan 15° ga tushirish orqali (yoki Sharq– G‘arb «chodir» '
+          'sxemasida) maydonga 40–50 % ko‘proq quvvat sig‘dirish mumkin!',
+  'formulas': ['tdagi tekis tomga uzunligi L = 2',
+               'da quyosh balandligi α = 20° (tan 20° = 0',
+               'sin 30° = 0',
+               'cos 30° = 0',
+               'lning vertikal balandligi: h = 2',
+               'sin 30° = 2']},
+ {'chapter': '4-dars. Panel joylashuvi: qiyalik burchagi, azimut va soya hisobi (14-sahifa)',
+  'pages': (14, 14),
+  'text': '4.2-amaliy masala. Toshkent uchun formula bo‘yicha βopt ni hisoblash Sharti: Toshkent '
+          'shahrining kengligi φ = 41,3°. 4.1-formula yordamida nazariy optimal burchakni toping '
+          'va nima uchun amalda ko‘pincha 30°–33° olinishini tushuntiring. Yechish: 1. βopt = '
+          '0,568 · 41,3 + 14,5 = 23,46 + 14,5 = 37,96° ≈ 38°. 2. Amaliy izoh: O‘zbekistonda yoz '
+          'oylarida quyosh juda baland va bulutsiz bo‘lgani hamda shamol yuklamasi + qatorlararo '
+          'soya masofasini tejash zarurati tufayli amalda 30°–33° tanlanadi (yillik energiya farqi '
+          '1 % dan kam, lekin yer/tom maydoni 15 % tejaladi). 4-dars bo‘yicha esda tuting '
+          'O‘zbekistonda panellar qat’iy janubga (180°) va odatda 30°–35° (tekis tomda 15°–20°) '
+          'qiyalikda o‘rnatiladi. Qatorlararo masofa 21-dekabr quyosh balandligi bo‘yicha d = '
+          'L·cosβ + h/tanα formulasidan topiladi. Kichik soya ham ketma-ket ulangan butun string '
+          'quvvatini keskin tushiradi — loyihalashda daraxt, mo‘ri va parapet soyasini albatta '
+          'tekshiring. O‘zini tekshirish savollari: 1. Nega qatorlararo masofa hisobida aynan '
+          '21-dekabr kuni tanlanadi? 2. Qiyalik burchagini 35° dan 15° ga kamaytirsak, qatorlararo '
+          'soya uzunligi qanday o‘zgaradi? 3. Nega panellarni 10° dan ham yassi (tekis) o‘rnatish '
+          'O‘zbekiston changli iqlimida tavsiya etilmaydi?',
+  'formulas': ['shkent shahrining kengligi φ = 41', 'shuntiring. Yechish: 1. βopt = 0']},
+ {'chapter': '5-dars. Invertorlar va FES tizimlari: On-Grid, Off-Grid, Gibrid va string hisobi '
+             '(15-sahifa)',
+  'pages': (15, 15),
+  'text': 'Invertorlar va FES tizimlari: On-Grid, Off-Grid, Gibrid va string hisobi Dars maqsadi: '
+          'Invertorning vazifasini (DC→AC va MPPT), FES ning uchta tizim turini farqlash hamda har '
+          'qanday invertor uchun stringdagi maksimal va minimal panellar sonini xatosiz hisoblash. '
+          '5.1. Invertor — quyosh stansiyasining «miyasi» Quyosh panellari doimiy tok (DC) ishlab '
+          'chiqaradi, uyimizdagi jihozlar va O‘zbekiston elektr tarmog‘i esa o‘zgaruvchan tokda '
+          '(AC, 220/380 V, 50 Hz) ishlaydi. Invertor — bu panellardan kelgan DC tokni toza '
+          'sinusoidali AC tokka aylantirib beruvchi bosh elektron qurilmadir. Zamonaviy '
+          'invertorlarning FIK 97–98,8 % ga yetadi va ular quyidagi 4 ta vazifani bir vaqtda '
+          'bajaradi: 1. DC → AC o‘zgartirish va tarmoq bilan sinxronlash (kuchlanish, chastota 50 '
+          'Hz va faza bo‘yicha). 2. MPPT (Maximum Power Point Tracking): Har soniyada panellarning '
+          'maksimal quvvat nuqtasini qidirib topish (ko‘p invertorlarda 2 dan 12 tagacha mustaqil '
+          'MPPT kirishi bo‘ladi). 3. Xavfsizlik va himoya: Tarmoqda elektr o‘chganda avariya '
+          'oldini olish uchun anti-islanding (tarmoqqa tok bermaslik), izolyatsiya nazorati va '
+          'ortiqcha kuchlanishdan himoya. 4. Monitoring: Wi-Fi / 4G orqali telefonda (FusionSolar, '
+          'Solarman, iSolarCloud) kunlik generatsiyani kuzatish. 5.2. FES tizimlarining uchta '
+          'asosiy turi Tizim turi Asosiy tarkibi Elektr o‘chganda nima bo‘ladi? Qayerda '
+          'qo‘llaniladi? On-Grid (Tarmoqqa ulangan) Panellar + Tarmoq invertori + Ikki tomonlama '
+          'hisoblagich Xavfsizlik uchun o‘chadi (akkumulyator yo‘q) Eng arzon va tez o‘zini '
+          'oqlaydigan — shahar uylari, zavodlar, «Quyoshli xonadon» Off-Grid (Avtonom) Panellar + '
+          'Avtonom invertor + Akkumulyatorlar Tarmoqqa umuman ulanmaydi, doim akkumulyatordan '
+          'ishlaydi Elektr liniyasi yetib bormagan cho‘l, ferma, dala hovli, baza Gibrid (Hybrid) '
+          'Panellar + Gibrid invertor + LiFePO4 BESS + Tarmoq 10–20 millisekundda avtomatik '
+          'akkumulyatorga o‘tadi (UPS kabi) Elektr tez-tez o‘chadigan hududlar, klinika, ofis va '
+          'zamonaviy uylar',
+  'formulas': []},
+ {'chapter': '5-dars. Invertorlar va FES tizimlari: On-Grid, Off-Grid, Gibrid va string hisobi '
+             '(16-sahifa)',
+  'pages': (16, 16),
+  'text': 'PV Stringlar DC (400–850 V) Gibrid Invertor MPPT + DC/AC + BMS ↔ BESS (48 V / HV) Bino '
+          'yuklamasi (AC) Ikki tomonlama hisoblagich ↔ HET tarmog‘i 5.1-rasm. Gibrid quyosh '
+          'fotoelektrik stansiyasining umumiy blok-sxemasi. 5.3. Stringdagi panellar soni va DC/AC '
+          'nisbati Panellarni ketma-ket ulaganda kuchlanish qo‘shiladi, tok esa o‘zgarmaydi — bu '
+          'zanjir string deyiladi. Kenjayev (12-mavzu) va PVsyst qoidalariga ko‘ra, string '
+          'loyihalashda 3 ta oltin qoidaga qat’iy amal qilinadi: 1. Maksimal panellar soni (Nmax): '
+          'Eng sovuq qishki tongda (−15 °C) stringning umumiy salt yurish kuchlanishi invertorning '
+          'ruxsat etilgan maksimal DC kuchlanishidan (Vmax_inv, masalan 1000 V yoki 1100 V) '
+          'oshmasligi shart! 2. DC/AC nisbati (Overloading): Panellar jami DC quvvati invertor AC '
+          'quvvatidan odatda 115–130 % (maksimal 150 %) katta olinadi, chunki panellar O‘zbekiston '
+          'issig‘ida kamdan-kam hollarda 100 % STC quvvatiga chiqadi. 3. MPPT muvozanati: Bitta '
+          'MPPT kirishiga parallel ulanadigan stringlarda panellar soni bir xil va bir xil '
+          'qiyalikda bo‘lishi shart (farq 5 % dan oshmasligi kerak). 5.1-formula. Stringdagi '
+          'maksimal va minimal panellar soni 𝑁max = ⌊ 𝑉max_inv 𝑉𝑜𝑐( 𝑇min ) ⌋ 𝑁min = ⌈𝑉MPPT_min '
+          '𝑉𝑚𝑝( 𝑇max ) ⌉ bu yerda: Vmax_inv — invertorning maksimal DC kirish kuchlanishi (V); '
+          'Voc(Tmin) — qishki sovuqdagi bitta panel kuchlanishi (V); VMPPT_min — invertor MPPT '
+          'quyi chegarasi (V); Vmp(Tmax) — yozgi issiqdagi (+65 °C) ishchi kuchlanish (V). '
+          '5.1-amaliy masala. 50 kW invertor uchun stringdagi maksimal panellar soni Sharti: 50 kW '
+          'uch fazali invertorning Vmax_inv = 1100 V, MPPT diapazoni 200–1000 V. 2-darsdagi 550 Wp '
+          'panel ishlatilmoqda: qishda (−15 °C) Voc = 55,41 V; yozda (+65 °C) Vmp = 37,1 V. Bitta '
+          'stringga nechta panel ulash mumkin? Yechish: 1. Maksimal soni (pastga yaxlitlanadi): '
+          'Nmax = ⌊1100 / 55,41⌋ = ⌊19,85⌋ = 19 ta panel. 2. Minimal soni (yuqoriga yaxlitlanadi): '
+          'Nmin = ⌈200 / 37,1⌉ = ⌈5,39⌉ = 6 ta panel. 3. Optimal ish nuqtasi (invertorning nominal '
+          '600–650 V kuchlanishi atrofida): 650 / 41,8 ≈ 15–16 ta panel har bir stringda!',
+  'formulas': ['fazali invertorning Vmax_inv = 1100 V',
+               'ilmoqda: qishda (−15 °C) Voc = 55',
+               'V; yozda (+65 °C) Vmp = 37',
+               'pastga yaxlitlanadi): Nmax = ⌊1100 / 55',
+               'yuqoriga yaxlitlanadi): Nmin = ⌈200 / 37']},
+ {'chapter': '5-dars. Invertorlar va FES tizimlari: On-Grid, Off-Grid, Gibrid va string hisobi '
+             '(17-sahifa)',
+  'pages': (17, 17),
+  'text': '5.2-amaliy masala. 20 kW invertor uchun DC/AC nisbatini tekshirish Sharti: 20 kW uch '
+          'fazali invertorga 42 ta 585 Wp panel (2 ta MPPT × 21 ta? Yo‘q — 14 tadan 3 ta string!) '
+          'ulandi. DC/AC nisbatini toping. Yechish: 1. Jami DC quvvat: 42 · 585 W = 24 570 W = '
+          '24,57 kWp. 2. DC/AC nisbati: 24,57 / 20,0 = 1,23 (123 %) — me’yoriy 120–130 % ichida, '
+          'juda optimal! 5-dars bo‘yicha esda tuting On-Grid — eng tejamkor, Off-Grid — tarmoqsiz '
+          'joylar uchun, Gibrid — elektr uzilishlaridan himoyalangan universal tizim. Stringdagi '
+          'Nmax doim qishki sovuq (Tmin) bo‘yicha, Nmin esa yozgi issiq (Tmax) bo‘yicha '
+          'hisoblanadi. O‘zbekistonda maqbul DC/AC nisbati 120–130 % ni tashkil etadi; bitta MPPT '
+          'dagi parallel stringlar bir xil bo‘lishi shart. O‘zini tekshirish savollari: 1. Nega '
+          'On-Grid invertor tarmoqda elektr o‘chganda avtomatik to‘xtaydi? 2. Agar string '
+          'kuchlanishi qishda invertorning Vmax_inv chegarasidan oshsa nima sodir bo‘ladi? 3. '
+          'Bitta MPPT kirishiga 10 ta panelli va 14 ta panelli ikki stringni parallel ulash '
+          'mumkinmi?',
+  'formulas': ['Jami DC quvvat: 42 · 585 W = 24 570 W = 24']},
+ {'chapter': '6-dars. Akkumulyatorlar va BESS (energiya saqlash tizimlari) asoslari (18-sahifa)',
+  'pages': (18, 18),
+  'text': 'Akkumulyatorlar va BESS (energiya saqlash tizimlari) asoslari Dars maqsadi: GEL/AGM va '
+          'LiFePO4 akkumulyatorlari farqini, DOD, C-rate, BMS va 4S arxitekturasini tushunish '
+          'hamda xonadon yoki sanoat obyekti uchun zarur akkumulyator sig‘imini hisoblash. 6.1. '
+          'Nega akkumulyator (BESS) kerak? Quyosh faqat kunduzi (soat 08:00–17:00) elektr beradi, '
+          'uylarda va korxonalarda esa asosiy iste’mol ko‘pincha kechqurun (soat 18:00–23:00) yuz '
+          'beradi. BESS (Battery Energy Storage System) kunduzi ishlab chiqarilgan ortiqcha '
+          'elektrni kimyoviy energiya shaklida saqlab, kechasi yoki elektr o‘chgan paytda qayta '
+          'beradi. Bundan tashqari, O‘zbekistonda O‘RQ-1014 qonuniga ko‘ra, quyosh stansiyasining '
+          'kamida 25 % quvvatiga teng BESS o‘rnatgan korxonalarga 10 yilgacha mol-mulk va yer '
+          'solig‘idan imtiyoz beriladi! 6.2. GEL/AGM va LiFePO4 (LFP) taqqoslovi Z. T. Kenjayev '
+          '(11-mavzu: Akkumulyatorlar, BESS, 2026) va A. I. Anarbayev (2015) qo‘llanmalaridan '
+          'ko‘rinadiki, bugungi kunda eski qo‘rg‘oshin-kislotali (AGM/GEL) batareyalardan '
+          'zamonaviy litiy-temir-fosfat (LiFePO4 / LFP) batareyalariga to‘liq o‘tilmoqda: '
+          '6.1-rasm. AGM, GEL va LiFePO4 akkumulyatorlarining xizmat sikllari va ruxsat etilgan '
+          'razryad chuqurligi (DOD). Parametr GEL / AGM (qo‘rg‘oshinli) LiFePO4 (LFP — zamonaviy '
+          'BESS) Xizmat sikllari soni 500 – 1 200 sikl (2–4 yil) 5 000 – 6 500+ sikl (10–15 yil)',
+  'formulas': []},
+ {'chapter': '6-dars. Akkumulyatorlar va BESS (energiya saqlash tizimlari) asoslari (19-sahifa)',
+  'pages': (19, 19),
+  'text': 'Parametr GEL / AGM (qo‘rg‘oshinli) LiFePO4 (LFP — zamonaviy BESS) Razryad chuqurligi '
+          '(DOD) 50–60 % (chuqur tushsa tez buziladi) 80–90 % (foydali sig‘imi ancha katta) '
+          'Zaryad-razryad FIK (η) 80–85 % 95 % Zaryad tezligi (C- rate) Sekin (0,1C–0,2C; 6–10 '
+          'soat) Tez (0,5C–1C; 1–2 soatda to‘ladi) Boshqaruv va xavfsizlik BMS yo‘q, balanslash '
+          'qiyin Ichki BMS (CAN/RS485), yong‘inga eng chidamli litiy turi 6.3. Asosiy atamalar: '
+          'DOD, C-rate, LV vs HV va 4S arxitektura DOD (Depth of Discharge): Akkumulyator '
+          'zaryadining necha foizini xavfsiz ishlatish mumkinligi (LiFePO4 uchun 80–90 %). C-rate '
+          '(zaryad/razryad tezligi): 100 Ah batareya uchun 0,5C = 50 A (2 soatda '
+          'to‘ladi/bo‘shaydi), 1C = 100 A (1 soatda). Past kuchlanishli (LV — 48 V / 51,2 V) va '
+          'Yuqori kuchlanishli (HV — 160–800 V): Uy-joy gibrid tizimlarida (5–15 kW) odatda '
+          'xavfsiz 48 V (51,2 V) LiFePO4 modullari ishlatiladi. Sanoat va konteynerli BESS (100 '
+          'kWh – 10 MWh) tizimlarida esa kabel kesimini va issiqlik yo‘qotishini kamaytirish uchun '
+          'HV (yuqori kuchlanishli) stoykalar va 4S arxitektura (BMU/BCU → PCS → EMSU → EMS/Cloud) '
+          'qo‘llaniladi. 6.4. Akkumulyator sig‘imi va himoya avtomatini hisoblash 6.1-formula. '
+          'Kerakli akkumulyator sig‘imi (Ah va kVt·soat) va LV avtomat toki 𝐶kerakli = 𝐸tungi 𝑈· '
+          'DOD · 𝜂 𝐼avt = 1,25 · 𝑃max 𝑈 bu yerda: Etungi — akkumulyatordan talab qilinadigan '
+          'energiya (W·soat); U — tizim kuchlanishi (masalan, 48 V yoki 51,2 V); DOD — razryad '
+          'chuqurligi (0,80–0,90); η — invertor va batareya umumiy FIK (0,90–0,95); Iavt — DC '
+          'himoya avtomati nominal toki (A). LiFePO4 sozlashda muhim amaliy qoida (Kenjayev, '
+          '11-mavzu) Deye, Auxsol va boshqa gibrid invertorlarni LiFePO4 batareyaga ulaganda '
+          'albatta BMS aloqa kabelini (CAN/RS485) ulang va eski qo‘rg‘oshin batareyalariga xos '
+          'bo‘lgan Float Charge / Equalization rejimlarini o‘chirib qo‘ying — aks holda litiy '
+          'yacheykalarining xizmat muddati qisqaradi. 6.1-amaliy masala. Xonadon uchun LiFePO4 '
+          'BESS sig‘imini hisoblash',
+  'formulas': ['C = 50 A (2 soatda to‘ladi/bo‘shaydi',
+               'C = 100 A (1 soatda). Past kuchlanishli (LV — 48',
+               'va LV avtomat toki 𝐶kerakli = 𝐸tungi 𝑈· DOD · 𝜂 𝐼avt = 1']},
+ {'chapter': '6-dars. Akkumulyatorlar va BESS (energiya saqlash tizimlari) asoslari (20-sahifa)',
+  'pages': (20, 20),
+  'text': 'Sharti: Xonadon tungi vaqtda (18:00–07:00) Etungi = 12 kVt·soat (12 000 W·soat) elektr '
+          'energiyasi sarflaydi. Tizim kuchlanishi U = 51,2 V (LiFePO4, DOD = 0,85, umumiy η = '
+          '0,92). Kerakli batareya sig‘imini (Ah va kVt·soat) hamda standart 5,12 kVt·soat (100 '
+          'Ah) modullar sonini toping. Yechish: 1. Amper-soat sig‘imi (6.1-formula): C = 12 000 / '
+          '(51,2 · 0,85 · 0,92) = 12 000 / 40,04 ≈ 300 Ah. 2. Nominal energiya sig‘imi: 300 Ah · '
+          '51,2 V = 15 360 W·soat = 15,36 kVt·soat. 3. Standart 5,12 kVt·soat (100 Ah) modullar '
+          'soni: 300 / 100 = 3 ta modul (parallel ulanadi). 6.2-amaliy masala. 48 V tizimda DC '
+          'avtomat va kabel tokini aniqlash Sharti: 5 kW quvvatli gibrid invertor 48 V '
+          'akkumulyator bankiga ulangan. Maksimal razryad tokini va DC avtomat nominalini '
+          'hisoblang. Yechish: 1. Maksimal ishchi tok: Imax = 5 000 W / 48 V = 104,2 A. 2. Himoya '
+          'avtomati (1,25 zaxira koeffitsiyenti bilan): Iavt = 1,25 · 104,2 = 130,2 A → standart '
+          '125 A yoki 160 A DC MCCB tanlanadi (kabel kesimi kamida 35 mm² mis!). 6-dars bo‘yicha '
+          'esda tuting LiFePO4 batareyasi 6000+ sikl, 80–90 % DOD, 95 % FIK va BMS himoyasi bilan '
+          'GEL/AGM dan har tomonlama ustun. Akkumulyator sig‘imi C = E / (U · DOD · η) '
+          'formulasidan, DC avtomat esa 1,25 · Imax qoidasidan topiladi. 48 V tizimlarda tok juda '
+          'katta (100–200 A) bo‘lgani uchun qalin mis kabellar va sifatli DC MCCB avtomat shart. '
+          'O‘zini tekshirish savollari: 1. 10 kVt·soat nominal LiFePO4 (DOD 85 %) va 10 kVt·soat '
+          'GEL (DOD 50 %) batareyalardan qancha real energiya olish mumkin? 2. Nega yirik (MW '
+          'darajadagi) BESS tizimlari 48 V emas, balki 800–1500 V (HV) kuchlanishda quriladi? 3. '
+          'BMS (Battery Management System) batareyani qaysi xavflardan himoya qiladi?',
+  'formulas': ['rflaydi. Tizim kuchlanishi U = 51',
+               'DOD = 0',
+               'umumiy η = 0',
+               'oat sig‘imi (6.1-formula): C = 12 000 / (51',
+               'V = 15 360 W·soat = 15',
+               'Maksimal ishchi tok: Imax = 5 000 W / 48 V = 104']},
+ {'chapter': '7-dars. Kabellar, elektr himoyasi va yerga ulash (PUE va IEC 60364-7-712) '
+             '(21-sahifa)',
+  'pages': (21, 21),
+  'text': 'Kabellar, elektr himoyasi va yerga ulash (PUE va IEC 60364-7-712) Dars maqsadi: Quyosh '
+          'kabellarini (DC va AC) kuchlanish tushishi bo‘yicha hisoblash, gPV saqlagich, DC/AC '
+          'avtomat va SPD chaqmoqdan himoyani to‘g‘ri tanlash hamda PUE talabi bo‘yicha yerga '
+          'ulash (R ≤ 4 Ω) qoidasini bilish. 7.1. Quyosh kabeli (PV1-F / H1Z2Z2-K) va kuchlanish '
+          'tushishi Quyosh panellaridan invertorgacha tortiladigan doimiy tok (DC) liniyasida '
+          'oddiy maishiy sim ishlatish qat’iyan man etiladi! Faqat maxsus IEC 62930 / EN 50618 '
+          'standartidagi ikki qavatli izolyatsiyali, ultrabinafsha nurlarga (UV), −40 °C dan +90 '
+          '°C haroratga va 1500 V DC ga chidamli qalaylangan mis quyosh kabeli (4 mm² yoki 6 mm²) '
+          'ishlatiladi. Kabel kesimini tanlashda ikkita shart tekshiriladi: (1) ruxsat etilgan '
+          'qizish toki va (2) kuchlanish tushishi (ΔU). O‘zbekiston PUE va IEC 60364-7-712 '
+          'talablariga ko‘ra, kuchlanish yo‘qotishi DC qismda ≤ 2 % (eng yaxshisi ≤ 1 %), AC '
+          'qismda ≤ 3 % va jami tizimda ≤ 5 % dan oshmasligi shart. 7.1-formula. DC kabelda '
+          'kuchlanish tushishi (ΔU) va minimal kesim (S) Δ 𝑈= 2 · 𝐿· 𝐼· 𝜌 𝑆 Δ 𝑈% = Δ 𝑈 𝑈DC · 100 % '
+          '𝑆≥2 · 𝐿· 𝐼· 𝜌 Δ 𝑈rux bu yerda: L — paneldan invertorgacha bir tomonlama masofa (m; «2» '
+          'koeffitsiyenti plyus va minus simlarni hisobga oladi); I — string ishchi toki Imp (A); '
+          'ρ — misning solishtirma qarshiligi (60 °C ishchi haroratda ρCu ≈ 0,020 Ω·mm²/m); S — '
+          'kabel kesimi (mm²). 7.2. DC va AC himoya apparatlari (Nima qayerda turadi?) Doimiy tok '
+          '(DC) o‘zgaruvchan tokdan (AC) farqli ravishda nol nuqtadan o‘tmaydi, shuning uchun DC '
+          'zanjirda elektr yoyi (duga) o‘chmay yonib turadi va yong‘in chiqaradi! Shuning uchun DC '
+          'tomonda hech qachon oddiy AC avtomat ishlatib bo‘lmaydi — faqat maxsus yoy o‘chiruvchi '
+          'kamerali DC uzgich va gPV saqlagich qo‘yiladi. PV String + / − (DC) DC Himoya Qutisi '
+          'gPV + DC Uzgich + DC SPD (Type II) Invertor DC → AC AC Himoya Qutisi AC Avtomat + RCD + '
+          'AC SPD Tarmoq Umumiy yerga ulash shinasiga (PE, R ≤ 4 Ω) 7.1-rasm. FES ning DC va AC '
+          'elektr himoyasi hamda yerga ulash sxemasi. Himoya qurilmasi Standart / Me’yor Tanlash '
+          'qoidasi (Kenjayev & IEC) gPV saqlagich IEC 60269-6 1,5 · Isc ≤ In ≤ Imax_fuse (odatda '
+          '20 A yoki 25 A, 1000/1500 V DC)',
+  'formulas': []},
+ {'chapter': '7-dars. Kabellar, elektr himoyasi va yerga ulash (PUE va IEC 60364-7-712) '
+             '(22-sahifa)',
+  'pages': (22, 22),
+  'text': 'Himoya qurilmasi Standart / Me’yor Tanlash qoidasi (Kenjayev & IEC) DC SPD (chaqmoq) '
+          'IEC 61643-31 Uc ≥ 1,15 · Voc(Tmin) (masalan, 1000 V yoki 1200 V DC, Type II) AC avtomat '
+          '(MCB/MCCB) IEC 60947-2 In = 1,25 · Imax_AC (3-fazali invertor chiqishi uchun) Yerga '
+          'ulash (PE) PUE / IEC 60364-5-54 Yerga ulash qarshiligi R ≤ 4 Ω; panellar ramasi va '
+          'metall konstruksiya 6–16 mm² PE sim bilan ulanadi 7.1-amaliy masala. DC quyosh kabelida '
+          'kuchlanish tushishini tekshirish Sharti: 15 ta 550 Wp paneldan iborat string (UDC = 15 '
+          '· 41,8 = 627 V, Imp = 13,16 A) invertordan L = 45 m uzoqlikda joylashgan. Kesimi S = 4 '
+          'mm² mis quyosh kabeli (ρ = 0,020 Ω·mm²/m) tanlangan. Kuchlanish tushishi ΔU % me’yorga '
+          '(≤ 2 %) mos keladimi? Yechish: 1. Kuchlanish tushishi (Volt): ΔU = (2 · 45 · 13,16 · '
+          '0,020) / 4 = 23,69 / 4 = 5,92 V. 2. Foizda yo‘qotish: ΔU % = (5,92 / 627) · 100 % = '
+          '0,94 %. Javob: 0,94 % < 2 % — 4 mm² kabel to‘liq mos keladi va energiya yo‘qotishi '
+          'minimal (1 % dan kam)! 7.2-amaliy masala. gPV saqlagich va DC SPD ni tanlash Sharti: '
+          'Stringda 16 ta panel bor: Isc = 13,8 A, Imax_fuse = 25 A, qishki Voc(−15 °C) = 16 · '
+          '55,41 = 886,6 V. Mos keladigan gPV saqlagich va DC SPD kuchlanishini tanlang. Yechish: '
+          '1. gPV saqlagich toki: 1,5 · 13,8 = 20,7 A; chegara ≤ 25 A → standart 25 A / 1000 V DC '
+          '(gPV) tanlanadi. 2. DC SPD kuchlanishi: Uc ≥ 1,15 · 886,6 = 1 019,6 V → 1000 V SPD '
+          'yetmaydi, 1100 V yoki 1200 V DC Type II SPD tanlanadi! 7-dars bo‘yicha esda tuting DC '
+          'qismda faqat UV ga chidamli quyosh kabeli (4–6 mm²), gPV saqlagich va DC uzgich '
+          'ishlatiladi; kuchlanish tushishi DC ≤ 2 %, AC ≤ 3 %. DC SPD kuchlanishi qishki maksimal '
+          'kuchlanishdan kamida 1,15 marta katta bo‘lishi shart. Barcha panellar ramasi, metall '
+          'konstruksiya, invertor va SPD yerga ulash konturiga (R ≤ 4 Ω) ulanishi majburiy. O‘zini '
+          'tekshirish savollari: 1. Nega quyosh stansiyasining DC qismiga oddiy maishiy AC avtomat '
+          'qo‘yish yong‘inga olib keladi? 2. 7.1-masalada masofa 45 m o‘rniga 120 m bo‘lsa, 4 mm² '
+          'kabel yetadimi yoki 6 mm² ga o‘tish kerakmi? 3. PUE bo‘yicha FES yerga ulash qarshiligi '
+          'necha Omdan oshmasligi kerak?',
+  'formulas': ['at (MCB/MCCB) IEC 60947-2 In = 1',
+               'paneldan iborat string (UDC = 15 · 41',
+               'Imp = 13',
+               'mis quyosh kabeli (ρ = 0',
+               'chlanish tushishi (Volt): ΔU = (2 · 45 · 13',
+               'V. 2. Foizda yo‘qotish: ΔU % = (5']},
+ {'chapter': '8-dars. O‘zbekistonda FES qonunchiligi, tariflar, soliq imtiyozlari va tarmoqqa '
+             'ulash (23-sahifa)',
+  'pages': (23, 23),
+  'text': 'O‘zbekistonda FES qonunchiligi, tariflar, soliq imtiyozlari va tarmoqqa ulash Dars '
+          'maqsadi: O‘zbekistonda quyosh stansiyalarini tartibga soluvchi bosh hujjatlar (PQ-57, '
+          'O‘RQ-1014, VMQ-243, VMQ-247, VMQ-610/555), «Quyoshli xonadon» dasturi, yuridik shaxslar '
+          'sotish narxi, soliq imtiyozlari va tarmoqqa ulash chegaralarini aniq bilish. 8.1. '
+          '«Quyoshli xonadon» va elektr energiyasini tarmoqqa sotish qoidalari O‘zbekiston '
+          'Prezidentining PQ-57 (16.02.2023) qarori va Vazirlar Mahkamasining VMQ-247 (14.06.2023) '
+          'qarori bilan aholi va tadbirkorlar uchun quyosh energiyasidan foydalanishning kuchli '
+          'iqtisodiy mexanizmi yaratildi (Kenjayev 1–3 va 13-mavzular, 2026-yilgi yangilanishlar '
+          'bilan): Jismoniy shaxslar («Quyoshli xonadon»): Xonadon o‘z ehtiyojidan ortiqcha ishlab '
+          'chiqarib, umumiy tarmoqqa (HET) uzatgan har 1 kVt·soat elektr energiyasi uchun davlat '
+          'byudjetidan 1 000 so‘m miqdorida subsidiya to‘lanadi (Soliq mobil ilovasi orqali karta '
+          'hisobiga o‘tkaziladi va daromad solig‘idan ozod). Yuridik shaxslar (korxona va '
+          'tadbirkorlar): O‘z ehtiyojidan ortiqcha elektrni tarmoqqa sotganda II tarif guruhi '
+          'narxining 80 foizi miqdorida haq oladi. VMQ-243 (01.06.2026) bo‘yicha II guruh tarifi 1 '
+          '100 so‘m/kVt·soat bo‘lgani uchun, sotish narxi 880 so‘m/kVt·soat ni tashkil etadi '
+          '(shartnoma muddati kamida 10 yil). Amaldagi elektr tariflari (VMQ-243, 01.06.2026): '
+          'Yuridik shaxslar (I, II, IV guruhlar) — 1 100 so‘m/kVt·soat; aholi (III guruh) oylik '
+          'iste’mol hajmiga qarab tabaqalashtirilgan: 650 / 900 / 1 100 / 1 600 / 1 900 / 2 200 '
+          'so‘m/kVt·soat. 8.2. Soliq imtiyozlari (O‘RQ-1014 qonuni) O‘RQ-1014 qonuniga muvofiq, '
+          'qayta tiklanuvchi energiya manbalari (jumladan FES) o‘rnatgan yuridik shaxslar '
+          'tarmoqdan uzilmagan holda ham quyidagi soliq imtiyozlaridan foydalanadilar: 3 yil '
+          'muddatga mol-mulk solig‘i va yer solig‘idan ozod etish (100 kW gacha bo‘lgan qurilmalar '
+          'uchun — qurilma o‘rnatilgan qismiga); 10 yil muddatga mol-mulk va yer solig‘idan ozod '
+          'etish — agar o‘rnatilgan quyosh stansiyasi quvvatining kamida 25 foiziga teng energiya '
+          'saqlash tizimi (BESS) bilan birga o‘rnatilsa! 8.3. Tarmoqqa ulash kuchlanish darajalari '
+          'va transformator chegarasi VMQ-610 (22.07.2019), VMQ-555 (31.08.2021) va PQ-57 '
+          'hujjatlariga ko‘ra, quyosh stansiyasining quvvatiga qarab u qaysi kuchlanish tarmog‘iga '
+          'ulanishi va qanday ruxsatnoma talab qilinishi aniq belgilangan:',
+  'formulas': []},
+ {'chapter': '8-dars. O‘zbekistonda FES qonunchiligi, tariflar, soliq imtiyozlari va tarmoqqa '
+             'ulash (24-sahifa)',
+  'pages': (24, 24),
+  'text': 'FES quvvati Ulanish kuchlanishi Rasmiylashtirish va texnik talablar ≤ 10 kW 0,23 kV (1 '
+          'faza) Loyiha va «O‘zenergoinspeksiya» xulosasi talab etilmaydi (≤ 20 kW) 3 – 100 kW 0,4 '
+          'kV (3 faza) ≤ 20 kW — soddalashtirilgan; > 20 kW — loyiha, texnik shart va sinov '
+          'protokoli 20 – 2 000 kW 6 – 10 kV Transformator punkti (TP) orqali; ≥ 300 kW Energetika '
+          'vazirligi ro‘yxatiga kiradi 1 – 20 MW 35 kV To‘liq loyiha, podstansiya, dispetcherlik '
+          '(SCADA) va rele himoyasi 10 – 40 MW / ≥ 20 MW 110 kV / 220 kV Magistral elektr '
+          'tarmoqlari («O‘zbekiston MET» AJ) orqali ulanadi 8.1-formula. 6–10/0,4 kV '
+          'transformatorga ulash mumkin bo‘lgan maksimal FES quvvati 𝑃FES_max ≤𝑆tr · cos𝜑· 0,40 bu '
+          'yerda: Str — mahalla yoki korxona transformatorining nominal quvvati (kVA); cos φ — '
+          'quvvat koeffitsiyenti (odatda 0,90–0,95); 0,40 — tarmoq barqarorligi va kuchlanish '
+          'oshib ketmasligi uchun 40 % chegara. 8.1-amaliy masala. 630 kVA transformatorga '
+          'maksimal qancha FES ulash mumkin? Sharti: Mahalla transformatori quvvati Str = 630 kVA '
+          '(10/0,4 kV), cos φ = 0,92. Ushbu transformatorga 40 % qoida bo‘yicha jami qancha kW '
+          'quyosh stansiyalari ulanishi mumkin? Yechish: 1. 8.1-formuladan: PFES_max = 630 · 0,92 '
+          '· 0,40 = 231,8 kW. Amaliy ma’nosi: Agar mahallada allaqachon 230 kW FES ulangan bo‘lsa, '
+          'tarmoqda kuchlanish 253 V dan oshib invertorlar o‘chib qolmasligi uchun yangi katta FES '
+          'ni 0,4 kV ga emas, alohida liniya yoki 10 kV ga ulash talab etiladi. 8.2-amaliy masala. '
+          '«Quyoshli xonadon» dasturida yillik daromad va tejam Sharti: 5 kWp FES yiliga 7 700 '
+          'kVt·soat elektr beradi. Shundan 4 500 kVt·soat uyning o‘zida iste’mol qilindi (o‘rtacha '
+          'tejash tarifi 900 so‘m), qolgan 3 200 kVt·soat esa tarmoqqa sotildi (1 000 '
+          'so‘m/kVt·soat). Yillik umumiy iqtisodiy foydani hisoblang. Yechish: 1. O‘z iste’molidan '
+          'tejam: 4 500 · 900 = 4 050 000 so‘m. 2. Tarmoqqa sotishdan subsidiya: 3 200 · 1 000 = 3 '
+          '200 000 so‘m (soliqsiz!).',
+  'formulas': ['a transformatori quvvati Str = 630 kVA (10/0',
+               'cos φ = 0',
+               'formuladan: PFES_max = 630 · 0',
+               'iya: 3 200 · 1 000 = 3 200 000 so‘m (soliqsiz!']},
+ {'chapter': '8-dars. O‘zbekistonda FES qonunchiligi, tariflar, soliq imtiyozlari va tarmoqqa '
+             'ulash (25-sahifa)',
+  'pages': (25, 25),
+  'text': '3. Jami yillik foyda: 4 050 000 + 3 200 000 = 7 250 000 so‘m/yil. 8-dars bo‘yicha esda '
+          'tuting «Quyoshli xonadon» (VMQ-247) — 1 000 so‘m/kVt·soat (soliqsiz); yuridik shaxslar '
+          'sotish narxi — 880 so‘m/kVt·soat (80 % × 1 100 so‘m). O‘RQ-1014 bo‘yicha 25 %+ BESS '
+          'bilan o‘rnatilgan FES 10 yillik mol-mulk va yer solig‘i imtiyozini beradi. 20 kW gacha '
+          'FES soddalashtirilgan tartibda ulanadi; 6–10/0,4 kV transformatorga jami yuklamaning 40 '
+          '% igacha FES ulanadi. O‘zini tekshirish savollari: 1. Aholi va yuridik shaxslarning '
+          'ortiqcha elektrni tarmoqqa sotish narxida qanday farq bor? 2. 10 yillik soliq '
+          'imtiyozini olish uchun 100 kW FES yoniga kamida qancha quvvatli BESS o‘rnatish kerak? '
+          '3. Nega bitta transformatorga cheksiz ko‘p quyosh stansiyasi ulab bo‘lmaydi?',
+  'formulas': []},
+ {'chapter': '9-dars. FES loyihalash, PVsyst, PR koeffitsiyenti va iqtisodiy baholash (LCOE) '
+             '(26-sahifa)',
+  'pages': (26, 26),
+  'text': 'FES loyihalash, PVsyst, PR koeffitsiyenti va iqtisodiy baholash (LCOE) Dars maqsadi: '
+          'FES loyihalashning 5 ta amaliy bosqichini, PVsyst dasturining asosiy natijalarini (PR, '
+          'P50/P75/P90), yo‘qotishlar balansini hamda LCOE va o‘zini oqlash muddatini (SPB) '
+          'hisoblashni o‘rganish. 9.1. FES loyihalashning 5 ta izchil bosqichi Z. T. Kenjayev '
+          '(12-mavzu) va PVsyst 8 qo‘llanmasiga ko‘ra, sifatli quyosh stansiyasi loyihasi quyidagi '
+          '5 qadamda tayyorlanadi: 1. Obyektni o‘rganish (Site Survey): Elektr iste’molining 12 '
+          'oylik grafigini olish, tom/yer maydonini o‘lchash, tom mustahkamligini (ShNQ 2.01.07), '
+          'soya manbalarini va ulanish nuqtasini (TP/shchit) tekshirish. 2. Dastlabki quvvat va '
+          'uskuna tanlash: Panel turi (masalan, 585 Wp TOPCon), invertor quvvati (DC/AC 120–130 '
+          '%), stringlar soni va zarur bo‘lsa BESS hajmini aniqlash. 3. Kompyuter simulyatsiyasi '
+          '(PVsyst / PV*SOL / Global Solar Atlas): Hududning ko‘p yillik meteorologik ma’lumotlari '
+          '(Solargis / Meteonorm / NASA POWER), 3D soya modeli va barcha yo‘qotishlarni (harorat, '
+          'kabel, invertor, changlanish) hisobga olib yillik generatsiyani aniqlash. 4. Ishchi '
+          'loyiha va Texnik Topshiriq (TZ): Bir chiziqli elektr sxema (SLD), joylashuv chizmasi '
+          '(AutoCAD), kabellar va himoya jadvali, yerga ulash va chaqmoqdan himoya hisobi. 5. '
+          'Texnik-iqtisodiy asoslash (TEA): Umumiy investitsiya (CAPEX), yillik xizmat xarajati '
+          '(OPEX), o‘zini oqlash muddati (SPB) va 1 kVt·soat elektr tannarxini (LCOE) hisoblash. '
+          '9.2. Unumdorlik koeffitsiyenti (PR) va P50 / P75 / P90 Stansiyaning qanchalik sifatli '
+          'loyihalanganini va ishlayotganini baholaydigan eng asosiy xalqaro ko‘rsatkich — '
+          'Performance Ratio (PR) (O‘z DSt/IEC 62446-1 va ShNQ 2.04.15-23). PR — stansiyaning real '
+          'elektr ishlab chiqarishini ideal (yo‘qotishsiz) ishlab chiqarishga nisbatidir. '
+          '9.1-formula. Unumdorlik koeffitsiyenti (PR), LCOE va oddiy o‘zini oqlash (SPB) PR = 𝐸AC '
+          '𝑃nom · ( 𝐻POA / 1 ) · 100 % LCOE = CAPEX + ∑OPEX ∑𝐸AC SPB = CAPE 𝐹yil bu yerda: EAC — '
+          'hisoblagich o‘lchagan real elektr energiyasi (kVt·soat); Pnom — stansiya nominal '
+          'quvvati (kWp); HPOA — panel tekisligiga tushgan nurlanish energiyasi (kVt·soat/m²; 1 '
+          'kW/m² standartga bo‘linadi); Fyil — yillik sof iqtisodiy foyda (so‘m/yil). PR qiymati '
+          '(O‘zbekiston iqlimi) Baho Muhandislik xulosasi 80 – 85 % A’lo / Yaxshi Zamonaviy TOPCon '
+          '+ to‘g‘ri loyiha + muntazam yuvish',
+  'formulas': ['OPEX ∑𝐸AC SPB = CAPE 𝐹yil bu yerda: EAC — hisoblagich o‘lcha']},
+ {'chapter': '9-dars. FES loyihalash, PVsyst, PR koeffitsiyenti va iqtisodiy baholash (LCOE) '
+             '(27-sahifa)',
+  'pages': (27, 27),
+  'text': 'PR qiymati (O‘zbekiston iqlimi) Baho Muhandislik xulosasi 75 – 80 % Me’yoriy (Normal) '
+          'O‘zbekiston issiq va changli iqlimi uchun standart ko‘rsatkich 65 – 75 % Pasaygan '
+          'Changlanish, qisman soya yoki invertor cheklovi (clipping) bor < 65 % Nosozlik! Uzilgan '
+          'string, kuygan saqlagich, tarmoq kuchlanishi oshishi yoki jiddiy nuqson Bank kreditlari '
+          'va yirik investorlar uchun PVsyst hisobotida uchta ehtimollik ko‘rsatkichi beriladi: '
+          'P50 — o‘rtacha kutilayotgan yillik generatsiya (50 % ehtimol bilan bundan ko‘p); P75 ≈ '
+          '0,96 · P50 — konservativ prognoz; P90 ≈ 0,91 · P50 — eng noqulay ob-havo yilida ham 90 '
+          '% ishonch bilan kafolatlanadigan minimal generatsiya. 9.1-amaliy masala. 100 kWp '
+          'korxona FES ning PR ko‘rsatkichini tekshirish Sharti: 100 kWp quyosh stansiyasi 1 yil '
+          'davomida EAC = 156 000 kVt·soat elektr ishlab chiqardi. Shu yilda panel tekisligiga '
+          'tushgan jami quyosh nurlanishi HPOA = 1 950 kVt·soat/m² bo‘ldi. Stansiyaning PR '
+          'qiymatini hisoblab baho bering. Yechish: 1. Ideal (yo‘qotishsiz) ishlab chiqarish: 100 '
+          '· 1 950 = 195 000 kVt·soat. 2. PR = (156 000 / 195 000) · 100 % = 80,0 %. Xulosa: PR = '
+          '80,0 % — O‘zbekistonning issiq iqlimi uchun juda yaxshi ko‘rsatkich (stansiya sog‘lom '
+          'ishlamoqda). 9.2-amaliy masala. Korxona uchun 100 kWp On-Grid FES ning o‘zini oqlash '
+          'muddati Sharti: 100 kWp On-Grid FES ni «kalit topshirish» narxi CAPEX = 600 mln so‘m. '
+          'Stansiya yiliga 155 000 kVt·soat beradi va hammasi korxonaning kunduzgi iste’molida '
+          'sarflanadi (VMQ-243 II guruh tarifi 1 100 so‘m/kVt·soat). Yillik texnik xizmat OPEX = '
+          '10 mln so‘m. Oddiy o‘zini oqlash muddati (SPB) va 20 yillik taxminiy LCOE ni toping. '
+          'Yechish: 1. Yillik yalpi tejam: 155 000 · 1 100 = 170,5 mln so‘m/yil. 2. Yillik sof '
+          'foyda: Fyil = 170,5 − 10 = 160,5 mln so‘m/yil. 3. Oddiy o‘zini oqlash: SPB = 600 / '
+          '160,5 ≈ 3,74 yil (3 yil 9 oy!). 4. 20 yillik taxminiy LCOE (o‘rtacha 148 000 '
+          'kVt·soat/yil × 20 = 2,96 mln kVt·soat): LCOE = (600 mln + 20 · 10 mln) / 2 960 000 = '
+          '800 mln / 2,96 mln ≈ 270 so‘m/kVt·soat',
+  'formulas': ['Xulosa: PR = 80',
+               'yalpi tejam: 155 000 · 1 100 = 170',
+               'l. 2. Yillik sof foyda: Fyil = 170',
+               'Oddiy o‘zini oqlash: SPB = 600 / 160',
+               'ha 148 000 kVt·soat/yil × 20 = 2']},
+ {'chapter': '9-dars. FES loyihalash, PVsyst, PR koeffitsiyenti va iqtisodiy baholash (LCOE) '
+             '(28-sahifa)',
+  'pages': (28, 28),
+  'text': '(tarmoq tarifidan 4 barobar arzon!). 9-dars bo‘yicha esda tuting PR — stansiya '
+          'sifatining bosh mezoni: O‘zbekistonda 75–85 % normal/yaxshi, 65 % dan past bo‘lsa '
+          'nosozlik belgisi. P50 o‘rtacha prognoz, P90 (~0,91·P50) esa bank va investorlar uchun '
+          'ishonchli minimal prognozdir. O‘zbekiston korxonalari uchun On-Grid FES o‘rtacha '
+          '3,5–4,5 yilda o‘zini oqlaydi, 20 yillik LCOE esa tarmoq tarifidan 3–4 barobar arzon '
+          'chiqadi. O‘zini tekshirish savollari: 1. PR formulasida nima uchun GHI emas, balki HPOA '
+          'ishlatiladi? 2. Agar stansiyaning PR ko‘rsatkichi 1 yil ichida 81 % dan 62 % ga tushib '
+          'ketsa, birinchi nimani tekshirasiz? 3. CAPEX va OPEX tushunchalari nimani anglatadi?',
+  'formulas': []},
+ {'chapter': '10-dars. FES ni sinovdan o‘tkazish (IEC 62446-1), texnik xizmat (O&M) va xavfsizlik '
+             '(29-sahifa)',
+  'pages': (29, 29),
+  'text': 'FES ni sinovdan o‘tkazish (IEC 62446-1), texnik xizmat (O&M) va xavfsizlik Dars '
+          'maqsadi: Stansiyani ishga tushirishdan oldingi majburiy testlarni (O‘z DSt/IEC '
+          '62446-1), panellarni xavfsiz yuvish qoidalarini, termografiya va hot-spot aniqlashni '
+          'hamda invertor xatolarini bartaraf etishni o‘rganish. 10.1. Ishga tushirishdan oldingi '
+          'sinovlar (O‘z DSt/IEC 62446- 1:2021) Quyosh stansiyasi montaj qilib bo‘lingach, uni '
+          'shunchaki «yoqib qo‘yish» xavfli. O‘z DSt/IEC 62446-1:2021 va Kenjayev (13-mavzu) '
+          'talablariga ko‘ra, har bir FES ishga tushirishdan oldin 5 ta asosiy tekshiruvdan '
+          'o‘tkazilib, sinov protokoli tuzilishi shart: 1. Vizual tekshiruv: Panellarda yoriq '
+          'yo‘qligi, MC4 ulagichlarning zichligi (turli markadagi MC4 larni aralashtirmaslik!), '
+          'kabellar UV himoyasida ekani va ogohlantiruvchi belgilar mavjudligi. 2. Yerga ulash '
+          'qarshiligi (RPE): Maxsus o‘lchov asbobi bilan tekshiriladi — me’yor R ≤ 4 Ω. 3. '
+          'Qutblilik va salt yurish kuchlanishi (Voc): Har bir stringning plyus/minus qutbi '
+          'to‘g‘riligi va bir xil stringlar kuchlanishi o‘rtasidagi farq ≤ 5 % ekani tekshiriladi. '
+          '4. Izolyatsiya qarshiligi (Riso): Megohmmetr bilan DC kabellar izolyatsiyasi o‘lchanadi '
+          '— me’yor Riso > 1 MΩ (agar past bo‘lsa, kabel qirilgan yoki namlik kirgan!). 5. Ishchi '
+          'tok va termografiya (Teplovizor): Stansiya yoqilgach, tok qisqichi bilan har bir string '
+          'toki tekshiriladi va teplovizor orqali qiziyotgan nuqtalar (hot-spot, bo‘sh tortilgan '
+          'klemmalar) aniqlanadi. 10.2. Panellarni yuvish va muntazam texnik xizmat (O&M) '
+          'O‘zbekistonning quruq va changli iqlimida (ayniqsa bahor-yoz oylarida) yuvilmagan '
+          'panellar chang qatlami tufayli 10–25 % gacha energiya yo‘qotadi (Kenjayev, 14-mavzu). '
+          'Ammo panellarni noto‘g‘ri yuvish ularga mikro-yoriq tushiradi va shishasini '
+          'xiralashtiradi! Quyidagi 4 ta qat’iy qoidaga amal qiling: Yuvish parametri Ruxsat '
+          'etilgan me’yor Qoida buzilsa nima bo‘ladi? Yuvish vaqti va harorat Erta tong yoki '
+          'kechqurun; ΔT ≤ 10 °C Qizigan (+65 °C) panelga sovuq suv sepilsa termoshok bo‘lib oyna '
+          'darz ketadi! Suv sifati (pH) Yumshoq/toza suv, pH = 6,5 – 8,5 Qattiq sho‘r suv oynada '
+          'oq tuz qatlami qoldirib yorug‘likni to‘sadi Suv bosimi ≤ 0,7 MPa (7 bar) Kuchli Karcher '
+          'bosimi kremniy elementlarda ko‘rinmas mikro-yoriqlar hosil qiladi',
+  'formulas': ['pH = 6']},
+ {'chapter': '10-dars. FES ni sinovdan o‘tkazish (IEC 62446-1), texnik xizmat (O&M) va xavfsizlik '
+             '(30-sahifa)',
+  'pages': (30, 30),
+  'text': 'Yuvish parametri Ruxsat etilgan me’yor Qoida buzilsa nima bo‘ladi? Asbob-uskuna Yumshoq '
+          'neylon cho‘tka, rezina sidirgich Qattiq cho‘tka va abraziv kukun oynaning antirefleks '
+          'qoplamasini qirib tashlaydi 10.3. Ko‘p uchraydigan nosozliklar va yong‘in xavfsizligi '
+          'Amaliyotda (Kenjayev 14-mavzu) FES dagi uzilishlarning 80 % i uchta oddiy sababga borib '
+          'taqaladi: (1) Tarmoq kuchlanishi oshib ketishi (masalan, Deye 3-fazali invertorlarda '
+          'F41/F45 xatosi — AC kuchlanish me’yordan chiqqanda invertor o‘chib-yonib «zig-zag» '
+          'grafik beradi); (2) DC izolyatsiya xatosi (masalan, F24 — yomg‘irda namlangan ulagich '
+          'yoki shikastlangan kabel); (3) Bo‘sh tortilgan MC4 ulagichlar va DC klemmalar — FES '
+          'lardagi yong‘inlarning 1-raqamli sababchisi! Shuning uchun yilda kamida 1 marta barcha '
+          'AC/DC klemmalarni tortib tekshirish va teplovizor ko‘rigidan o‘tkazish shart. Elektr '
+          'xavfsizligi: Quyosh panelini «o‘chirib» bo‘lmaydi! Invertor o‘chirilgan bo‘lsa ham, '
+          'quyosh nuri tushib turgan har qanday lahzada panellar va DC kabellarda 600–1000 V '
+          'doimiy kuchlanish mavjud bo‘ladi! Yuklama ostida (tok oqib turganda) MC4 ulagichni '
+          'uzish kuchli elektr yoyi va kuyishga olib keladi — avval albatta AC avtomatni, keyin DC '
+          'uzgichni o‘chiring, faqat shundan so‘ng dielektrik qo‘lqop bilan ishlang. 10.1-amaliy '
+          'masala. Changlanishdan yo‘qotilayotgan pulni hisoblash Sharti: 50 kWp korxona FES i '
+          'yozning 4 oyida (oyiga o‘rtacha 8 500 kVt·soat) chang tufayli 15 % kam energiya '
+          'bermoqda. Tarif 1 100 so‘m/kVt·soat. 4 oylik yo‘qotish qancha so‘mni tashkil etadi va '
+          'oyiga 1 marta yuvish (400 000 so‘m/marta) o‘zini oqlaydimi? Yechish: 1. 4 oylik normal '
+          'generatsiya: 4 · 8 500 = 34 000 kVt·soat. 2. 15 % chang yo‘qotishi: 34 000 · 0,15 = 5 '
+          '100 kVt·soat. 3. Pul yo‘qotishi: 5 100 · 1 100 = 5 610 000 so‘m. 4. 4 marta yuvish '
+          'xarajati: 4 · 400 000 = 1 600 000 so‘m → sof foyda +4,01 mln so‘m! 10.2-amaliy masala. '
+          'Ishga tushirishda stringlar muvozanatini tekshirish Sharti: 3 ta bir xil 16-panelli '
+          'stringning salt yurish kuchlanishlari o‘lchandi: 1-string = 762 V, 2- string = 760 V, '
+          '3-string = 712 V. Qaysi stringda muammo bor va nima bo‘lgan? Yechish: 1. 1- va 2-string '
+          'farqi: (762 − 760) / 762 = 0,26 % (≤ 5 %, normal).',
+  'formulas': ['nishlari o‘lchandi: 1-string = 762 V',
+               'string = 760 V',
+               'string = 712 V. Qaysi stringda muammo bor va nima bo‘',
+               'ing farqi: (762 − 760) / 762 = 0']},
+ {'chapter': '10-dars. FES ni sinovdan o‘tkazish (IEC 62446-1), texnik xizmat (O&M) va xavfsizlik '
+             '(31-sahifa)',
+  'pages': (31, 31),
+  'text': '2. 3-string farqi: 762 − 712 = 50 V (6,6 % > 5 %, nosozlik!). 3. Diagnostika: Bitta '
+          'panelning Voc ≈ 48–50 V bo‘lgani uchun, 3-stringda 1 ta panel ulanmay qolib ketgan yoki '
+          'bitta panel butunlay ishdan chiqqan! 10-dars bo‘yicha esda tuting Ishga tushirishda O‘z '
+          'DSt/IEC 62446-1 bo‘yicha RPE ≤ 4 Ω, Riso > 1 MΩ, qutblilik va stringlar farqi (≤ 5 %) '
+          'albatta o‘lchanadi. Panellar faqat salqin paytda (ΔT ≤ 10 °C), yumshoq suv (pH 6,5–8,5) '
+          'va past bosimda (≤ 0,7 MPa) yuviladi. Yuklama ostida hech qachon MC4 ulagichni uzmang — '
+          'avval AC avtomat, keyin DC uzgich o‘chiriladi. O‘zini tekshirish savollari: 1. Nega '
+          'yozgi peshinda quyosh paneliga sovuq suv sepib yuvish qat’iyan taqiqlanadi? 2. '
+          'Izolyatsiya qarshiligi Riso 1 MΩ dan past chiqsa, stansiyani ishga tushirish mumkinmi? '
+          '3. FES da yong‘in chiqishining eng ko‘p uchraydigan texnik sababi nima?',
+  'formulas': ['string farqi: 762 − 712 = 50 V (6']},
+ {'chapter': 'Yakuniy ilova — 10 ta darsning formulalar jadvali (32-sahifa)',
+  'pages': (32, 32),
+  'text': 'YAKUNIY ILOVA • TEZKOR MUHANDISLIK MA’LUMOTNOMASI 10 ta darsning yakuniy formulalar '
+          'jadvali va manbalar Maqsad: Quyosh energetikasi bo‘yicha barcha asosiy formulalar, '
+          'O‘zbekiston me’yorlari va tasdiqlangan adabiyotlarni bitta tezkor ma’lumotnomada '
+          'jamlash. A.1. Asosiy hisoblash formulalari jamlanmasi Dars Tushuncha / Parametr Asosiy '
+          'formula Asosiy me’yor / birlik 1-dars Kunlik va yillik generatsiya Ekun = Pnom·PSH·PR; '
+          'Eyil = Pnom·Ysol kVt·soat (Toshkent: 1542) 2-dars To‘ldirish koeffitsiyenti va FIK FF = '
+          '(VmpImp)/(VocIsc); η = Pmax/(S·E) FF ≈ 0,80; η ≈ 21–23 % 2-dars Harorat bo‘yicha Voc '
+          'Voc(T) = Voc[1 + (T − 25)βT/100] Volt (Tmin qishda tekshiriladi) 4-dars Optimal qiyalik '
+          'va qator qadami βopt = 0,568φ + 14,5°; d = h/tanα + L·cosβ gradus (°), metr (m) 5-dars '
+          'Stringdagi maksimal panellar Nmax = ⌊Vmax_inv / Voc(Tmin)⌋ dona (DC/AC: 120– 130 %) '
+          '6-dars BESS sig‘imi va DC avtomat C = E / (U · DOD · η); Iavt = 1,25·Imax Ah, Amper '
+          '(LiFePO4 DOD 85 %) 7-dars DC kabel kuchlanish tushishi ΔU = 2·L·I·ρ / S (ρCu ≈ 0,020) '
+          'DC ≤ 2 %, AC ≤ 3 %, RPE ≤ 4 Ω 8-dars Transformator FES chegarasi PFES_max ≤ Str · cos φ '
+          '· 0,40 kW (6–10/0,4 kV TP) 9-dars PR, LCOE va SPB PR = EAC / (Pnom·HPOA); SPB = '
+          'CAPEX/Fyil PR: 75–85 %; yil 10- dars Sinov va yuvish me’yorlari Riso > 1 MΩ; pH '
+          '6,5–8,5; ≤ 0,7 MPa; ΔT ≤ 10 °C O‘z DSt/IEC 62446- 1:2021 A.2. Foydalanilgan asosiy '
+          'adabiyotlar va O‘zbekiston standartlari Ushbu qo‘llanmadagi barcha nazariy qoidalar, '
+          'formulalar va tariflar faqat siz taqdim etgan tasdiqlangan manbalar va amaldagi '
+          'qonunchilik hujjatlari asosida tayyorlandi:',
+  'formulas': ['qiyalik va qator qadami βopt = 0',
+               'd = h/tanα + L·cosβ gradus (°',
+               'BESS sig‘imi va DC avtomat C = E / (U · DOD · η); Iavt = 1',
+               'kabel kuchlanish tushishi ΔU = 2·L·I·ρ / S (ρCu ≈ 0']},
+ {'chapter': "Yakuniy ilova — Asosiy adabiyotlar va O'zbekiston standartlari (33-sahifa)",
+  'pages': (33, 33),
+  'text': '1. PhD, dots. Z. T. Kenjayev — «Eltech-malaka» / ToshDTU REM: Quyosh fotoelektrik '
+          'stansiyalari (1–14-mavzular o‘quv kursi, 2026). 2. K. Jäger, O. Isabella, A. H. M. '
+          'Smets, R. van Swaaij, M. Zeman — Solar Energy: Fundamentals, Technology, and Systems '
+          '(Delft University of Technology, 2014; o‘zbekcha nashr). 3. I. Moukhtar, A. Z. El Dein, '
+          'A. A. Elbaset, Y. Mitani — Solar Energy: Technologies, Design, Modeling, and Economics '
+          '(Springer Nature, 2021; o‘zbekcha tarjima). 4. A. I. Anarbayev — Fotoelektrik '
+          'o‘zgartirgichli avtonom energiya ta’minoti tizimini hisoblash bo‘yicha qo‘llanma (NVC '
+          '«EKO-ENERGIYA», Toshkent, 2015; o‘zbekcha tarjima). 5. PVsyst SA — PVsyst 8: Tarmoqqa '
+          'ulangan tizimlar — foydalanuvchi qo‘llanmasi (o‘zbekcha tarjima). 6. O‘zbekiston '
+          'Respublikasi qonunchiligi: O‘RQ-1014, PQ-57 (16.02.2023), VMQ-243 (01.06.2026), VMQ-247 '
+          '(14.06.2023), VMQ-555 (31.08.2021), VMQ-610 (22.07.2019). 7. Texnik standartlar: ShNQ '
+          '2.04.15-23, O‘z DSt/IEC 62446-1:2021, O‘z DSt/IEC 61215, IEC 60364-7-712, IEC 61643-31, '
+          'IEC 60269-6, PUE.',
+  'formulas': []}]
 
 ELECTRICAL_HANDBOOK_CHUNKS: list[dict[str, object]] = [
     {
