@@ -633,7 +633,7 @@ async def download_certificate_pdf(
         await db.execute(select(Certificate).where(Certificate.serial_number == clean_serial))
     ).scalar_one_or_none()
     base = str(request.base_url).rstrip("/")
-    image_url = f"{base}/api/v1/certificates/{clean_serial}/image"
+    pdf_url = f"{base}/api/v1/certificates/{clean_serial}/pdf"
 
     if cert is None:
         demo = _DEMO_PREVIEW_CERTIFICATES.get(clean_serial)
@@ -651,7 +651,7 @@ async def download_certificate_pdf(
             is_distinction=demo["is_distinction"],
             is_master=demo["is_master"],
             issued_at=_DEMO_ISSUED_AT,
-            qr_target_url=image_url,
+            qr_target_url=pdf_url,
         )
     else:
         if cert.status != "valid":
@@ -668,7 +668,7 @@ async def download_certificate_pdf(
             is_distinction=cert.is_distinction,
             is_master=cert.is_master,
             issued_at=cert.issued_at,
-            qr_target_url=image_url,
+            qr_target_url=pdf_url,
         )
 
     return Response(
@@ -687,13 +687,13 @@ async def view_certificate_image(
     request: Request,
     db: AsyncSession = Depends(get_db),
 ) -> Response:
-    """Return the official certificate directly as a crisp PNG image (QR scan target)."""
+    """Return the official certificate directly as a crisp PNG image."""
     clean_serial = serial.strip().upper()
     cert = (
         await db.execute(select(Certificate).where(Certificate.serial_number == clean_serial))
     ).scalar_one_or_none()
     base = str(request.base_url).rstrip("/")
-    image_url = f"{base}/api/v1/certificates/{clean_serial}/image"
+    pdf_url = f"{base}/api/v1/certificates/{clean_serial}/pdf"
 
     if cert is None:
         demo = _DEMO_PREVIEW_CERTIFICATES.get(clean_serial)
@@ -711,7 +711,7 @@ async def view_certificate_image(
             is_distinction=demo["is_distinction"],
             is_master=demo["is_master"],
             issued_at=_DEMO_ISSUED_AT,
-            qr_target_url=image_url,
+            qr_target_url=pdf_url,
             dpi=200,
         )
     else:
@@ -729,7 +729,7 @@ async def view_certificate_image(
             is_distinction=cert.is_distinction,
             is_master=cert.is_master,
             issued_at=cert.issued_at,
-            qr_target_url=image_url,
+            qr_target_url=pdf_url,
             dpi=200,
         )
 
